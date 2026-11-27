@@ -312,7 +312,7 @@ function ModuleRail({
     )
   return (
     <div className="flex h-full min-h-0 flex-col">
-      {brand ? <div className="mb-4 px-1">{brand}</div> : null}
+      {brand ? <div className="mb-4">{brand}</div> : null}
       <nav aria-label={t("Modules")} className="min-h-0 flex-1 space-y-0.5 overflow-y-auto">
         {apps.map((app) => {
           const active = app.id === current?.id
@@ -661,21 +661,27 @@ export default function AppShell() {
     return blocks
   })()
 
-  const navBrand = (
+  // the brand heads the rail: the mark always, the name only when the
+  // rail shows labels (lg+, not collapsed)
+  const navBrand = (wordmark: boolean) => (
     <NavLink
       to="/"
       end
       aria-label={t("Home")}
-      className="flex items-center gap-2 rounded-lg px-1 outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
+      title={brand.name ?? "Kamra PMS"}
+      className={cn(
+        "flex items-center gap-2 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-brand-600",
+        wordmark ? "justify-center lg:justify-start lg:px-1" : "justify-center",
+      )}
     >
-      <img src={brand.logo || asset("kamra-mark.svg")} alt="" className="size-7 object-contain" aria-hidden />
-      {brand.name ? (
-        <span className="min-w-0 leading-tight">
+      <img src={brand.logo || asset("kamra-mark.svg")} alt="" className="size-7 shrink-0 object-contain" aria-hidden />
+      {!wordmark ? null : brand.name ? (
+        <span className="hidden min-w-0 leading-tight lg:block">
           <span className="block truncate text-sm font-semibold text-zinc-900">{brand.name}</span>
           <span className="block text-xs font-semibold tracking-[0.2em] text-brand-600">KAMRA PMS</span>
         </span>
       ) : (
-        <span className="text-lg font-semibold tracking-tight text-zinc-900">
+        <span className="hidden whitespace-nowrap text-lg font-semibold tracking-tight text-zinc-900 lg:inline">
           kamra
           <span className="ml-1 align-middle text-xs font-semibold tracking-[0.2em] text-brand-600">
             PMS
@@ -686,7 +692,7 @@ export default function AppShell() {
   )
 
   const navAppLabel = currentApp ? (
-    <div className="mb-2 flex items-center gap-2 rounded-lg px-2 py-1.5">
+    <div className="mb-2 flex min-h-7 items-center gap-2 rounded-lg px-2">
       <span
         className={cn(
           "flex size-6 items-center justify-center rounded-md",
@@ -749,12 +755,12 @@ export default function AppShell() {
           current={currentApp}
           collapsed={railCollapsed}
           onToggle={toggleRail}
+          brand={navBrand(!railCollapsed)}
         />
       </aside>
       )}
       {!kiosk && (
       <aside className="hidden w-56 shrink-0 flex-col border-e border-zinc-200 bg-white px-3 py-5 sm:sticky sm:top-0 sm:flex sm:h-screen sm:overflow-y-auto sm:overscroll-contain">
-        <div className="mb-5">{navBrand}</div>
         {navAppLabel}
         <nav className="space-y-0.5">{navGroups}</nav>
         {navFooter}
@@ -771,11 +777,11 @@ export default function AppShell() {
           />
           <div className="absolute inset-y-0 start-0 flex w-80 max-w-[90vw] border-e border-zinc-200 bg-white shadow-2xl animate-fade-in">
             <div className="w-[4.5rem] shrink-0 border-e border-zinc-100 px-1.5 py-5">
-              <ModuleRail apps={apps} current={currentApp} collapsed drawer />
+              <ModuleRail apps={apps} current={currentApp} collapsed drawer brand={navBrand(false)} />
             </div>
             <aside className="flex min-w-0 flex-1 flex-col px-3 py-5">
-              <div className="mb-5 flex items-center justify-between gap-2">
-                <div className="min-w-0 flex-1">{navBrand}</div>
+              <div className="mb-3 flex items-center justify-between gap-2">
+                <div className="min-w-0 flex-1">{navAppLabel}</div>
                 <button
                   type="button"
                   className="grid size-9 shrink-0 place-items-center rounded-lg text-zinc-500 hover:bg-zinc-100"
@@ -785,7 +791,6 @@ export default function AppShell() {
                   <X className="size-5" aria-hidden />
                 </button>
               </div>
-              {navAppLabel}
               <nav className="min-h-0 flex-1 space-y-0.5 overflow-y-auto">{navGroups}</nav>
               {navFooter}
             </aside>

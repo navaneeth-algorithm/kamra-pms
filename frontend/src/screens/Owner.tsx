@@ -11,7 +11,7 @@ import { cur, moneyLocale, useLocale } from "../lib/money"
 import { getLang } from "../lib/dir"
 import { useRealtime } from "../lib/realtime"
 import { useAuth } from "../lib/auth"
-import { visibleApps } from "../lib/apps"
+import { openGates } from "../lib/apps"
 import type { ShellContext } from "../AppShell"
 import { useT } from "../lib/i18n"
 import { cn } from "../lib/utils"
@@ -103,7 +103,7 @@ export default function Owner() {
   useLocale()
   const { roles } = useAuth()
   const shell = useOutletContext<ShellContext | undefined>()
-  const apps = new Set(visibleApps(roles, shell?.modules).map((a) => a.id))
+  const apps = openGates(roles, shell?.modules)
   // kamra.dashboards.portfolio_dashboard's roles: a night auditor gets one hotel at a time
   const chainWide = ["Finance", "Revenue Manager", "Hotel Admin", "System Manager", "Administrator"]
     .some((r) => roles.includes(r))

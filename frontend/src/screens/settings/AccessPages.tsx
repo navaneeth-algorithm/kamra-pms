@@ -6,7 +6,7 @@ import { Button } from "../../components/ui/button"
 import { Card } from "../../components/ui/card"
 import { Sheet } from "../../components/ui/sheet"
 import { myProperties, type PropertyRow } from "../../lib/api"
-import { APPS } from "../../lib/apps"
+import { APP_GATES } from "../../lib/apps"
 import { useT, t as translate, uiDateLocale } from "../../lib/i18n"
 import { serverError } from "../../lib/resource"
 import { cn } from "../../lib/utils"
@@ -466,7 +466,7 @@ export function ModulesPage({
   const { t } = useT()
   const [busy, setBusy] = useState<string | null>(null)
   const [err, setErr] = useState<string | null>(null)
-  const blurb = (id: string, fallback: string) => APPS.find((a) => a.id === id)?.description ?? fallback
+  const blurb = (id: string, fallback: string) => APP_GATES.find((a) => a.id === id)?.description ?? fallback
 
   return (
     <div className="space-y-4">

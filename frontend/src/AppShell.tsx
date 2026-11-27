@@ -5,9 +5,12 @@ import {
   IndianRupee,
   KeyRound,
   LayoutGrid,
+  ChevronRight,
   LogOut,
   Menu,
   Moon,
+  PanelLeftClose,
+  PanelLeftOpen,
   Plus,
   Search,
   Settings as SettingsIcon,
@@ -23,6 +26,7 @@ import { Avatar } from "./components/ui/avatar"
 import { Button } from "./components/ui/button"
 import {
   appForPath,
+  itemForPath,
   useConnectedApps,
   itemVisible,
   visibleApps,
@@ -116,7 +120,7 @@ function SearchShortcut() {
   )
 }
 
-/** Account menu: theme, profile, settings, sign out — keeps the top bar quiet. */
+/** Account menu: theme, language, profile, settings, sign out — keeps the top bar quiet. */
 function AccountMenu({
   user,
   onSignOut,
@@ -124,7 +128,8 @@ function AccountMenu({
   user: string
   onSignOut: () => void
 }) {
-  const { t } = useT()
+  const { t, lang } = useT()
+  const langs = useOfferedLanguages()
   const navigate = useNavigate()
   const [open, setOpen] = useState(false)
   const [dark, setDark] = useState(() =>
@@ -203,6 +208,21 @@ function AccountMenu({
               <span className="text-xs text-zinc-400">{t("System")}</span>
             ) : null}
           </button>
+          <label className={cn(itemCls, "cursor-pointer")} title={t("Language")}>
+            <Globe className="size-4 shrink-0 text-zinc-500" aria-hidden />
+            <select
+              aria-label={t("Language")}
+              value={lang}
+              onChange={(e) => setLang(e.target.value)}
+              className="min-w-0 flex-1 cursor-pointer bg-transparent text-sm text-zinc-700 outline-none"
+            >
+              {langs.map((l) => (
+                <option key={l.code} value={l.code}>
+                  {l.nativeLabel}
+                </option>
+              ))}
+            </select>
+          </label>
           <button
             type="button"
             role="menuitem"
@@ -249,131 +269,111 @@ function AccountMenu({
   )
 }
 
-/** Language beside the account menu: switches every screen at once. */
-function LanguageToggle() {
-  const { t, lang } = useT()
-  const langs = useOfferedLanguages()
-  return (
-    <label
-      title={t("Language")}
-      className="flex items-center gap-1 rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700"
-    >
-      <Globe className="size-4 shrink-0" aria-hidden />
-      <select
-        aria-label={t("Language")}
-        value={lang}
-        onChange={(e) => setLang(e.target.value)}
-        className="max-w-[6rem] cursor-pointer bg-transparent text-xs outline-none"
-      >
-        {langs.map((l) => (
-          <option key={l.code} value={l.code}>
-            {l.nativeLabel}
-          </option>
-        ))}
-      </select>
-    </label>
-  )
-}
-
-/** App switcher in the top bar: quiet grid, one accent for the current app. */
-function AppSwitcher({ apps, current }: { apps: AppDef[]; current: AppDef }) {
+/** The left rail: every module this user can reach, icon and label; the
+ *  active one in brand blue. Collapses to icons (always icons below lg).
+ *  Connected apps and the full launcher sit at its foot. */
+function ModuleRail({
+  apps,
+  current,
+  collapsed,
+  onToggle,
+  brand,
+  drawer = false,
+}: {
+  apps: AppDef[]
+  current?: AppDef
+  collapsed: boolean
+  onToggle?: () => void
+  brand?: React.ReactNode
+  /** inside the phone drawer: always icon + small label, no collapse */
+  drawer?: boolean
+}) {
   const { t } = useT()
-  const [open, setOpen] = useState(false)
   const navigate = useNavigate()
-  const ref = useRef<HTMLDivElement>(null)
   const connected = useConnectedApps()
-
-  useEffect(() => {
-    if (!open) return
-    const onDown = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false)
-    }
-    window.addEventListener("mousedown", onDown)
-    return () => window.removeEventListener("mousedown", onDown)
-  }, [open])
-
+  const wide = !drawer && !collapsed
   const go = (app: AppDef) => {
-    setOpen(false)
-    const first = app.items.find((i) => i.to)
+    const first = app.items.find((i) => i.to && !i.settings)
     if (first?.to) navigate(first.to, { state: { app: app.id } })
   }
-
+  const label = (text: string) =>
+    drawer ? (
+      <span className="line-clamp-2 block max-w-full break-words text-[0.65rem] font-medium leading-tight">{text}</span>
+    ) : (
+      <span className={cn("min-w-0 truncate", wide ? "hidden lg:inline" : "sr-only")}>{text}</span>
+    )
+  const rowCls = (active: boolean) =>
+    cn(
+      "flex w-full items-center rounded-lg text-sm font-medium transition-colors",
+      drawer ? "flex-col gap-1 px-1 py-2 text-center" : "gap-2.5 px-2.5 py-2",
+      !drawer && wide && "lg:justify-start",
+      !drawer && "justify-center",
+      active ? "bg-brand-50 text-brand-700" : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900",
+    )
   return (
-    <div className="relative" ref={ref}>
-      <button
-        onClick={() => setOpen((o) => !o)}
-        aria-label={t("Switch app")}
-        title={t("Switch app")}
-        className="flex size-8 items-center justify-center rounded-md text-zinc-500 hover:bg-zinc-100 hover:text-zinc-800"
-      >
-        <LayoutGrid className="size-4" strokeWidth={1.75} aria-hidden />
-      </button>
-      {open && (
-        <div className="absolute left-0 top-10 z-50 w-64 rounded-lg border border-zinc-200 bg-white p-1.5 shadow-lg ring-1 ring-black/5">
-          <div className="grid grid-cols-3 gap-0.5">
-            {apps.map((app) => {
-              const active = app.id === current.id
-              return (
-                <button
-                  key={app.id}
-                  onClick={() => go(app)}
-                  className={cn(
-                    "flex flex-col items-center gap-1.5 rounded-md px-1.5 py-2.5 text-center transition-colors",
-                    active ? "bg-zinc-100" : "hover:bg-zinc-50",
-                  )}
-                >
-                  <span
-                    className={cn(
-                      "flex size-9 items-center justify-center rounded-md border",
-                      active
-                        ? "border-brand-200 bg-brand-50 text-brand-700"
-                        : "border-zinc-200 bg-white text-zinc-600",
-                    )}
-                  >
-                    <app.icon className="size-4" strokeWidth={1.75} aria-hidden />
-                  </span>
-                  <span
-                    className={cn(
-                      "text-xs font-medium leading-tight",
-                      active ? "text-zinc-900" : "text-zinc-600",
-                    )}
-                  >
-                    {t(app.name)}
-                  </span>
-                </button>
-              )
-            })}
-          </div>
-          {connected.length > 0 && (
-            <div className="mt-1 grid grid-cols-3 gap-0.5 border-t border-zinc-100 pt-1">
-              {connected.map((app) => (
-                <a
-                  key={app.app_id}
-                  href={app.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={() => setOpen(false)}
-                  className="flex flex-col items-center gap-1.5 rounded-md px-1.5 py-2.5 text-center transition-colors hover:bg-zinc-50"
-                >
-                  <span className="flex size-9 items-center justify-center rounded-md border border-zinc-200 bg-white text-zinc-600">
-                    <ConnectedAppIcon src={app.icon} />
-                  </span>
-                  <span className="text-xs font-medium leading-tight text-zinc-600">
-                    {app.name}
-                  </span>
-                </a>
-              ))}
-            </div>
-          )}
-          <NavLink
-            to="/apps"
-            onClick={() => setOpen(false)}
-            className="mt-1 block rounded-md px-3 py-2 text-center text-xs font-medium text-zinc-500 hover:bg-zinc-50 hover:text-zinc-800"
+    <div className="flex h-full min-h-0 flex-col">
+      {brand ? <div className="mb-4 px-1">{brand}</div> : null}
+      <nav aria-label={t("Modules")} className="min-h-0 flex-1 space-y-0.5 overflow-y-auto">
+        {apps.map((app) => {
+          const active = app.id === current?.id
+          return (
+            <button
+              key={app.id}
+              type="button"
+              onClick={() => go(app)}
+              title={t(app.name)}
+              aria-current={active ? "page" : undefined}
+              className={rowCls(active)}
+            >
+              <app.icon
+                className={cn("size-4 shrink-0", active ? "text-brand-600" : "text-zinc-400")}
+                strokeWidth={1.75}
+                aria-hidden
+              />
+              {label(t(app.name))}
+            </button>
+          )
+        })}
+        {connected.length > 0 && <div className="my-2 border-t border-zinc-100" />}
+        {connected.map((app) => (
+          <a
+            key={app.app_id}
+            href={app.url}
+            target="_blank"
+            rel="noreferrer"
+            title={app.name}
+            className={rowCls(false)}
           >
-            {t("View all apps")}
-          </NavLink>
-        </div>
-      )}
+            <span className="flex size-4 shrink-0 items-center justify-center text-zinc-400">
+              <ConnectedAppIcon src={app.icon} />
+            </span>
+            {label(app.name)}
+          </a>
+        ))}
+      </nav>
+      <div className="mt-2 space-y-0.5 border-t border-zinc-100 pt-2">
+        <NavLink to="/apps" title={t("View all apps")} className={({ isActive }) => rowCls(isActive)}>
+          <LayoutGrid className="size-4 shrink-0 text-zinc-400" strokeWidth={1.75} aria-hidden />
+          {label(t("View all apps"))}
+        </NavLink>
+        {onToggle && !drawer ? (
+          <button
+            type="button"
+            onClick={onToggle}
+            title={collapsed ? t("Expand menu") : t("Collapse menu")}
+            aria-label={collapsed ? t("Expand menu") : t("Collapse menu")}
+            aria-expanded={!collapsed}
+            className={cn(rowCls(false), "hidden lg:flex")}
+          >
+            {collapsed ? (
+              <PanelLeftOpen className="size-4 shrink-0 text-zinc-400 rtl:-scale-x-100" strokeWidth={1.75} aria-hidden />
+            ) : (
+              <PanelLeftClose className="size-4 shrink-0 text-zinc-400 rtl:-scale-x-100" strokeWidth={1.75} aria-hidden />
+            )}
+            {label(collapsed ? t("Expand menu") : t("Collapse menu"))}
+          </button>
+        ) : null}
+      </div>
     </div>
   )
 }
@@ -504,9 +504,72 @@ export default function AppShell() {
   const { on: kiosk } = useKiosk()
   const canBook = allowed("Reservation", "handle_stays", BOOKING_ROLES)
 
-  const items = (currentApp?.items ?? []).filter(
+  const visible = (currentApp?.items ?? []).filter(
     (item) => itemVisible(item, roles, can),
   )
+  // the module's settings page(s) sit at the foot of its sub-menu
+  const items = visible.filter((item) => !item.settings)
+  const settingsItems = visible.filter((item) => item.settings)
+
+  // the rail: labelled at lg+, or icons only when collapsed (remembered)
+  const [railCollapsed, setRailCollapsed] = useState(() => {
+    try {
+      return localStorage.getItem("kamra:rail") === "collapsed"
+    } catch {
+      return false
+    }
+  })
+  const toggleRail = () =>
+    setRailCollapsed((c) => {
+      try {
+        localStorage.setItem("kamra:rail", c ? "open" : "collapsed")
+      } catch {
+        /* private window: the rail still toggles for this visit */
+      }
+      return !c
+    })
+
+  // Module > Group > Page, straight from the registry
+  const pageItem = itemForPath(location.pathname, currentApp)
+  const crumbs = (() => {
+    if (!currentApp) return []
+    const first = currentApp.items.find((i) => i.to && !i.settings && itemVisible(i, roles, can))
+    const out: { label: string; to?: string }[] = [
+      { label: t(currentApp.name), to: first?.to },
+    ]
+    if (pageItem) {
+      const page = t(pageItem.label)
+      const group = pageItem.settings ? t("Settings") : pageItem.group ? t(pageItem.group) : null
+      if (group && group !== page && group !== out[0].label) out.push({ label: group })
+      if (page !== out[out.length - 1].label) out.push({ label: page, to: pageItem.to })
+    }
+    return out
+  })()
+  const breadcrumb =
+    crumbs.length > 1 ? (
+      <nav aria-label={t("Breadcrumb")} className="mb-3 hidden sm:block">
+        <ol className="flex flex-wrap items-center gap-1 text-xs text-zinc-500">
+          {crumbs.map((c, i) => {
+            const last = i === crumbs.length - 1
+            const here = last && c.to === location.pathname
+            return (
+              <li key={i} className="flex items-center gap-1">
+                {c.to && !here ? (
+                  <NavLink to={c.to} className="hover:text-brand-700 hover:underline">
+                    {c.label}
+                  </NavLink>
+                ) : (
+                  <span aria-current={here ? "page" : undefined} className={last ? "text-zinc-700" : undefined}>
+                    {c.label}
+                  </span>
+                )}
+                {!last ? <ChevronRight aria-hidden className="size-3 rtl:rotate-180" /> : null}
+              </li>
+            )
+          })}
+        </ol>
+      </nav>
+    ) : null
 
   const renderItem = (item: AppNavItem) =>
     item.href ? (
@@ -579,7 +642,7 @@ export default function AppShell() {
         last.items.push(item)
       }
     }
-    return groups.map((g, gi) => (
+    const blocks = groups.map((g, gi) => (
       <div key={g.label ?? `ungrouped-${gi}`} className={gi > 0 ? "mt-3" : undefined}>
         {g.label ? (
           <div className="mb-1 px-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-zinc-400">
@@ -589,6 +652,13 @@ export default function AppShell() {
         <div className="space-y-0.5">{g.items.map(renderItem)}</div>
       </div>
     ))
+    if (settingsItems.length)
+      blocks.push(
+        <div key="module-settings" className="mt-3 space-y-0.5 border-t border-zinc-100 pt-3">
+          {settingsItems.map(renderItem)}
+        </div>,
+      )
+    return blocks
   })()
 
   const navBrand = (
@@ -668,7 +738,22 @@ export default function AppShell() {
       {!kiosk && !demoMode && <SetupNag />}
       <div className="flex min-h-0 flex-1">
       {!kiosk && (
-      <aside className="hidden w-56 shrink-0 flex-col border-r border-zinc-200 bg-white px-3 py-5 sm:sticky sm:top-0 sm:flex sm:h-screen sm:overflow-y-auto sm:overscroll-contain">
+      <aside
+        className={cn(
+          "hidden shrink-0 flex-col border-e border-zinc-200 bg-white px-2 py-5 sm:sticky sm:top-0 sm:flex sm:h-screen",
+          railCollapsed ? "w-14" : "w-14 lg:w-44",
+        )}
+      >
+        <ModuleRail
+          apps={apps}
+          current={currentApp}
+          collapsed={railCollapsed}
+          onToggle={toggleRail}
+        />
+      </aside>
+      )}
+      {!kiosk && (
+      <aside className="hidden w-56 shrink-0 flex-col border-e border-zinc-200 bg-white px-3 py-5 sm:sticky sm:top-0 sm:flex sm:h-screen sm:overflow-y-auto sm:overscroll-contain">
         <div className="mb-5">{navBrand}</div>
         {navAppLabel}
         <nav className="space-y-0.5">{navGroups}</nav>
@@ -676,7 +761,7 @@ export default function AppShell() {
       </aside>
       )}
 
-      {/* Phone: same nav as the sticky aside, in a left drawer (aside is sm+ only). */}
+      {/* Phone: the rail and the module's sub-menu side by side, in a left drawer. */}
       {!kiosk && navOpen && (
         <div className="fixed inset-0 z-50 sm:hidden" role="dialog" aria-modal="true" aria-label={t("Navigation")}>
           <div
@@ -684,22 +769,27 @@ export default function AppShell() {
             onClick={() => setNavOpen(false)}
             aria-hidden
           />
-          <aside className="absolute inset-y-0 start-0 flex w-64 max-w-[85vw] flex-col border-e border-zinc-200 bg-white px-3 py-5 shadow-2xl animate-fade-in">
-            <div className="mb-5 flex items-center justify-between gap-2">
-              <div className="min-w-0 flex-1">{navBrand}</div>
-              <button
-                type="button"
-                className="grid size-9 shrink-0 place-items-center rounded-lg text-zinc-500 hover:bg-zinc-100"
-                aria-label={t("Close")}
-                onClick={() => setNavOpen(false)}
-              >
-                <X className="size-5" aria-hidden />
-              </button>
+          <div className="absolute inset-y-0 start-0 flex w-80 max-w-[90vw] border-e border-zinc-200 bg-white shadow-2xl animate-fade-in">
+            <div className="w-[4.5rem] shrink-0 border-e border-zinc-100 px-1.5 py-5">
+              <ModuleRail apps={apps} current={currentApp} collapsed drawer />
             </div>
-            {navAppLabel}
-            <nav className="min-h-0 flex-1 space-y-0.5 overflow-y-auto">{navGroups}</nav>
-            {navFooter}
-          </aside>
+            <aside className="flex min-w-0 flex-1 flex-col px-3 py-5">
+              <div className="mb-5 flex items-center justify-between gap-2">
+                <div className="min-w-0 flex-1">{navBrand}</div>
+                <button
+                  type="button"
+                  className="grid size-9 shrink-0 place-items-center rounded-lg text-zinc-500 hover:bg-zinc-100"
+                  aria-label={t("Close")}
+                  onClick={() => setNavOpen(false)}
+                >
+                  <X className="size-5" aria-hidden />
+                </button>
+              </div>
+              {navAppLabel}
+              <nav className="min-h-0 flex-1 space-y-0.5 overflow-y-auto">{navGroups}</nav>
+              {navFooter}
+            </aside>
+          </div>
         </div>
       )}
 
@@ -716,7 +806,6 @@ export default function AppShell() {
           >
             <Menu className="size-5" strokeWidth={1.75} aria-hidden />
           </button>
-          <AppSwitcher apps={apps} current={currentApp ?? apps[0]} />
           {properties.length > 1 ? (
             <select
               className="min-w-0 max-w-[40vw] truncate rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-sm font-medium focus:outline-2 focus:outline-brand-600 lg:max-w-xs"
@@ -752,7 +841,6 @@ export default function AppShell() {
           </div>
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <NotificationBell property={property} />
-            <LanguageToggle />
             {user ? <AccountMenu user={user} onSignOut={signOut} /> : null}
             {canBook && (
               <Button onClick={() => setBooking({})} aria-label={t("New booking")}>
@@ -777,6 +865,7 @@ export default function AppShell() {
               : "w-full max-w-none px-4 py-6 lg:px-6"
           }
         >
+          {!floor && !kiosk && breadcrumb}
           <ErrorBoundary>
           <Outlet
             context={

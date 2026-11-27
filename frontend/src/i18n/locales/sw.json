@@ -7113,5 +7113,16 @@
   "Already issued": "Imeshatolewa",
   "Enter a number for the low-stock level.": "Weka namba ya kiwango cha akiba ndogo.",
   "Nothing stocked at this outlet yet.": "Hakuna kilichohifadhiwa katika kituo hiki bado.",
-  "This outlet has never held this ingredient. Writing it off will take the balance below zero.": "Kituo hiki hakijawahi kuwa na kiungo hiki. Kukiondoa kutafanya akiba iwe chini ya sifuri."
+  "This outlet has never held this ingredient. Writing it off will take the balance below zero.": "Kituo hiki hakijawahi kuwa na kiungo hiki. Kukiondoa kutafanya akiba iwe chini ya sifuri.",
+  "Today's board and the Kamra Agent.": "Ubao wa leo na Wakala wa Kamra.",
+  "Reservations, central reservations, room blocks and groups.": "Uhifadhi, uhifadhi wa kati, vizuizi vya vyumba na vikundi.",
+  "Rates": "Viwango",
+  "Offers": "Ofa",
+  "Distribution": "Usambazaji",
+  "Partners": "Washirika",
+  "Stay restrictions": "Vikwazo vya kukaa",
+  "Packages": "Vifurushi",
+  "Booking links": "Viungo vya kuhifadhi",
+  "Collapse menu": "Kunja menyu",
+  "Expand menu": "Panua menyu"
 }

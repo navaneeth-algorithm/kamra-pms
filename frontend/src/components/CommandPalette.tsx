@@ -244,7 +244,9 @@ export function CommandPalette() {
         .map(({ item, app }) => ({
           id: `nav:${item.to ?? item.href ?? item.label}`,
           label: t(item.label),
-          hint: item.group ? `${t(app)} · ${t(item.group)}` : t(app),
+          hint: item.settings
+            ? `${t(app)} · ${t("Settings")}`
+            : item.group && item.group !== app ? `${t(app)} · ${t(item.group)}` : t(app),
           icon: item.icon,
           onSelect: () => {
             setOpen(false)
@@ -257,6 +259,15 @@ export function CommandPalette() {
 
   // Jobs people ask for by name, and the app (module) each belongs to.
   const reachable = useMemo(() => new Set(navItems.map((n) => n.item.to).filter(Boolean)), [navItems])
+  // where a job is done: the module > group of its page in the registry,
+  // so the hint follows the menu when it moves
+  const homeOf = useMemo(() => {
+    const m = new Map<string, string>()
+    for (const { item, app } of navItems)
+      if (item.to && !m.has(item.to))
+        m.set(item.to, item.group && item.group !== app ? `${t(app)} · ${t(item.group)}` : t(app))
+    return m
+  }, [navItems, t])
   const featureResults = useMemo<Result[]>(() => {
     if (!q.trim()) return []
     return FEATURES.filter((f) => reachable.has(f.to) || f.to === "/")
@@ -267,14 +278,14 @@ export function CommandPalette() {
       .map(({ f }) => ({
         id: `feat:${f.label}`,
         label: t(f.label),
-        hint: t(f.where),
+        hint: homeOf.get(f.to) ?? t(f.where),
         icon: Sparkles,
         onSelect: () => {
           setOpen(false)
           navigate(f.to)
         },
       }))
-  }, [q, reachable, navigate, t])
+  }, [q, reachable, homeOf, navigate, t])
 
   const settingResults = useMemo<Result[]>(() => {
     if (!q.trim()) return []

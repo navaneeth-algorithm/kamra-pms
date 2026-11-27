@@ -17,7 +17,7 @@ import {
 } from "lucide-react"
 
 import { useAuth } from "../lib/auth"
-import { visibleApps } from "../lib/apps"
+import { openGates } from "../lib/apps"
 import { hasPerm } from "../lib/can"
 import type { ShellContext } from "../AppShell"
 import { useT } from "../lib/i18n"
@@ -97,7 +97,7 @@ export default function ReportsHub() {
   const { t } = useT()
   const { roles, can } = useAuth()
   const shell = useOutletContext<ShellContext | undefined>()
-  const apps = new Set(visibleApps(roles, shell?.modules, can).map((a) => a.id))
+  const apps = openGates(roles, shell?.modules, can)
   const sections = SECTIONS.map((s) => ({
     ...s,
     items: s.items.filter(

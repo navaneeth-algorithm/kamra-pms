@@ -7113,5 +7113,16 @@
   "Already issued": "Salida ya registrada",
   "Enter a number for the low-stock level.": "Introduzca un número para el nivel de existencias bajas.",
   "Nothing stocked at this outlet yet.": "Todavía no hay existencias en este punto de venta.",
-  "This outlet has never held this ingredient. Writing it off will take the balance below zero.": "Este punto de venta nunca ha tenido este ingrediente. Darlo de baja dejará el saldo por debajo de cero."
+  "This outlet has never held this ingredient. Writing it off will take the balance below zero.": "Este punto de venta nunca ha tenido este ingrediente. Darlo de baja dejará el saldo por debajo de cero.",
+  "Today's board and the Kamra Agent.": "El tablero del día y el Agente Kamra.",
+  "Reservations, central reservations, room blocks and groups.": "Reservas, reservas centrales, bloqueos de habitaciones y grupos.",
+  "Rates": "Tarifas",
+  "Offers": "Ofertas",
+  "Distribution": "Distribución",
+  "Partners": "Socios",
+  "Stay restrictions": "Restricciones de estancia",
+  "Packages": "Paquetes",
+  "Booking links": "Enlaces de reserva",
+  "Collapse menu": "Contraer menú",
+  "Expand menu": "Expandir menú"
 }

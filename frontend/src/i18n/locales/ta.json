@@ -7113,5 +7113,16 @@
   "Already issued": "ஏற்கனவே வழங்கப்பட்டது",
   "Enter a number for the low-stock level.": "குறைந்த இருப்பு அளவுக்கு ஒரு எண்ணை உள்ளிடவும்.",
   "Nothing stocked at this outlet yet.": "இந்த விற்பனை நிலையத்தில் இன்னும் இருப்பு எதுவும் இல்லை.",
-  "This outlet has never held this ingredient. Writing it off will take the balance below zero.": "இந்த விற்பனை நிலையத்தில் இந்த மூலப்பொருள் இதுவரை இருந்ததில்லை. இதைக் கணக்கிலிருந்து டெலீட் செய்தால் இருப்பு பூஜ்ஜியத்திற்குக் கீழே செல்லும்."
+  "This outlet has never held this ingredient. Writing it off will take the balance below zero.": "இந்த விற்பனை நிலையத்தில் இந்த மூலப்பொருள் இதுவரை இருந்ததில்லை. இதைக் கணக்கிலிருந்து டெலீட் செய்தால் இருப்பு பூஜ்ஜியத்திற்குக் கீழே செல்லும்.",
+  "Today's board and the Kamra Agent.": "இன்றைய பலகை மற்றும் Kamra முகவர்.",
+  "Reservations, central reservations, room blocks and groups.": "முன்பதிவுகள், மைய முன்பதிவுகள், அறை ஒதுக்கீடுகள் மற்றும் குழுக்கள்.",
+  "Rates": "கட்டணங்கள்",
+  "Offers": "சலுகைகள்",
+  "Distribution": "விநியோகம்",
+  "Partners": "கூட்டாளர்கள்",
+  "Stay restrictions": "தங்கும் கட்டுப்பாடுகள்",
+  "Packages": "தொகுப்புகள்",
+  "Booking links": "முன்பதிவு இணைப்புகள்",
+  "Collapse menu": "மெனுவைச் சுருக்கு",
+  "Expand menu": "மெனுவை விரி"
 }

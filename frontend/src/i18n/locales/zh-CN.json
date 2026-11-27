@@ -7113,5 +7113,16 @@
   "Already issued": "已全部出库",
   "Enter a number for the low-stock level.": "请为低库存阈值输入一个数字。",
   "Nothing stocked at this outlet yet.": "本营业点还没有库存。",
-  "This outlet has never held this ingredient. Writing it off will take the balance below zero.": "本营业点从未有过这种食材。报损后结存会低于零。"
+  "This outlet has never held this ingredient. Writing it off will take the balance below zero.": "本营业点从未有过这种食材。报损后结存会低于零。",
+  "Today's board and the Kamra Agent.": "今日看板和 Kamra 智能助手。",
+  "Reservations, central reservations, room blocks and groups.": "预订、中央预订、房间保留和团队。",
+  "Rates": "房价",
+  "Offers": "优惠",
+  "Distribution": "分销",
+  "Partners": "合作伙伴",
+  "Stay restrictions": "入住限制",
+  "Packages": "套餐",
+  "Booking links": "预订链接",
+  "Collapse menu": "收起菜单",
+  "Expand menu": "展开菜单"
 }

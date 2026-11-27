@@ -7113,5 +7113,16 @@
   "Already issued": "Đã xuất đủ",
   "Enter a number for the low-stock level.": "Nhập một số cho mức tồn thấp.",
   "Nothing stocked at this outlet yet.": "Điểm bán này chưa có hàng tồn.",
-  "This outlet has never held this ingredient. Writing it off will take the balance below zero.": "Điểm bán này chưa từng giữ nguyên liệu này. Xuất hủy sẽ đưa số dư xuống dưới không."
+  "This outlet has never held this ingredient. Writing it off will take the balance below zero.": "Điểm bán này chưa từng giữ nguyên liệu này. Xuất hủy sẽ đưa số dư xuống dưới không.",
+  "Today's board and the Kamra Agent.": "Bảng hôm nay và Trợ lý Kamra.",
+  "Reservations, central reservations, room blocks and groups.": "Đặt phòng, đặt phòng trung tâm, khóa phòng và đoàn.",
+  "Rates": "Giá phòng",
+  "Offers": "Ưu đãi",
+  "Distribution": "Phân phối",
+  "Partners": "Đối tác",
+  "Stay restrictions": "Hạn chế lưu trú",
+  "Packages": "Gói dịch vụ",
+  "Booking links": "Liên kết đặt phòng",
+  "Collapse menu": "Thu gọn menu",
+  "Expand menu": "Mở rộng menu"
 }

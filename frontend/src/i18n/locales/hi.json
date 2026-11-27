@@ -7113,5 +7113,16 @@
   "Already issued": "पहले ही जारी",
   "Enter a number for the low-stock level.": "कम स्टॉक स्तर के लिए एक संख्या डालें।",
   "Nothing stocked at this outlet yet.": "इस आउटलेट पर अभी कोई स्टॉक नहीं है।",
-  "This outlet has never held this ingredient. Writing it off will take the balance below zero.": "इस आउटलेट में यह सामग्री कभी नहीं रही। इसे राइट ऑफ़ करने पर बैलेंस शून्य से नीचे चला जाएगा।"
+  "This outlet has never held this ingredient. Writing it off will take the balance below zero.": "इस आउटलेट में यह सामग्री कभी नहीं रही। इसे राइट ऑफ़ करने पर बैलेंस शून्य से नीचे चला जाएगा।",
+  "Today's board and the Kamra Agent.": "आज का बोर्ड और Kamra एजेंट।",
+  "Reservations, central reservations, room blocks and groups.": "बुकिंग, केंद्रीय आरक्षण, रूम ब्लॉक और समूह।",
+  "Rates": "दरें",
+  "Offers": "ऑफ़र",
+  "Distribution": "वितरण",
+  "Partners": "साझेदार",
+  "Stay restrictions": "ठहराव प्रतिबंध",
+  "Packages": "पैकेज",
+  "Booking links": "बुकिंग लिंक",
+  "Collapse menu": "मेन्यू छोटा करें",
+  "Expand menu": "मेन्यू बड़ा करें"
 }

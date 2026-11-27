@@ -1,0 +1,95 @@
+#!/usr/bin/env node
+/** Navigation registry checks (src/lib/apps.ts against src/App.tsx):
+ *  - every menu item `to` has exactly one home across the rail modules;
+ *  - every in-shell route is reachable: a menu item, under one (a detail
+ *    or sub route), a module's extra prefix, or a known redirect/launcher;
+ *  - every module name, group heading and item label is in the catalog. */
+import fs from "node:fs"
+import path from "node:path"
+import { fileURLToPath } from "node:url"
+import ts from "typescript"
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const read = (p) => fs.readFileSync(path.join(root, p), "utf8")
+
+// Load the registry: transpile apps.ts with its imports stubbed.
+const js = ts.transpileModule(read("src/lib/apps.ts"), {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
+}).outputText.replace(/import\.meta\.env\.PROD/g, "true")
+const icon = new Proxy({}, { get: () => () => null })
+const mod = { exports: {} }
+new Function("require", "module", "exports", js)(
+  (name) => (name === "lucide-react" ? icon : name === "react" ? { useEffect() {}, useState() {} } : {}),
+  mod,
+  mod.exports,
+)
+const { APPS, APP_GATES, appForPath } = mod.exports
+
+const fail = []
+const gates = new Set(APP_GATES.map((g) => g.id))
+
+// 1. one home per screen
+const homes = new Map()
+for (const app of APPS) {
+  if (!gates.has(app.gate)) fail.push(`${app.id}: unknown gate ${app.gate}`)
+  for (const item of app.items) {
+    for (const a of [item.app, ...(item.also ?? []).map((x) => x.app)].filter(Boolean))
+      if (!gates.has(a)) fail.push(`${item.label}: unknown gate ${a}`)
+    if (!item.to) continue
+    if (!homes.has(item.to)) homes.set(item.to, [])
+    homes.get(item.to).push(app.id)
+  }
+}
+for (const [to, apps] of homes) if (apps.length !== 1) fail.push(`${to} is in ${apps.length} modules: ${apps.join(", ")}`)
+
+// 2. every route in the shell is reachable
+const app = read("src/App.tsx")
+const shellStart = app.indexOf("<Route element={<AppShell />}>")
+const routes = [...app.slice(shellStart).matchAll(/<Route\s+(?:index|path="([^"]*)")[^>]*?(element=\{<(\w+))?/gs)]
+  .map((m) => ({ path: m[1] === undefined ? "/" : "/" + m[1], el: m[3] }))
+  .filter((r) => r.path !== "/*")
+const menu = [...homes.keys()]
+const prefixes = APPS.flatMap((a) => a.extraPrefixes ?? [])
+const LAUNCHER = new Set(["/apps", "/settings", "/settings/:section"])
+const unreachable = []
+for (const r of routes) {
+  const p = r.path
+  if (r.el === "Navigate" || LAUNCHER.has(p)) continue
+  const stem = p.split("/:")[0] || "/"
+  const ok =
+    menu.includes(p) ||
+    menu.some((m) => m !== "/" && (stem === m || stem.startsWith(m + "/"))) ||
+    prefixes.some((x) => stem === x.replace(/\/$/, "") || stem.startsWith(x.endsWith("/") ? x : x + "/") || (p !== stem && stem.startsWith(x)))
+  if (!ok) unreachable.push(p)
+}
+for (const p of unreachable) fail.push(`route ${p} is on no menu and under no menu item or module prefix`)
+
+// every redirect target is itself on a menu
+for (const m of app.matchAll(/<Route path="([^"]+)" element=\{<Navigate to="([^"?]+)/g))
+  if (!menu.includes(m[2])) fail.push(`redirect /${m[1]} -> ${m[2]} lands on no menu page`)
+
+// 3. every label is in the catalog
+const catalog = new Set(read("src/i18n/catalog.csv").split("\n").map((l) => {
+  const m = l.replace(/^﻿/, "").match(/^"((?:[^"]|"")*)"|^([^,]*)/)
+  return m[1] !== undefined ? m[1].replace(/""/g, '"') : m[2]
+}))
+const strings = new Set()
+for (const a of APPS) {
+  strings.add(a.name); strings.add(a.description)
+  for (const i of a.items) { strings.add(i.label); if (i.group) strings.add(i.group) }
+}
+for (const s of strings) if (!catalog.has(s)) fail.push(`not in catalog: ${s}`)
+
+// 4. a few paths open the module that owns them
+const owner = (p) => appForPath(p, APPS).id
+for (const [p, want] of [["/", "home"], ["/reports", "reports"], ["/room-board", "rooms"], ["/end-of-day", "finance"],
+  ["/groups", "bookings"], ["/room-types", "rooms"], ["/owner", "finance"], ["/billing/F-1", "finance"],
+  ["/booking-settings/photos", "revenue"], ["/settings/staff", "admin"], ["/settings/fnb", "fnb"], ["/guests/G-1", "guests"],
+  ["/voids-allowances", "reports"], ["/cashier/shift-report", "reports"], ["/tickets", "guests"]])
+  if (owner(p) !== want) fail.push(`${p} opens in ${owner(p)}, expected ${want}`)
+
+if (fail.length) {
+  console.error(fail.map((f) => `nav-check: ${f}`).join("\n"))
+  process.exit(1)
+}
+console.log(`nav-check: ok - ${APPS.length} modules, ${homes.size} menu pages, each in one module; ${routes.length} shell routes reachable`)

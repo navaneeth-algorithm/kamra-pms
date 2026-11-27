@@ -23,7 +23,8 @@
     "dates:check": "node scripts/local-dates-check.mjs",
     "offline:check": "node scripts/offline-check.mjs",
     "bill:check": "node scripts/bill-check.mjs",
-    "money:check": "node scripts/money-check.mjs"
+    "money:check": "node scripts/money-check.mjs",
+    "nav:check": "node scripts/nav-check.mjs"
   },
   "dependencies": {
     "libphonenumber-js": "^1.13.15",

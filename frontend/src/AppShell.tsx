@@ -270,7 +270,7 @@ function AccountMenu({
 }
 
 /** The left rail: every module this user can reach, icon and label; the
- *  active one in brand blue. Collapses to icons (always icons below lg).
+ *  active one in brand blue: each an icon over a short label. Collapses to icons.
  *  Connected apps and the full launcher sit at its foot. */
 function ModuleRail({
   apps,
@@ -296,18 +296,19 @@ function ModuleRail({
     const first = app.items.find((i) => i.to && !i.settings)
     if (first?.to) navigate(first.to, { state: { app: app.id } })
   }
+  // labelled: the icon with a short label under it (12px, up to two
+  // lines); collapsed: icons only, the label kept for screen readers
+  const stacked = drawer || wide
   const label = (text: string) =>
-    drawer ? (
-      <span className="line-clamp-2 block max-w-full break-words text-[0.65rem] font-medium leading-tight">{text}</span>
+    stacked ? (
+      <span className="line-clamp-2 block max-w-full break-words text-xs font-medium leading-tight">{text}</span>
     ) : (
-      <span className={cn("min-w-0 truncate", wide ? "hidden lg:inline" : "sr-only")}>{text}</span>
+      <span className="sr-only">{text}</span>
     )
   const rowCls = (active: boolean) =>
     cn(
-      "flex w-full items-center rounded-lg text-sm font-medium transition-colors",
-      drawer ? "flex-col gap-1 px-1 py-2 text-center" : "gap-2.5 px-2.5 py-2",
-      !drawer && wide && "lg:justify-start",
-      !drawer && "justify-center",
+      "flex w-full items-center justify-center rounded-lg font-medium transition-colors",
+      stacked ? "flex-col gap-1 px-1 py-2 text-center" : "px-2.5 py-2",
       active ? "bg-brand-50 text-brand-700" : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900",
     )
   return (
@@ -363,7 +364,7 @@ function ModuleRail({
             title={collapsed ? t("Expand menu") : t("Collapse menu")}
             aria-label={collapsed ? t("Expand menu") : t("Collapse menu")}
             aria-expanded={!collapsed}
-            className={cn(rowCls(false), "hidden lg:flex")}
+            className={rowCls(false)}
           >
             {collapsed ? (
               <PanelLeftOpen className="size-4 shrink-0 text-zinc-400 rtl:-scale-x-100" strokeWidth={1.75} aria-hidden />
@@ -661,33 +662,17 @@ export default function AppShell() {
     return blocks
   })()
 
-  // the brand heads the rail: the mark always, the name only when the
-  // rail shows labels (lg+, not collapsed)
-  const navBrand = (wordmark: boolean) => (
+  // the brand heads the rail: the mark, with the hotel's (or Kamra's)
+  // name as its tooltip - the narrow rail has no room for a wordmark
+  const navBrand = (
     <NavLink
       to="/"
       end
       aria-label={t("Home")}
       title={brand.name ?? "Kamra PMS"}
-      className={cn(
-        "flex items-center gap-2 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-brand-600",
-        wordmark ? "justify-center lg:justify-start lg:px-1" : "justify-center",
-      )}
+      className="flex items-center justify-center rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
     >
       <img src={brand.logo || asset("kamra-mark.svg")} alt="" className="size-7 shrink-0 object-contain" aria-hidden />
-      {!wordmark ? null : brand.name ? (
-        <span className="hidden min-w-0 leading-tight lg:block">
-          <span className="block truncate text-sm font-semibold text-zinc-900">{brand.name}</span>
-          <span className="block text-xs font-semibold tracking-[0.2em] text-brand-600">KAMRA PMS</span>
-        </span>
-      ) : (
-        <span className="hidden whitespace-nowrap text-lg font-semibold tracking-tight text-zinc-900 lg:inline">
-          kamra
-          <span className="ml-1 align-middle text-xs font-semibold tracking-[0.2em] text-brand-600">
-            PMS
-          </span>
-        </span>
-      )}
     </NavLink>
   )
 
@@ -746,8 +731,8 @@ export default function AppShell() {
       {!kiosk && (
       <aside
         className={cn(
-          "hidden shrink-0 flex-col border-e border-zinc-200 bg-white px-2 py-5 sm:sticky sm:top-0 sm:flex sm:h-screen",
-          railCollapsed ? "w-14" : "w-14 lg:w-44",
+          "hidden shrink-0 flex-col border-e border-zinc-200 bg-white px-1.5 py-5 sm:sticky sm:top-0 sm:flex sm:h-screen",
+          railCollapsed ? "w-14" : "w-[5.5rem]",
         )}
       >
         <ModuleRail
@@ -755,7 +740,7 @@ export default function AppShell() {
           current={currentApp}
           collapsed={railCollapsed}
           onToggle={toggleRail}
-          brand={navBrand(!railCollapsed)}
+          brand={navBrand}
         />
       </aside>
       )}
@@ -776,8 +761,8 @@ export default function AppShell() {
             aria-hidden
           />
           <div className="absolute inset-y-0 start-0 flex w-80 max-w-[90vw] border-e border-zinc-200 bg-white shadow-2xl animate-fade-in">
-            <div className="w-[4.5rem] shrink-0 border-e border-zinc-100 px-1.5 py-5">
-              <ModuleRail apps={apps} current={currentApp} collapsed drawer brand={navBrand(false)} />
+            <div className="w-[5.5rem] shrink-0 border-e border-zinc-100 px-1.5 py-5">
+              <ModuleRail apps={apps} current={currentApp} collapsed drawer brand={navBrand} />
             </div>
             <aside className="flex min-w-0 flex-1 flex-col px-3 py-5">
               <div className="mb-3 flex items-center justify-between gap-2">

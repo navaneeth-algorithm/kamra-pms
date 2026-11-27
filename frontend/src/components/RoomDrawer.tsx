@@ -51,7 +51,7 @@ type Tab = RoomTab
 
 export const HK_TONE: Record<HkStatus, string> = {
   Clean: "border-emerald-300 bg-emerald-50 text-emerald-900",
-  Inspected: "border-sky-300 bg-sky-50 text-sky-900",
+  Inspected: "border-brand-200 bg-brand-50 text-brand-900",
   Ready: "border-teal-400 bg-teal-50 text-teal-900",
   Dirty: "border-amber-300 bg-amber-50 text-amber-900",
   "Out of Order": "border-rose-300 bg-rose-50 text-rose-900",
@@ -343,7 +343,7 @@ function StatusTab({
               >
                 {t(s)}
                 {s === status && (
-                  <span className="block text-[11px] font-medium opacity-70">{t("Now")}</span>
+                  <span className="block text-xs font-medium opacity-70">{t("Now")}</span>
                 )}
               </button>
             ))}
@@ -593,7 +593,7 @@ function Money(props: { label: string; value?: number; strong?: boolean }) {
   useUILanguage()
   return (
     <div className="rounded-lg bg-zinc-50 px-3 py-2">
-      <div className="text-[11px] text-zinc-500">{translate(props.label)}</div>
+      <div className="text-xs text-zinc-500">{translate(props.label)}</div>
       <div
         className={cn(
           "tabular-nums font-semibold",
@@ -678,16 +678,16 @@ function AvailabilityTab({ room }: { room: string }) {
                   }
                   className={cn(
                     "min-w-0 rounded-lg border px-1 py-1.5 text-center",
-                    c.state === "booked" && "border-brand-700 bg-brand-700 text-white",
+                    c.state === "booked" && "border-brand-700 bg-brand-700 dark:bg-blue-700 text-white",
                     c.state === "blocked" && "border-rose-300 bg-rose-100 text-rose-900",
                     c.state === "free" && "border-zinc-200 bg-white text-zinc-700",
                   )}
                 >
-                  <div className="text-[10px] uppercase opacity-70">
+                  <div className="text-xs uppercase opacity-70">
                     {dt.toLocaleDateString(uiDateLocale(loc), { weekday: "short" })}
                   </div>
                   <div className="text-sm font-semibold tabular-nums">{dt.getDate()}</div>
-                  <div className="truncate text-[10px]">
+                  <div className="truncate text-xs">
                     {c.state === "booked"
                       ? c.arrives
                         ? t("Arrives")
@@ -702,7 +702,7 @@ function AvailabilityTab({ room }: { room: string }) {
           </div>
           <div className="mt-3 flex flex-wrap gap-3 text-xs text-zinc-500">
             <span className="inline-flex items-center gap-1">
-              <span className="size-3 rounded bg-brand-700" /> {t("Booked")}
+              <span className="size-3 rounded bg-brand-700 dark:bg-blue-700" /> {t("Booked")}
             </span>
             <span className="inline-flex items-center gap-1">
               <span className="size-3 rounded border border-rose-300 bg-rose-100" /> {t("Held / out of service")}
@@ -777,7 +777,7 @@ function HistoryTab({ room }: { room: string }) {
                     <div className="tabular-nums text-sm font-semibold text-zinc-800">
                       {fmtMoney(s.revenue)}
                     </div>
-                    <div className="text-[11px] text-zinc-400">
+                    <div className="text-xs text-zinc-400">
                       {s.revenue_source === "posted" ? t("room revenue") : t("booked, not posted yet")}
                     </div>
                   </div>

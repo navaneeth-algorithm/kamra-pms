@@ -267,7 +267,7 @@ function PropertyChooser({
                     className="size-full object-cover transition duration-500 group-hover:scale-[1.03]"
                   />
                 ) : (
-                  <div className="flex size-full items-center justify-center bg-brand-900 text-white">
+                  <div className="flex size-full items-center justify-center bg-blue-900 text-white">
                     <span className="text-4xl font-semibold tracking-tight">{initials(p.property_name)}</span>
                   </div>
                 )}
@@ -1148,7 +1148,7 @@ export default function PublicBooking() {
             )}
           </div>
         ) : (
-          <div className="flex h-40 items-end rounded-2xl bg-brand-900 p-6 sm:h-56">
+          <div className="flex h-40 items-end rounded-2xl bg-blue-900 p-6 sm:h-56">
             <span className="text-5xl font-semibold tracking-tight text-white/90">{initials(p.property_name)}</span>
           </div>
         )}
@@ -1237,7 +1237,7 @@ export default function PublicBooking() {
                             <img src={site.cover_image} alt="" loading="lazy"
                               className="size-full object-cover transition duration-500 group-hover:scale-[1.03]" />
                           ) : (
-                            <div className="flex size-full items-center justify-center bg-brand-900 text-white">
+                            <div className="flex size-full items-center justify-center bg-blue-900 text-white">
                               <span className="text-4xl font-semibold tracking-tight">{initials(site.name)}</span>
                             </div>
                           )}
@@ -1834,7 +1834,7 @@ export default function PublicBooking() {
                             <div className="flex items-center gap-1.5">
                               <span className="truncate text-sm font-medium text-zinc-800">{exp.experience_name}</span>
                               {exp.category && (
-                                <span className="shrink-0 rounded-full bg-zinc-100 px-1.5 py-0.5 text-[10px] text-zinc-500">
+                                <span className="shrink-0 rounded-full bg-zinc-100 px-1.5 py-0.5 text-xs text-zinc-500">
                                   {translate(exp.category)}
                                 </span>
                               )}

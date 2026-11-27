@@ -106,13 +106,13 @@ export default function HkLaundry({ rooms }: { rooms: Room[] }) {
         )}
         {o.status === "Collected" && (
           <button
-            className="flex-1 rounded-xl bg-sky-600 py-2.5 text-sm font-semibold text-white"
+            className="flex-1 rounded-xl bg-brand-600 py-2.5 text-sm font-semibold text-white active:bg-brand-700 dark:active:bg-blue-700"
             disabled={busy}
             onClick={() => act(() => call("kamra.laundry.laundry_status", { order: o.name, status: "In Process" }))}>{translate("Send to laundry")}</button>
         )}
         {o.status === "In Process" && (
           <button
-            className="flex-1 rounded-xl bg-emerald-600 py-2.5 text-sm font-semibold text-white"
+            className="flex-1 rounded-xl bg-brand-600 py-2.5 text-sm font-semibold text-white active:bg-brand-700 dark:active:bg-blue-700"
             disabled={busy}
             onClick={() => act(() => call("kamra.laundry.laundry_status", { order: o.name, status: "Ready" }))}>{translate("Mark ready")}</button>
         )}

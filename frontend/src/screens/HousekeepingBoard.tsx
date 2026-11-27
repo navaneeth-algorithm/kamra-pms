@@ -48,14 +48,14 @@ const ATTENDANT: HkStatus[] = ["Dirty", "Clean"]
 
 const tone: Record<HkStatus, string> = {
   Clean: "border-emerald-300 bg-emerald-50 text-emerald-900",
-  Inspected: "border-sky-300 bg-sky-50 text-sky-900",
+  Inspected: "border-brand-200 bg-brand-50 text-brand-900",
   Ready: "border-teal-400 bg-teal-50 text-teal-900",
   Dirty: "border-amber-300 bg-amber-50 text-amber-900",
   "Out of Order": "border-rose-300 bg-rose-50 text-rose-900",
 }
 const dot: Record<HkStatus, string> = {
   Clean: "bg-emerald-500",
-  Inspected: "bg-sky-500",
+  Inspected: "bg-brand-600",
   Ready: "bg-teal-500",
   Dirty: "bg-amber-500",
   "Out of Order": "bg-rose-500",
@@ -317,7 +317,7 @@ export default function HousekeepingBoard() {
                             )}
                           </span>
                         </div>
-                        <div className="mt-0.5 text-[11px] font-medium uppercase tracking-wide opacity-80">
+                        <div className="mt-0.5 text-xs font-medium uppercase tracking-wide opacity-80">
                           {isBlocked(r) ? t("Out of service") : t(r.housekeeping_status)}
                         </div>
                         {isBlocked(r) && r.block?.reason && (
@@ -327,12 +327,12 @@ export default function HousekeepingBoard() {
                           <div className="mt-1 truncate text-xs opacity-80">{r.guest_name}</div>
                         )}
                         {r.day_use && (
-                          <div className="mt-1 inline-flex items-center gap-1 rounded bg-violet-100/80 px-1.5 py-0.5 text-[11px] font-medium text-violet-800">
+                          <div className="mt-1 inline-flex items-center gap-1 rounded bg-violet-100/80 px-1.5 py-0.5 text-xs font-medium text-violet-800">
                             {r.etd ? t("Day use · out {time}", { time: r.etd }) : t("Day use")}
                           </div>
                         )}
                         {r.task && (
-                          <div className="mt-1.5 flex items-center gap-1 truncate rounded bg-white/70 px-1.5 py-0.5 text-[11px] text-zinc-700">
+                          <div className="mt-1.5 flex items-center gap-1 truncate rounded bg-white/70 px-1.5 py-0.5 text-xs text-zinc-700">
                             <User className="size-3 shrink-0" aria-hidden />
                             <span className="truncate">
                               {t(r.task.type)} · {r.task.assignee ?? t("Unassigned")}

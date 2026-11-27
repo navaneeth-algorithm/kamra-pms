@@ -341,7 +341,7 @@ function RoomTile({ r, onOpen }: { r: BoardRoom; onOpen: () => void }) {
         "flex min-h-[6.5rem] w-full min-w-0 flex-col rounded-xl border-2 p-2.5 text-start transition-transform",
         "hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600",
         occupied
-          ? "border-brand-700 bg-brand-700 text-white"
+          ? "border-brand-700 bg-brand-700 dark:bg-blue-700 text-white"
           : out
             ? "border-rose-400 bg-rose-50 text-rose-900"
             : HK_TONE[r.housekeeping_status],
@@ -358,13 +358,13 @@ function RoomTile({ r, onOpen }: { r: BoardRoom; onOpen: () => void }) {
       <div className="mt-auto w-full pt-1">
         {who && <div className="truncate text-sm font-semibold">{who}</div>}
         <div className="flex flex-wrap items-center gap-1">
-          <span className="truncate text-[11px] font-medium uppercase tracking-wide opacity-90">
+          <span className="truncate text-xs font-medium uppercase tracking-wide opacity-90">
             {r.block ? t("Out of service") : t(r.housekeeping_status)}
           </span>
           {r.stay?.departing_today && (
             <span
               className={cn(
-                "inline-flex items-center gap-0.5 rounded px-1 text-[10px] font-semibold",
+                "inline-flex items-center gap-0.5 rounded px-1 text-xs font-semibold",
                 occupied ? "bg-white/20" : "bg-amber-200 text-amber-900",
               )}
             >
@@ -375,7 +375,7 @@ function RoomTile({ r, onOpen }: { r: BoardRoom; onOpen: () => void }) {
           {r.arrival && (
             <span
               className={cn(
-                "inline-flex items-center gap-0.5 rounded px-1 text-[10px] font-semibold",
+                "inline-flex items-center gap-0.5 rounded px-1 text-xs font-semibold",
                 occupied ? "bg-white/20" : "bg-sky-200 text-sky-900",
               )}
             >
@@ -393,10 +393,10 @@ function Legend() {
   const { t } = useT()
   const items: [string, string][] = [
     [t("Clean"), "bg-emerald-100 border-emerald-300"],
-    [t("Inspected"), "bg-sky-100 border-sky-300"],
+    [t("Inspected"), "bg-brand-50 border-brand-200"],
     [t("Dirty"), "bg-amber-100 border-amber-300"],
     [t("Out of service"), "bg-rose-100 border-rose-400"],
-    [t("Occupied"), "bg-brand-700 border-brand-700"],
+    [t("Occupied"), "bg-brand-700 dark:bg-blue-700 border-brand-700"],
   ]
   return (
     <div className="mt-5 flex flex-wrap items-center gap-3 text-xs text-zinc-500">

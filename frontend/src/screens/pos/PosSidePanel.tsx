@@ -175,7 +175,7 @@ export function useStateLabel() {
 export function StateBadge({ state, className }: { state: ListState; className?: string }) {
   const label = useStateLabel()
   return (
-    <span className={cn("rounded-full px-1.5 py-0.5 text-[10px] font-semibold", BADGE[state], className)}>
+    <span className={cn("rounded-full px-1.5 py-0.5 text-xs font-semibold", BADGE[state], className)}>
       {label(state)}
     </span>
   )
@@ -413,7 +413,7 @@ function OrdersTab({ outlet, refreshKey, onOpenBill, onHistory }: {
           </button>
         ))}
         {rows.length > 0 && (
-          <span className="ms-auto text-[11px] text-zinc-400">
+          <span className="ms-auto text-xs text-zinc-400">
             {t("Showing {n}", { n: rows.length })}
             {data && data.rows.length >= 300 ? ` · ${t("capped at 300")}` : ""}
           </span>
@@ -446,7 +446,7 @@ function OrdersTab({ outlet, refreshKey, onOpenBill, onHistory }: {
                       {cur()}{money(r.amount)}
                     </span>
                   </div>
-                  <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-zinc-500">
+                  <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-zinc-500">
                     <StateBadge state={r.state} />
                     <span className="tabular-nums">{shortDay(dayOf(r.time))} {hhmm(r.time)}</span>
                     {r.kot_no ? <span>· {t("KOT {n}", { n: r.kot_no })}</span> : null}
@@ -459,7 +459,7 @@ function OrdersTab({ outlet, refreshKey, onOpenBill, onHistory }: {
           {/* wide table on tablet+ */}
           <div className="hidden min-h-0 flex-1 overflow-auto rounded-xl border border-zinc-200 bg-white md:block">
             <table className="w-full min-w-[52rem] border-collapse text-sm">
-              <thead className="sticky top-0 z-10 bg-zinc-50 text-left text-[11px] font-semibold uppercase tracking-wide text-zinc-500">
+              <thead className="sticky top-0 z-10 bg-zinc-50 text-left text-xs font-semibold uppercase tracking-wide text-zinc-500">
                 <tr className="border-b border-zinc-200">
                   <th className="px-3 py-2.5">{t("Time")}</th>
                   <th className="px-3 py-2.5">{t("Bill")}</th>
@@ -483,11 +483,11 @@ function OrdersTab({ outlet, refreshKey, onOpenBill, onHistory }: {
                     )}>
                     <td className="whitespace-nowrap px-3 py-2.5 tabular-nums text-zinc-600">
                       {shortDay(dayOf(r.time))} {hhmm(r.time)}
-                      {!!r.carried && <span className="ms-1 text-[10px] font-semibold text-rose-600">{t("carried")}</span>}
+                      {!!r.carried && <span className="ms-1 text-xs font-semibold text-rose-600">{t("carried")}</span>}
                     </td>
                     <td className="px-3 py-2.5">
                       <div className="font-semibold text-zinc-800">{translate(r.label)}</div>
-                      <div className="text-[11px] text-zinc-400">
+                      <div className="text-xs text-zinc-400">
                         {r.name}{r.kot_no ? translate(" · KOT {v0}", { v0: String(r.kot_no) }) : ""}
                       </div>
                     </td>
@@ -583,7 +583,7 @@ export function OrderView({ name, onBack, onOpenBill }: {
                   <span className="tabular-nums">{cur()}{money(it.voided ? 0 : it.amount)}</span>
                 </div>
                 {!it.voided && it.fired_at && (
-                  <p className="text-[11px] tabular-nums text-zinc-400">
+                  <p className="text-xs tabular-nums text-zinc-400">
                     {[t("Ordered {time}", { time: hhmm(it.fired_at) }),
                       it.started_at ? t("Started {time}", { time: hhmm(it.started_at) }) : null,
                       it.prepared_at ? t("Plated {time}", { time: hhmm(it.prepared_at) }) : null,
@@ -592,7 +592,7 @@ export function OrderView({ name, onBack, onOpenBill }: {
                   </p>
                 )}
                 {!!it.voided && (
-                  <p className="text-[11px] text-rose-700">
+                  <p className="text-xs text-rose-700">
                     {it.kot_status !== "New" ? t("Voided after the kitchen had it") : t("Voided")}
                     {it.void_reason ? `: ${it.void_reason}` : ""}
                     {it.void_approved_by ? ` · ${t("approved by {name}", { name: it.void_approved_by })}` : ""}
@@ -707,7 +707,7 @@ function GuestTab({ outlet, order, draft, refreshKey, onDraftGuest, onChanged }:
 
       {data.kind === "in_house" && data.stay && (
         <div className="rounded-xl border border-violet-200 bg-violet-50 p-3">
-          <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-violet-700">
+          <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-violet-700">
             <BedDouble className="size-3.5" />{t("In-house guest")}
           </p>
           <p className="mt-1 flex items-center gap-1.5 text-base font-semibold text-violet-950">
@@ -730,7 +730,7 @@ function GuestTab({ outlet, order, draft, refreshKey, onDraftGuest, onChanged }:
         <div className="rounded-xl border border-zinc-200 bg-white p-3">
           <div className="flex items-start justify-between gap-2">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-zinc-400">{t("Customer")}</p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-zinc-400">{t("Customer")}</p>
               <p className="mt-0.5 flex items-center gap-1.5 text-base font-semibold text-zinc-800">
                 {g.full_name}
                 {!!g.vip && <Star className="size-4 fill-amber-400 text-amber-500" aria-label={t("VIP")} />}
@@ -746,7 +746,7 @@ function GuestTab({ outlet, order, draft, refreshKey, onDraftGuest, onChanged }:
 
       {(g?.notes || data.allergy_note) && (
         <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-amber-700">{t("Notes: preferences and allergies")}</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-amber-700">{t("Notes: preferences and allergies")}</p>
           {data.allergy_note && <p className="mt-1 font-semibold">{t("This bill")}: {data.allergy_note}</p>}
           {g?.notes && <p className="mt-1 whitespace-pre-line">{g.notes}</p>}
         </div>
@@ -754,7 +754,7 @@ function GuestTab({ outlet, order, draft, refreshKey, onDraftGuest, onChanged }:
 
       {data.history && data.kind !== "none" && (
         <div className="rounded-xl border border-zinc-200 bg-white p-3">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-zinc-400">{t("At this outlet before")}</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-zinc-400">{t("At this outlet before")}</p>
           {data.history.bills === 0 ? (
             <p className="mt-1 text-sm text-zinc-500">{t("First visit here.")}</p>
           ) : (
@@ -830,7 +830,7 @@ function CustomerFinder({ outlet, busy, replacing, onPick, onCreate }: {
   }
   return (
     <div className="rounded-xl border border-zinc-200 bg-white p-3">
-      <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-zinc-400">
+      <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-zinc-400">
         {replacing ? t("A different customer") : t("Who is this bill for?")}
       </p>
       {!adding ? (
@@ -872,7 +872,7 @@ function CustomerFinder({ outlet, busy, replacing, onPick, onCreate }: {
             className="w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm focus:outline-2 focus:outline-brand-600" />
           <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder={t("Phone")} inputMode="tel"
             className="w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm focus:outline-2 focus:outline-brand-600" />
-          <p className="text-[11px] text-zinc-500">{t("Only a name and phone are kept. A phone already on file reuses that guest.")}</p>
+          <p className="text-xs text-zinc-500">{t("Only a name and phone are kept. A phone already on file reuses that guest.")}</p>
           <div className="flex gap-2">
             <Button className="h-10 flex-1" disabled={busy || (!name.trim() && !phone.trim())}
               onClick={() => onCreate(name.trim(), phone.trim())}>

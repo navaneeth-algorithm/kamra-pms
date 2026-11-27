@@ -73,8 +73,8 @@ const STATUS_STYLE: Record<
   },
   info: {
     label: "Info",
-    dot: "bg-sky-500",
-    text: "text-sky-700",
+    dot: "bg-brand-600",
+    text: "text-brand-700",
     Icon: Info,
   },
 }
@@ -156,7 +156,7 @@ export default function SystemHealth() {
             </CardHeader>
             <CardContent className="grid gap-3 sm:grid-cols-3">
               <div className="rounded-lg border border-zinc-100 bg-zinc-50 px-3 py-2">
-                <p className="text-[11px] font-medium uppercase tracking-wider text-zinc-400">
+                <p className="text-xs font-medium uppercase tracking-wider text-zinc-400">
                   {t("Installed")}
                 </p>
                 <p className="mt-0.5 font-mono text-sm font-semibold">
@@ -167,7 +167,7 @@ export default function SystemHealth() {
                 </p>
               </div>
               <div className="rounded-lg border border-zinc-100 bg-zinc-50 px-3 py-2">
-                <p className="text-[11px] font-medium uppercase tracking-wider text-zinc-400">
+                <p className="text-xs font-medium uppercase tracking-wider text-zinc-400">
                   {t("Latest on GitHub")}
                 </p>
                 <p className="mt-0.5 font-mono text-sm font-semibold">
@@ -186,7 +186,7 @@ export default function SystemHealth() {
                 )}
               </div>
               <div className="rounded-lg border border-zinc-100 bg-zinc-50 px-3 py-2">
-                <p className="text-[11px] font-medium uppercase tracking-wider text-zinc-400">
+                <p className="text-xs font-medium uppercase tracking-wider text-zinc-400">
                   {t("Site")}
                 </p>
                 <p className="mt-0.5 truncate font-mono text-sm font-semibold">

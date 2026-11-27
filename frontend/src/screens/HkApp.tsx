@@ -64,7 +64,7 @@ interface HkRoom {
 const hkTone: Record<HkRoom["housekeeping_status"], string> = {
   Clean: "border-emerald-300 bg-emerald-50 text-emerald-900",
   Ready: "border-emerald-400 bg-emerald-100 text-emerald-950",
-  Inspected: "border-sky-300 bg-sky-50 text-sky-900",
+  Inspected: "border-brand-200 bg-brand-50 text-brand-900",
   Dirty: "border-amber-300 bg-amber-50 text-amber-900",
   "Out of Order": "border-rose-300 bg-rose-50 text-rose-900",
 }
@@ -214,7 +214,7 @@ export default function HkApp() {
         <button
           disabled={busy === task.name}
           onClick={() => run(task.name, "kamra.api.hk_claim_task")}
-          className="mt-3 w-full rounded-xl bg-brand-600 py-3 text-base font-semibold text-white active:bg-brand-700"
+          className="mt-3 w-full rounded-xl bg-brand-600 py-3 text-base font-semibold text-white active:bg-brand-700 dark:active:bg-blue-700"
         >
           {t("Take this room")}
         </button>
@@ -261,7 +261,7 @@ export default function HkApp() {
             <button
               disabled={busy === task.name}
               onClick={() => run(task.name, "kamra.api.hk_accept_task")}
-              className="flex-1 rounded-xl bg-brand-600 py-3 text-base font-semibold text-white active:bg-brand-700"
+              className="flex-1 rounded-xl bg-brand-600 py-3 text-base font-semibold text-white active:bg-brand-700 dark:active:bg-blue-700"
             >
               {t("Accept")}
             </button>
@@ -350,7 +350,7 @@ export default function HkApp() {
                 disabled={busy === task.name || !supervisor}
                 title={(supervisor ? undefined : t("A supervisor passes the inspection"))}
                 onClick={() => run(task.name, "kamra.api.hk_update_task", { status: "Verified" })}
-                className="flex-1 rounded-xl bg-sky-600 py-3 text-base font-semibold text-white active:bg-sky-700 disabled:opacity-50"
+                className="flex-1 rounded-xl bg-brand-600 py-3 text-base font-semibold text-white active:bg-brand-700 dark:active:bg-blue-700 disabled:opacity-50"
               >
                 {supervisor ? t("Pass inspection ✓") : t("Supervisor passes")}
               </button>
@@ -358,7 +358,7 @@ export default function HkApp() {
               <button
                 disabled={busy === task.name}
                 onClick={() => run(task.name, "kamra.api.hk_update_task", { status: "Done" })}
-                className="flex-1 rounded-xl bg-brand-600 py-3 text-base font-semibold text-white active:bg-brand-700"
+                className="flex-1 rounded-xl bg-brand-600 py-3 text-base font-semibold text-white active:bg-brand-700 dark:active:bg-blue-700"
               >
                 {t("Done ✓")}
               </button>
@@ -498,12 +498,12 @@ export default function HkApp() {
                     <BedDouble className="size-4" aria-hidden />
                   )}
                 </div>
-                <div className="mt-0.5 text-[10px] font-medium uppercase tracking-wide opacity-70">
+                <div className="mt-0.5 text-xs font-medium uppercase tracking-wide opacity-70">
                   {t(r.housekeeping_status)}
                 </div>
                 <div className="mt-1 flex items-center justify-center gap-1">
                   {r.arrival_today && (
-                    <span className="inline-flex items-center gap-0.5 text-[9px] font-medium">
+                    <span className="inline-flex items-center gap-0.5 text-xs font-medium">
                       <Plane className="size-3" aria-label={translate("Arrival today")} />
                       {r.eta || ""}
                     </span>

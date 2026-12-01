@@ -9502,6 +9502,8 @@ def property_locale(property: str):
 	pack = pack_for(property)
 	return {**pack.locale(prop), **front_desk_vocabulary(pack),
 	        "integrations": integrations(pack),
+	        # the menu lists country-only settings pages (ZATCA) only here
+	        "country": prop.get("country") or "",
 	        # the rate the server puts on any food & beverage charge, whatever
 	        # rate the caller picked (_resolve_charge_gst) - so the folio's
 	        # charge form shows the rate that will apply instead of a choice

@@ -834,6 +834,7 @@ Agreed,Agreed,متفق عليه,Acordado,Concordo,已同意,screens/BanquetFunct
 "Agreed charge / night, all of them","Agreed charge / night, all of them",الرسوم المتفق عليها / ليلة، لجميعهم,Cargo por noche acordado para todos los huéspedes adicionales,"Taxa/noite acordada, todas",约定的每晚费用（全部房间）,components/BookingDialog.tsx,,translated
 Agrees with folios,Agrees with folios,مطابق للفواتير,Concuerda con los folios,Concorda com os fólios,与客账一致,screens/AuditPack.tsx,,translated
 AI,AI,ذكاء اصطناعي,IA,IA,AI,AppShell.tsx,,translated
+AI access (MCP),AI access (MCP),وصول الذكاء الاصطناعي (MCP),Acceso de IA (MCP),Acesso de IA (MCP),AI 访问（MCP）,,,translated
 AI access at this property,AI access at this property,وصول الذكاء الاصطناعي في هذا العقار,Acceso de IA en este alojamiento,Acesso de IA nesta propriedade,本酒店的 AI 访问权限,screens/settings/McpAccessPage.tsx,,translated
 AI access for {name},AI access for {name},وصول الذكاء الاصطناعي لـ {name},Acceso de IA para {name},Acesso de IA para {name},{name} 的 AI 访问权限,screens/settings/McpAccessPage.tsx,name,translated
 AI access over MCP,AI access over MCP,وصول الذكاء الاصطناعي عبر MCP,Acceso de IA mediante MCP,Acesso de IA através do MCP,通过 MCP 的 AI 访问,screens/settings/McpAccessPage.tsx,,translated
@@ -6764,6 +6765,7 @@ upload returned no file URL,upload returned no file URL,لم يُرجع الرف
 Uploading,Uploading,جارٍ الرفع,Subiendo,Carregando,上传中,components/IdDocumentField.tsx,,translated
 Uploading…,Uploading…,جارٍ الرفع…,Subiendo…,Carregando…,上传中…,components/ImageField.tsx,,translated
 Urgent,Urgent,عاجلة,Urgente,Urgente,紧急,,,translated
+Usage reporting,Usage reporting,تقارير الاستخدام,Informes de uso,Relatório de uso,使用情况报告,,,translated
 Use camera,Use camera,استخدام الكاميرا,Usar cámara,Usar câmera,使用摄像头,components/IdScan.tsx,,translated
 Use F&B setting,Use F&B setting,استخدام إعداد الأطعمة والمشروبات,Usar configuración de Alimentos y bebidas,Usar configuração de F&B,使用餐饮设置,,,translated
 Use property default ({n} days),Use property default ({n} days),استخدام الإعداد الافتراضي للعقار ({n} أيام),Usar el plazo predeterminado del alojamiento ({n} días),Usar propriedade padrão ({n} dias),使用酒店默认（{n} 天）,components/CreditTermsEditor.tsx,n,translated

@@ -9,7 +9,14 @@
     Every app is open and included - Kamra is fully open source. */
 
 import {
+  Activity,
   BadgePercent,
+  Bot,
+  CreditCard,
+  FileCheck2,
+  Languages,
+  ToggleRight,
+  Webhook,
   Share2,
   Network,
   MessageCircle,
@@ -80,6 +87,7 @@ import {
 import { useEffect, useState } from "react"
 
 import { call } from "./api"
+import { locale } from "./money"
 
 import { hasPerm, type Can } from "./can"
 
@@ -234,6 +242,9 @@ export interface AppNavItem {
    *  it is the page you are on). Menu only: search, links, breadcrumbs and
    *  who may open it are unchanged. */
   advanced?: boolean
+  /** Listed only where the property has it, as the Settings hub lists
+   *  the page: "verify" with Kamra Verify on, "zatca" in Saudi Arabia. */
+  when?: "verify" | "zatca"
 }
 
 export interface AppDef {
@@ -521,14 +532,43 @@ export const APPS: AppDef[] = [
     claims: true,
     extraPrefixes: ["/settings", "/booking-settings", "/menu"],
     items: [
-      // General
+      // General - the hub's property pages; each admin-only page keeps the
+      // hub's own rule (Hotel Admin, System Manager, Administrator)
       { to: "/settings/general", label: "General settings", icon: SettingsIcon, group: "General" },
-      { to: "/settings/staff", label: "Staff & Access", icon: UserCog, group: "General" },
+      // the hub shows Stay policies to its editors: admins and Revenue Managers
+      { to: "/settings/policies", label: "Stay policies", icon: ScrollText, group: "General",
+        roles: ADMIN_ROLES, also: [{ app: "revenue", roles: ["Revenue Manager"] }] },
+      { to: "/settings/privacy", label: "Privacy & data", icon: ShieldCheck, group: "General",
+        roles: ADMIN_ROLES },
+      { to: "/settings/languages", label: "Languages", icon: Languages, group: "General",
+        roles: ADMIN_ROLES },
+      { to: "/settings/usage", label: "Usage reporting", icon: Activity, group: "General",
+        roles: ADMIN_ROLES },
       { to: "/finish-setup", label: "Finish setup", icon: ListChecks, group: "General",
         keywords: ["onboarding", "checklist", "getting started", "setup wizard"] },
       { to: "/go-live", label: "Go-live Import", icon: FileUp, group: "General",
         keywords: ["Data import", "Import", "Migrate"] },
       { to: "/setup", label: "New Property", icon: Plus, group: "General",
+        roles: ["System Manager", "Administrator"] },
+      // Access
+      { to: "/settings/staff", label: "Staff & Access", icon: UserCog, group: "Access" },
+      { to: "/settings/modules", label: "Modules", icon: ToggleRight, group: "Access",
+        roles: ADMIN_ROLES },
+      { to: "/settings/claude", label: "AI access (MCP)", icon: LayoutGrid, group: "Access",
+        roles: ADMIN_ROLES },
+      // Integrations
+      { to: "/settings/payments", label: "Payments", icon: CreditCard, group: "Integrations",
+        roles: ADMIN_ROLES },
+      { to: "/settings/ai", label: "AI assistant", icon: Bot, group: "Integrations",
+        roles: ADMIN_ROLES },
+      { to: "/settings/webhooks", label: "Webhooks", icon: Webhook, group: "Integrations",
+        roles: ADMIN_ROLES },
+      { to: "/settings/verify", label: "Kamra Verify", icon: FileCheck2, group: "Integrations",
+        roles: ADMIN_ROLES, when: "verify" },
+      { to: "/settings/zatca", label: "ZATCA e-invoicing", icon: FileCheck2, group: "Integrations",
+        roles: ADMIN_ROLES, when: "zatca" },
+      { to: "/marketplace", label: "Marketplace", icon: Store, group: "Integrations" },
+      { to: "/developers", label: "Developers", icon: Code2, group: "Integrations",
         roles: ["System Manager", "Administrator"] },
       // Front desk
       { to: "/settings/front-desk", label: "Front desk settings", icon: SettingsIcon, group: "Front desk",
@@ -599,10 +639,6 @@ export const APPS: AppDef[] = [
         roles: MONEY_ROLES },
       { to: "/settings/finance", label: "Finance settings", icon: SettingsIcon, group: "Finance", app: "finance",
         roles: MONEY_ROLES },
-      // Integrations
-      { to: "/marketplace", label: "Marketplace", icon: Store, group: "Integrations" },
-      { to: "/developers", label: "Developers", icon: Code2, group: "Integrations",
-        roles: ["System Manager", "Administrator"] },
       // System
       { to: "/health", label: "System Health", icon: HeartPulse, group: "System" },
       { href: `${DESK}/app/build`, label: "Frappe Desk", icon: ExternalLink, group: "System",
@@ -699,9 +735,22 @@ export function visibleApps(roles: string[], modules?: string[], can: Can = null
   return APPS.map((a) => ({
     ...a,
     items: a.items.filter((i) =>
+      shownHere(i) &&
       accessOf(i, a.gate).some((x) => open.has(x.app) && passes(x, roles, can)),
     ),
   })).filter((a) => a.items.some((i) => i.to || i.href))
+}
+
+/** Does this property have the page at all (`when`)? Read from the
+ *  property's locale, which the shell reloads on a property switch; off
+ *  until it answers, as the hub hides them until its schema loads. */
+function shownHere(item: AppNavItem): boolean {
+  if (!item.when) return true
+  const loc = typeof locale === "function" ? locale() : undefined
+  if (!loc) return false
+  if (item.when === "verify")
+    return !!(loc.integrations?.verify_tax_id || loc.integrations?.verify_guest_id)
+  return loc.country === "Saudi Arabia"
 }
 
 /** The sub-menu's entries: everything when "Show all pages" is on;

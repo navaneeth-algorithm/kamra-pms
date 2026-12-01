@@ -7124,5 +7124,18 @@
   "Packages": "Pacotes",
   "Booking links": "Links de reserva",
   "Collapse menu": "Recolher menu",
-  "Expand menu": "Expandir menu"
+  "Expand menu": "Expandir menu",
+  "Pranele Agent": "Agente Pranele",
+  "The Pranele version this site is running": "A versão Pranele que este site está executando",
+  "Get your own Pranele →": "Obtenha seu próprio Pranele →",
+  "Enter the email or username for your Pranele account. If it is registered, we will send a reset link.": "Digite o e-mail ou usuário da sua conta Pranele. Se estiver registado, enviaremos um link para redefinir.",
+  "Today's board and the Pranele Agent.": "O painel de hoje e o Agente Pranele.",
+  "Ask Pranele Agent to help": "Peça ajuda ao Agente Pranele",
+  "This browser can't use the microphone. Type instead, or open Pranele in Chrome or Safari.": "Este navegador não consegue usar o microfone. Digite ou abra o Pranele no Chrome ou Safari.",
+  "Ask how to do anything in Pranele - I'll walk you through it.": "Pergunte como fazer qualquer coisa em Pranele - eu orientarei você.",
+  "Pranele Agent for staff. Pick a provider, paste the key, Test. Claude Desktop is MCP (Pranele Agent → Connect your AI) - not an Anthropic key in this form.": "Agente Pranele para a equipe. Escolha um provedor, insira a chave e teste. O Claude Desktop usa MCP (Agente Pranele → Conectar sua IA) - não requer uma chave da Anthropic neste formulário.",
+  "Pranele Agent → Connect your AI": "Agente Pranele → Conecte sua IA",
+  "Pranele Agent → AI Provider": "Agente Pranele → Provedor de IA",
+  "Bring your own AI key for Pranele Agent in the console.": "Traga sua própria chave de IA para o Agente Pranele no console.",
+  "When forecast occupancy for a date crosses a threshold, quotes carry the premium automatically and no rate may sell below the hurdle. A room-type tier beats the all-types tier. Guardrails (floor and ceiling) only bound rates set through set_room_rate - Pranele Agent, MCP or the API - not these premiums, staff seasons or quotes.": "Quando a ocupação prevista para uma data ultrapassa um limite, as cotações carregam o prêmio automaticamente e nenhuma tarifa pode ser vendida abaixo da barreira. Uma camada de tipo de quarto supera a camada de todos os tipos. As proteções (piso e teto) vinculam apenas as taxas definidas por meio de set_room_rate - Agente Pranele, MCP ou API - e não esses prêmios, temporadas de funcionários ou cotações."
 }

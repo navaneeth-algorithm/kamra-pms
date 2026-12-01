@@ -7124,5 +7124,18 @@
   "Packages": "套餐",
   "Booking links": "预订链接",
   "Collapse menu": "收起菜单",
-  "Expand menu": "展开菜单"
+  "Expand menu": "展开菜单",
+  "Pranele Agent": "Pranele 智能助手",
+  "The Pranele version this site is running": "本站点运行的 Pranele 版本",
+  "Get your own Pranele →": "获取你自己的 Pranele →",
+  "Enter the email or username for your Pranele account. If it is registered, we will send a reset link.": "输入 Pranele 账号的邮箱或用户名。若已注册，我们将发送重置链接。",
+  "Today's board and the Pranele Agent.": "今日看板和 Pranele 智能助手。",
+  "Ask Pranele Agent to help": "请 Pranele 智能助手协助",
+  "This browser can't use the microphone. Type instead, or open Pranele in Chrome or Safari.": "此浏览器无法使用麦克风。请改用输入，或在 Chrome 或 Safari 中打开 Pranele。",
+  "Ask how to do anything in Pranele - I'll walk you through it.": "询问 Pranele 的任何操作 - 我会带你完成。",
+  "Pranele Agent for staff. Pick a provider, paste the key, Test. Claude Desktop is MCP (Pranele Agent → Connect your AI) - not an Anthropic key in this form.": "供员工使用的 Pranele 智能助手。选择提供商、粘贴密钥、测试。Claude Desktop 使用 MCP（Pranele 智能助手 → 连接你的 AI），不是在此表单填写 Anthropic 密钥。",
+  "Pranele Agent → Connect your AI": "Pranele 智能助手 → 连接你的 AI",
+  "Pranele Agent → AI Provider": "Pranele 智能助手 → AI 提供商",
+  "Bring your own AI key for Pranele Agent in the console.": "在控制台为 Pranele 智能助手配置你自己的 AI 密钥。",
+  "When forecast occupancy for a date crosses a threshold, quotes carry the premium automatically and no rate may sell below the hurdle. A room-type tier beats the all-types tier. Guardrails (floor and ceiling) only bound rates set through set_room_rate - Pranele Agent, MCP or the API - not these premiums, staff seasons or quotes.": "当某日预测入住率达到阈值时，报价自动加价，且房价不得低于门槛房价。房型档位优先于全房型档位。房价限制（上下限）仅约束通过 set_room_rate 设置的房价（Pranele 智能助手、MCP 或 API），不约束上述加价、人工季节价或报价。"
 }

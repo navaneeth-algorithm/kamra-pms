@@ -48,7 +48,6 @@ import {
   setCurrentProperty,
   type PropertyRow,
 } from "./lib/api"
-import { asset } from "./lib/asset"
 import { useAuth } from "./lib/auth"
 import { subscribeRealtime } from "./lib/realtime"
 import { getTheme, setTheme } from "./lib/theme"
@@ -601,7 +600,8 @@ export default function AppShell() {
   const [property, setProperty] = useState(getCurrentProperty())
   const [demoMode, setDemoMode] = useState(false)
   const [build, setBuild] = useState<string | null>(null)
-  // co-branding: the hotel's name and logo on top, Kamra PMS kept beneath
+  // co-branding: the hotel's name rides in the tab title and the brand
+  // tooltip; the rail itself shows the plain-text Pranele wordmark
   const [brand, setBrand] = useState<{ name: string | null; logo: string | null }>({ name: null, logo: null })
   const [navOpen, setNavOpen] = useState(false)
 
@@ -609,7 +609,7 @@ export default function AppShell() {
     getSiteInfo().then((info) => {
       setBuild(versionLabel(info))
       setBrand({ name: info.brand_name ?? null, logo: info.brand_logo ?? null })
-      document.title = info.brand_name ? `${info.brand_name} · Kamra PMS` : "Kamra PMS"
+      document.title = info.brand_name ? `${info.brand_name} · Pranele` : "Pranele"
     })
   }, [])
 
@@ -909,8 +909,8 @@ export default function AppShell() {
     return blocks
   })()
 
-  // the brand heads the rail: the mark, with the hotel's (or Kamra's)
-  // name as its tooltip - the narrow rail has no room for a wordmark
+  // the brand heads the rail: the plain-text Pranele wordmark (just "P"
+  // when the rail is collapsed), with the hotel's own name as its tooltip
   // The banner and nags above the shell push the sticky, screen-tall side
   // columns down by their height; the columns pad their foot by the same
   // amount (--shell-top) so it is never cut off below the window.
@@ -931,10 +931,12 @@ export default function AppShell() {
       to="/"
       end
       aria-label={t("Home")}
-      title={brand.name ?? "Kamra PMS"}
-      className="flex items-center justify-center rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
+      title={brand.name ?? "Pranele"}
+      className="flex h-7 min-w-0 max-w-full items-center justify-center rounded-lg px-1 outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
     >
-      <img src={brand.logo || asset("kamra-mark.svg")} alt="" className="size-7 shrink-0 object-contain" aria-hidden />
+      <span className="truncate text-sm font-bold tracking-tight text-brand-700" aria-hidden>
+        {railCollapsed ? "P" : "Pranele"}
+      </span>
     </NavLink>
   )
 
@@ -975,9 +977,9 @@ export default function AppShell() {
       {build ? (
         <p
           className="px-2.5 pt-2 text-xs text-zinc-400"
-          title={t("The Kamra version this site is running")}
+          title={t("The Pranele version this site is running")}
         >
-          Kamra v{build}
+          Pranele v{build}
         </p>
       ) : null}
     </>
@@ -1000,7 +1002,7 @@ export default function AppShell() {
             href="https://kamrapms.com"
             className="underline underline-offset-2 hover:text-black"
           >
-            {t("Get your own Kamra →")}
+            {t("Get your own Pranele →")}
           </a>
         </div>
       )}
@@ -1120,7 +1122,7 @@ export default function AppShell() {
                 onClick={() => setAgentOpen((o) => !o)}
                 aria-pressed={agentOpen}
                 aria-keyshortcuts="Control+J Meta+J"
-                title={agentOpen ? t("Hide Kamra Agent (Ctrl+J)") : t("Ask Kamra Agent (Ctrl+J)")}
+                title={agentOpen ? t("Hide Pranele Agent (Ctrl+J)") : t("Ask Pranele Agent (Ctrl+J)")}
                 className={cn(
                   "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-sm font-medium transition-colors",
                   agentOpen
@@ -1184,14 +1186,14 @@ export default function AppShell() {
             aria-hidden
           />
           <aside
-            aria-label={t("Kamra Agent")}
+            aria-label={t("Pranele Agent")}
             className="fixed inset-y-0 end-0 z-50 flex w-[24rem] max-w-[92vw] flex-col border-s border-zinc-200/80 bg-panel shadow-2xl animate-sheet-in lg:sticky lg:inset-auto lg:top-0 lg:z-auto lg:h-screen lg:pb-[var(--shell-top,0px)] lg:max-w-none lg:shrink-0 lg:shadow-none lg:animate-none xl:w-[26rem]"
           >
             <div className="flex items-center gap-2 border-b border-zinc-200/80 px-3 py-2.5">
               <span className="grid size-7 place-items-center rounded-lg bg-brand-600 text-white">
                 <Sparkles className="size-4" aria-hidden />
               </span>
-              <span className="min-w-0 flex-1 truncate text-sm font-semibold text-zinc-900">{t("Kamra Agent")}</span>
+              <span className="min-w-0 flex-1 truncate text-sm font-semibold text-zinc-900">{t("Pranele Agent")}</span>
               <button
                 type="button"
                 onClick={() => setAgentChat((n) => n + 1)}

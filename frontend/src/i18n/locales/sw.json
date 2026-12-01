@@ -7124,5 +7124,18 @@
   "Packages": "Vifurushi",
   "Booking links": "Viungo vya kuhifadhi",
   "Collapse menu": "Kunja menyu",
-  "Expand menu": "Panua menyu"
+  "Expand menu": "Panua menyu",
+  "Pranele Agent": "Wakala wa Pranele",
+  "The Pranele version this site is running": "Toleo la Pranele linaloendeshwa na tovuti hii",
+  "Get your own Pranele →": "Pata Pranele yako mwenyewe →",
+  "Enter the email or username for your Pranele account. If it is registered, we will send a reset link.": "Weka barua pepe au jina la mtumiaji la akaunti yako ya Pranele. Ikiwa imesajiliwa, tutatuma kiungo cha kuweka upya.",
+  "Today's board and the Pranele Agent.": "Ubao wa leo na Wakala wa Pranele.",
+  "Ask Pranele Agent to help": "Muombe Pranele Agent akusaidie",
+  "This browser can't use the microphone. Type instead, or open Pranele in Chrome or Safari.": "Kivinjari hiki hakiwezi kutumia kipaza sauti. Andika badala yake, au fungua Pranele kwenye Chrome au Safari.",
+  "Ask how to do anything in Pranele - I'll walk you through it.": "Uliza jinsi ya kufanya chochote katika Pranele - nitakuongoza hatua kwa hatua.",
+  "Pranele Agent for staff. Pick a provider, paste the key, Test. Claude Desktop is MCP (Pranele Agent → Connect your AI) - not an Anthropic key in this form.": "Wakala wa Pranele kwa wafanyakazi. Chagua mtoa huduma, bandika ufunguo, Jaribu. Claude Desktop ni MCP (Wakala wa Pranele → Unganisha AI yako) - si ufunguo wa Anthropic kwenye fomu hii.",
+  "Pranele Agent → Connect your AI": "Wakala wa Pranele → Unganisha AI yako",
+  "Pranele Agent → AI Provider": "Pranele Agent → Mtoa Huduma wa AI",
+  "Bring your own AI key for Pranele Agent in the console.": "Tumia ufunguo wako wa AI kwa Pranele Agent kwenye dashibodi.",
+  "When forecast occupancy for a date crosses a threshold, quotes carry the premium automatically and no rate may sell below the hurdle. A room-type tier beats the all-types tier. Guardrails (floor and ceiling) only bound rates set through set_room_rate - Pranele Agent, MCP or the API - not these premiums, staff seasons or quotes.": "Ukaliaji unaotarajiwa kwa tarehe ukivuka kiwango, nukuu hubeba nyongeza moja kwa moja na hakuna bei inayoweza kuuzwa chini ya kizingiti. Kiwango cha aina ya chumba hushinda kiwango cha aina zote. Mipaka (chini na juu) hudhibiti tu bei zilizowekwa kupitia set_room_rate - Pranele Agent, MCP au API - si nyongeza hizi, misimu ya wafanyakazi au nukuu."
 }

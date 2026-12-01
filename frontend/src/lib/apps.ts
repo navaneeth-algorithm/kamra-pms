@@ -256,11 +256,11 @@ export const APPS: AppDef[] = [
     name: "Home",
     icon: Home,
     tint: APP_TILE,
-    description: "Today's board and the Kamra Agent.",
+    description: "Today's board and the Pranele Agent.",
     gate: "front-desk",
     items: [
       { to: "/", label: "Today", icon: Home, group: "Today" },
-      { to: "/assistant", label: "Kamra Agent", icon: Sparkles, featured: true, group: "Today",
+      { to: "/assistant", label: "Pranele Agent", icon: Sparkles, featured: true, group: "Today",
         keywords: ["AI", "Assistant", "Copilot", "Ask"] },
     ],
     extraPrefixes: ["/agents"],

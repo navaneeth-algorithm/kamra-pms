@@ -7124,5 +7124,18 @@
   "Packages": "Gói dịch vụ",
   "Booking links": "Liên kết đặt phòng",
   "Collapse menu": "Thu gọn menu",
-  "Expand menu": "Mở rộng menu"
+  "Expand menu": "Mở rộng menu",
+  "Pranele Agent": "Pranele Agent",
+  "The Pranele version this site is running": "Phiên bản Pranele trang này đang chạy",
+  "Get your own Pranele →": "Có Pranele của riêng bạn →",
+  "Enter the email or username for your Pranele account. If it is registered, we will send a reset link.": "Nhập email hoặc tên người dùng của tài khoản Pranele. Nếu đã đăng ký, chúng tôi sẽ gửi liên kết đặt lại.",
+  "Today's board and the Pranele Agent.": "Bảng hôm nay và Trợ lý Pranele.",
+  "Ask Pranele Agent to help": "Nhờ Pranele Agent hỗ trợ",
+  "This browser can't use the microphone. Type instead, or open Pranele in Chrome or Safari.": "Trình duyệt này không dùng được micro. Hãy gõ thay thế, hoặc mở Pranele bằng Chrome hoặc Safari.",
+  "Ask how to do anything in Pranele - I'll walk you through it.": "Hỏi cách làm bất cứ việc gì trong Pranele - tôi sẽ hướng dẫn bạn.",
+  "Pranele Agent for staff. Pick a provider, paste the key, Test. Claude Desktop is MCP (Pranele Agent → Connect your AI) - not an Anthropic key in this form.": "Pranele Agent cho nhân viên. Chọn nhà cung cấp, dán khóa, Kiểm tra. Claude Desktop dùng MCP (Pranele Agent → Kết nối AI của bạn) - không phải khóa Anthropic trong biểu mẫu này.",
+  "Pranele Agent → Connect your AI": "Pranele Agent → Kết nối AI của bạn",
+  "Pranele Agent → AI Provider": "Pranele Agent → Nhà cung cấp AI",
+  "Bring your own AI key for Pranele Agent in the console.": "Dùng khóa AI của riêng bạn cho Pranele Agent trong bảng điều khiển.",
+  "When forecast occupancy for a date crosses a threshold, quotes carry the premium automatically and no rate may sell below the hurdle. A room-type tier beats the all-types tier. Guardrails (floor and ceiling) only bound rates set through set_room_rate - Pranele Agent, MCP or the API - not these premiums, staff seasons or quotes.": "Khi công suất phòng dự báo cho một ngày vượt ngưỡng, báo giá tự động cộng phụ thu và không giá nào được bán dưới giá ngưỡng. Bậc theo loại phòng ưu tiên hơn bậc cho mọi loại. Giới hạn giá (sàn và trần) chỉ giới hạn các mức giá được đặt qua set_room_rate - Pranele Agent, MCP hoặc API - không áp dụng cho các phụ thu này, mùa do nhân viên đặt hay báo giá."
 }

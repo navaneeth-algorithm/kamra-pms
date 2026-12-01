@@ -7124,5 +7124,18 @@
   "Packages": "الباقات",
   "Booking links": "روابط الحجز",
   "Collapse menu": "طي القائمة",
-  "Expand menu": "توسيع القائمة"
+  "Expand menu": "توسيع القائمة",
+  "Pranele Agent": "وكيل Pranele",
+  "The Pranele version this site is running": "إصدار Pranele الذي يعمل عليه هذا الموقع",
+  "Get your own Pranele →": "احصل على Pranele الخاص بك ←",
+  "Enter the email or username for your Pranele account. If it is registered, we will send a reset link.": "أدخل البريد أو اسم المستخدم لحسابك في Pranele. إن كان مسجلاً سنرسل رابط إعادة التعيين.",
+  "Today's board and the Pranele Agent.": "لوحة اليوم ووكيل Pranele.",
+  "Ask Pranele Agent to help": "اطلب المساعدة من وكيل Pranele",
+  "This browser can't use the microphone. Type instead, or open Pranele in Chrome or Safari.": "هذا المتصفح لا يستخدم الميكروفون. اكتب بدلاً من ذلك، أو افتح كمرة في كروم أو سفاري.",
+  "Ask how to do anything in Pranele - I'll walk you through it.": "اسأل كيف تنجز أي مهمة في Pranele وسأرشدك خطوة بخطوة.",
+  "Pranele Agent for staff. Pick a provider, paste the key, Test. Claude Desktop is MCP (Pranele Agent → Connect your AI) - not an Anthropic key in this form.": "Pranele Agent للموظفين. اختر مزودا، والصق المفتاح، ثم اختبر. Claude Desktop يعمل عبر MCP (Pranele Agent ← اربط الذكاء الاصطناعي)، وليس بمفتاح Anthropic في هذا النموذج.",
+  "Pranele Agent → Connect your AI": "Pranele Agent ← اربط الذكاء الاصطناعي",
+  "Pranele Agent → AI Provider": "وكيل Pranele ← مزوّد الذكاء الاصطناعي",
+  "Bring your own AI key for Pranele Agent in the console.": "استخدم مفتاح الذكاء الاصطناعي الخاص بك لوكيل Pranele في لوحة التحكم.",
+  "When forecast occupancy for a date crosses a threshold, quotes carry the premium automatically and no rate may sell below the hurdle. A room-type tier beats the all-types tier. Guardrails (floor and ceiling) only bound rates set through set_room_rate - Pranele Agent, MCP or the API - not these premiums, staff seasons or quotes.": "عندما يتجاوز الإشغال المتوقع لتاريخ ما حدًا معينًا، تتضمن عروض الأسعار العلاوة تلقائيًا ولا يُباع أي سعر دون الحد الأدنى. مستوى نوع الغرفة يتقدم على مستوى كل الأنواع. الضوابط (الحد الأدنى والأعلى) تقيّد فقط الأسعار المحددة عبر set_room_rate (Pranele Agent أو MCP أو API)، وليس هذه العلاوات أو مواسم الموظفين أو عروض الأسعار."
 }

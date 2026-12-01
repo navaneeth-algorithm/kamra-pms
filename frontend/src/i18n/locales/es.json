@@ -7124,5 +7124,18 @@
   "Packages": "Paquetes",
   "Booking links": "Enlaces de reserva",
   "Collapse menu": "Contraer menú",
-  "Expand menu": "Expandir menú"
+  "Expand menu": "Expandir menú",
+  "Pranele Agent": "Agente Pranele",
+  "The Pranele version this site is running": "La versión de Pranele que ejecuta este sitio",
+  "Get your own Pranele →": "Consiga su propio Pranele →",
+  "Enter the email or username for your Pranele account. If it is registered, we will send a reset link.": "Introduce el correo o usuario de tu cuenta Pranele. Si está registrado, te enviaremos un enlace para restablecerla.",
+  "Today's board and the Pranele Agent.": "El tablero del día y el Agente Pranele.",
+  "Ask Pranele Agent to help": "Pídale ayuda al agente Pranele",
+  "This browser can't use the microphone. Type instead, or open Pranele in Chrome or Safari.": "Este navegador no puede usar el micrófono. Escriba o abra Pranele en Chrome o Safari.",
+  "Ask how to do anything in Pranele - I'll walk you through it.": "Pregunte cómo realizar cualquier tarea en Pranele y le indicaré los pasos.",
+  "Pranele Agent for staff. Pick a provider, paste the key, Test. Claude Desktop is MCP (Pranele Agent → Connect your AI) - not an Anthropic key in this form.": "Agente Pranele para el personal. Elija un proveedor, pegue la clave y seleccione «Probar». Claude Desktop se conecta mediante MCP (Agente Pranele → Conectar su IA); no ingrese aquí una clave de Anthropic.",
+  "Pranele Agent → Connect your AI": "Agente Pranele → Conecte su IA",
+  "Pranele Agent → AI Provider": "Agente Pranele → Proveedor de IA",
+  "Bring your own AI key for Pranele Agent in the console.": "Utilice su propia clave de IA para Pranele Agent en la consola.",
+  "When forecast occupancy for a date crosses a threshold, quotes carry the premium automatically and no rate may sell below the hurdle. A room-type tier beats the all-types tier. Guardrails (floor and ceiling) only bound rates set through set_room_rate - Pranele Agent, MCP or the API - not these premiums, staff seasons or quotes.": "Cuando la ocupación prevista supera un umbral, se aplica un recargo automático a las cotizaciones y una tarifa mínima de venta. El nivel específico de un tipo de habitación tiene prioridad sobre el general. Los límites mínimo y máximo solo se aplican a tarifas establecidas mediante set_room_rate (Pranele Agent, MCP o API), no a estos recargos, temporadas del personal ni cotizaciones."
 }

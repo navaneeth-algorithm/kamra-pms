@@ -7124,5 +7124,18 @@
   "Packages": "தொகுப்புகள்",
   "Booking links": "முன்பதிவு இணைப்புகள்",
   "Collapse menu": "மெனுவைச் சுருக்கு",
-  "Expand menu": "மெனுவை விரி"
+  "Expand menu": "மெனுவை விரி",
+  "Pranele Agent": "Pranele Agent",
+  "The Pranele version this site is running": "இந்தத் தளம் இயங்கும் Pranele பதிப்பு",
+  "Get your own Pranele →": "உங்கள் சொந்த Pranele-வைப் பெறுங்கள் →",
+  "Enter the email or username for your Pranele account. If it is registered, we will send a reset link.": "உங்கள் Pranele கணக்கின் மின்னஞ்சல் அல்லது யூசர் பெயரை உள்ளிடவும். பதிவுசெய்யப்பட்டிருந்தால், மீட்டமைப்பு இணைப்பை அனுப்புவோம்.",
+  "Today's board and the Pranele Agent.": "இன்றைய பலகை மற்றும் Pranele முகவர்.",
+  "Ask Pranele Agent to help": "உதவிக்கு Pranele Agent-ஐக் கேட்கவும்",
+  "This browser can't use the microphone. Type instead, or open Pranele in Chrome or Safari.": "இந்த உலாவி மைக்ரோஃபோனைப் பயன்படுத்த முடியாது. பதிலாகத் தட்டச்சு செய்யவும், அல்லது Chrome அல்லது Safari-இல் Pranele-வைத் திறக்கவும்.",
+  "Ask how to do anything in Pranele - I'll walk you through it.": "Pranele இல் எதையும் எப்படிச் செய்வது என்று கேளுங்கள் - நான் வழிகாட்டுகிறேன்.",
+  "Pranele Agent for staff. Pick a provider, paste the key, Test. Claude Desktop is MCP (Pranele Agent → Connect your AI) - not an Anthropic key in this form.": "ஊழியர்களுக்கான Pranele Agent. ஒரு provider-ஐத் தேர்ந்தெடுத்து, விசையை ஒட்டி, சோதிக்கவும். Claude Desktop என்பது MCP (Pranele Agent → உங்கள் AI-ஐ இணை) - இந்தப் படிவத்தில் Anthropic விசை அல்ல.",
+  "Pranele Agent → Connect your AI": "Pranele Agent → உங்கள் AI-ஐ இணை",
+  "Pranele Agent → AI Provider": "Pranele Agent → AI வழங்குநர்",
+  "Bring your own AI key for Pranele Agent in the console.": "கன்சோலில் Pranele Agent க்கு உங்கள் சொந்த AI key ஐக் கொண்டுவாருங்கள்.",
+  "When forecast occupancy for a date crosses a threshold, quotes carry the premium automatically and no rate may sell below the hurdle. A room-type tier beats the all-types tier. Guardrails (floor and ceiling) only bound rates set through set_room_rate - Pranele Agent, MCP or the API - not these premiums, staff seasons or quotes.": "ஒரு தேதிக்கான முன்கணிப்பு ஆக்குபென்சி விகிதம் வரம்பைத் தாண்டும்போது, மதிப்பீடுகளில் கூடுதல் கட்டணம் தானாகச் சேரும், எந்தக் கட்டணமும் தடைவரம்புக்குக் கீழே விற்கப்படாது. அறை-வகை அடுக்கு அனைத்து-வகை அடுக்கை விட முன்னுரிமை பெறும். பாதுகாப்பு வரம்புகள் (குறைந்தபட்சம் மற்றும் அதிகபட்சம்) set_room_rate மூலம் - Pranele Agent, MCP அல்லது API - அமைக்கப்படும் கட்டணங்களை மட்டுமே கட்டுப்படுத்தும், இந்தக் கூடுதல் கட்டணங்கள், ஸ்டாஃப் சீசன்கள் அல்லது மதிப்பீடுகளை அல்ல."
 }

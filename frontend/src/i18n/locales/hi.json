@@ -7124,5 +7124,18 @@
   "Packages": "पैकेज",
   "Booking links": "बुकिंग लिंक",
   "Collapse menu": "मेन्यू छोटा करें",
-  "Expand menu": "मेन्यू बड़ा करें"
+  "Expand menu": "मेन्यू बड़ा करें",
+  "Pranele Agent": "Pranele Agent",
+  "The Pranele version this site is running": "यह साइट Pranele का कौन-सा संस्करण चला रही है",
+  "Get your own Pranele →": "अपना Pranele पाएँ →",
+  "Enter the email or username for your Pranele account. If it is registered, we will send a reset link.": "अपने Pranele खाते का ईमेल या यूज़रनेम डालें। अगर यह पंजीकृत है, तो हम रीसेट लिंक भेजेंगे।",
+  "Today's board and the Pranele Agent.": "आज का बोर्ड और Pranele एजेंट।",
+  "Ask Pranele Agent to help": "Pranele Agent से मदद माँगें",
+  "This browser can't use the microphone. Type instead, or open Pranele in Chrome or Safari.": "यह ब्राउज़र माइक्रोफ़ोन इस्तेमाल नहीं कर सकता। इसके बजाय लिखें, या Pranele को Chrome या Safari में खोलें।",
+  "Ask how to do anything in Pranele - I'll walk you through it.": "Pranele में कुछ भी कैसे करें, पूछें - मैं आपको चरण-दर-चरण बताऊँगा।",
+  "Pranele Agent for staff. Pick a provider, paste the key, Test. Claude Desktop is MCP (Pranele Agent → Connect your AI) - not an Anthropic key in this form.": "स्टाफ़ के लिए Pranele Agent। प्रोवाइडर चुनें, कुंजी पेस्ट करें, Test करें। Claude Desktop MCP है (Pranele Agent → अपना AI कनेक्ट करें) - इस फ़ॉर्म में Anthropic कुंजी नहीं।",
+  "Pranele Agent → Connect your AI": "Pranele Agent → अपना AI कनेक्ट करें",
+  "Pranele Agent → AI Provider": "Pranele Agent → AI Provider",
+  "Bring your own AI key for Pranele Agent in the console.": "कंसोल में Pranele Agent के लिए अपनी AI की (key) लाएँ।",
+  "When forecast occupancy for a date crosses a threshold, quotes carry the premium automatically and no rate may sell below the hurdle. A room-type tier beats the all-types tier. Guardrails (floor and ceiling) only bound rates set through set_room_rate - Pranele Agent, MCP or the API - not these premiums, staff seasons or quotes.": "जब किसी तारीख की अनुमानित ऑक्यूपेंसी सीमा पार करती है, तो कोटेशन में प्रीमियम अपने-आप जुड़ता है और कोई दर हर्डल से कम पर नहीं बिक सकती। कमरे के प्रकार का टियर सभी-प्रकार वाले टियर से ऊपर है। गार्डरेल (न्यूनतम और अधिकतम) केवल set_room_rate से तय दरों को सीमित करते हैं - Pranele Agent, MCP या API - इन प्रीमियम, स्टाफ़ सीज़न या कोटेशन को नहीं।"
 }

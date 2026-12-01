@@ -239,8 +239,8 @@ export interface AppNavItem {
   keywords?: string[]
   /** Drawn as a highlighted entry in the sidebar (Kamra Agent). */
   featured?: boolean
-  /** Left out of the module's sub-menu unless "Show all pages" is on (or
-   *  it is the page you are on). Menu only: search, links, breadcrumbs and
+  /** Left out of the module's sub-menu in Focus mode (on by default),
+   *  unless it is the page you are on. Menu only: search, links, breadcrumbs and
    *  who may open it are unchanged. */
   advanced?: boolean
   /** Listed only where the property has it, as the Settings hub lists
@@ -373,8 +373,8 @@ export const APPS: AppDef[] = [
         keywords: ["Room status", "Dirty rooms", "Assign rooms", "HK board"],
         roles: ["Housekeeping Supervisor", "Front Desk", ...ADMIN_ROLES] },
       { to: "/housekeeping", label: "Tasks", icon: ListChecks, group: "Housekeeping" },
-      { to: "/laundry", label: "Laundry", icon: Shirt, group: "Housekeeping", advanced: true },
-      { to: "/lost-found", label: "Lost & Found", icon: PackageSearch, group: "Housekeeping", advanced: true },
+      { to: "/laundry", label: "Laundry", icon: Shirt, group: "Housekeeping" },
+      { to: "/lost-found", label: "Lost & Found", icon: PackageSearch, group: "Housekeeping" },
       { href: "/kamra/hk", label: "Phone App", icon: Smartphone, group: "Housekeeping", advanced: true },
     ],
   },
@@ -755,7 +755,7 @@ function shownHere(item: AppNavItem): boolean {
   return loc.country === "Saudi Arabia"
 }
 
-/** The sub-menu's entries: everything when "Show all pages" is on;
+/** The sub-menu's entries: everything when Focus mode is off;
  *  otherwise the advanced pages are left out, except the one you are on.
  *  A module with only advanced pages keeps its first. */
 export function menuItems(items: AppNavItem[], showAll: boolean, current?: AppNavItem): AppNavItem[] {

@@ -107,8 +107,8 @@ for (const a of APPS)
     if (a.id !== "admin" && i.to && (i.to.startsWith("/settings") || i.to.startsWith("/booking-settings")))
       fail.push(`${i.to} is a settings page in ${a.id}; settings live in the Settings module`)
 
-// 6. advanced pages (left out of the sub-menu unless "Show all pages" is
-// on) are still real menu pages: each has exactly one home (part 1), and a
+// 6. advanced pages (left out of the sub-menu while Focus mode is on)
+// are still real menu pages: each has exactly one home (part 1), and a
 // few that moved stay where they were put
 let advanced = 0
 for (const a of APPS)
@@ -119,6 +119,12 @@ for (const a of APPS)
     const n = APPS.filter((x) => x.items.some((j) => (j.to ?? j.href) === key)).length
     if (n !== 1) fail.push(`advanced ${key} is in ${n} modules, expected exactly one`)
   }
+// Laundry and Lost & Found always show; the Phone App link stays advanced
+for (const [key, want] of [["/laundry", false], ["/lost-found", false], ["/kamra/hk", true]]) {
+  const it = APPS.flatMap((a) => a.items).find((i) => (i.to ?? i.href) === key)
+  if (!it) fail.push(`${key} is in no module`)
+  else if (!!it.advanced !== want) fail.push(`${key} is ${it.advanced ? "" : "not "}advanced, expected ${want ? "advanced" : "always shown"}`)
+}
 const ar = APPS.filter((a) => a.items.some((i) => i.to === "/companies")).map((a) => a.id)
 if (ar.join() !== "finance") fail.push(`Accounts Receivable (/companies) is in ${ar.join(", ") || "no module"}, expected finance`)
 if (owner("/companies") !== "finance") fail.push(`/companies opens in ${owner("/companies")}, expected finance`)

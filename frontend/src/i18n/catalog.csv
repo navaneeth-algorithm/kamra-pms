@@ -2725,6 +2725,7 @@ Floor price / night,Floor price / night,السعر الأدنى / ليلة,Preci
 Floors,Floors,الطوابق,Pisos,Andares,楼层,,,translated
 Floors and ceilings no rate can cross.,Floors and ceilings no rate can cross.,حدود دنيا وعليا لا يتجاوزها أي سعر.,Precios mínimo y máximo que ninguna tarifa puede superar.,Pisos e tetos nenhuma taxa pode ultrapassar.,任何房价均不得突破的上下限。,,,translated
 Floors are set up in Admin > Floors. Pick one or add a new floor here.,Floors are set up in Admin > Floors. Pick one or add a new floor here.,تُعدّ الطوابق من الإدارة > الطوابق. اختر طابقًا أو أضف طابقًا جديدًا هنا.,Los pisos se configuran en Administración > Pisos. Elige uno o añade un piso nuevo aquí.,Os andares são configurados em Administrador > Andares. Escolha um ou adicione um novo aqui.,楼层在「管理 > 楼层」中设置。请选择或在此外添加新楼层。,,,translated
+Focus mode,Focus mode,وضع التركيز,Modo enfoque,Modo foco,专注模式,AppShell.tsx,,translated
 Focus mode - hide PMS menus,Focus mode - hide PMS menus,وضع التركيز - إخفاء قوائم النظام,Modo de enfoque: ocultar menús de PMS,Modo de foco - ocultar menus PMS,专注模式 - 隐藏 PMS 菜单,screens/Kitchen.tsx; screens/POS.tsx,,translated
 Folio,Folio,الفاتورة,Folio,Conta / Fólio,客账,components/RoomStayPanels.tsx; screens/AllowanceVoucher.tsx; screens/Billing.tsx; screens/Laundry.tsx; screens/Ledgers.tsx; screens/VoidAllowanceReport.tsx,,translated
 folio ,folio ,فاتورة ,folio ,extrato da conta ,客账 ,,,translated
@@ -5927,7 +5928,7 @@ Shortest stay allowed on these dates. 0 = no minimum,Shortest stay allowed on th
 Show,Show,عرض,Mostrar,Exibir,显示,screens/Receivables.tsx,,translated
 Show {n} deactivated,Show {n} deactivated,عرض {n} معطّلين,Mostrar personal desactivado: {n},Mostrar {n} desativado,显示 {n} 项已停用,screens/settings/AccessPages.tsx,n,translated
 Show a reservation from,Show a reservation from,عرض حجز من,Mostrar una reserva desde,Mostrar uma reserva de,显示以下来源的预订,,,translated
-Show all pages,Show all pages,عرض كل الصفحات,Mostrar todas las páginas,Mostrar todas as páginas,显示所有页面,AppShell.tsx,,translated
+Show all pages,Show all pages,عرض كل الصفحات,Mostrar todas las páginas,Mostrar todas as páginas,显示所有页面,,,translated
 Show closed,Show closed,إظهار المغلق,Mostrar cerrados,Mostra encerrada,显示已关闭,,,translated
 Show guest name and phone,Show guest name and phone,إظهار اسم النزيل وهاتفه,Mostrar nombre y teléfono del huésped,Mostrar nome e telefone do hóspede,显示客人姓名和电话,screens/UnitOwners.tsx,,translated
 Show in,Show in,عرض بـ,Mostrar en,Mostrar em,显示于,screens/FolioView.tsx,,translated
@@ -5937,6 +5938,7 @@ Show menu ([),Show menu ([),,,,,AppShell.tsx,,needs_translation
 Show menus / exit full screen,Show menus / exit full screen,إظهار القوائم / الخروج من ملء الشاشة,Mostrar menús o salir de pantalla completa,Mostrar menus / sair da tela cheia,显示菜单 / 退出全屏,,,translated
 Show more bills,Show more bills,عرض فواتير أكثر,Mostrar más cuentas,Exibir mais faturas,显示更多账单,screens/pos/OrderHistory.tsx,,translated
 Show on the public booking page,Show on the public booking page,العرض في صفحة الحجز العامة,Mostrar en la página pública de reservas,Mostrar na página de reserva pública,显示在公开预订页,,,translated
+Show only the pages used every day,Show only the pages used every day,عرض الصفحات المستخدمة يوميًا فقط,Mostrar solo las páginas que se usan a diario,Mostrar só as páginas usadas todos os dias,只显示每天使用的页面,AppShell.tsx,,translated
 Show or print the registration card and have the guest sign it.,Show or print the registration card and have the guest sign it.,اعرض بطاقة التسجيل أو اطبعها واطلب من الضيف توقيعها.,Muestre o imprima la ficha de registro y solicite la firma del huésped.,Mostre ou imprima a ficha de registro e solicite a assinatura do hóspede.,展示或打印入住登记卡，请宾客签名。,components/CheckInDialog.tsx,,translated
 Show pass,Show pass,عرض التصريح,Mostrar pase,Mostrar passe,出示通行证,screens/Recreation.tsx,,translated
 Show PMS menus,Show PMS menus,عرض قوائم PMS,Mostrar menús PMS,Mostrar menus do PMS,显示 PMS 菜单,screens/POS.tsx,,translated

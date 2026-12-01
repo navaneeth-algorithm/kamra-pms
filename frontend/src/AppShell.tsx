@@ -313,9 +313,11 @@ function PropertySwitcher({
 function AccountMenu({
   user,
   onSignOut,
+  build,
 }: {
   user: string
   onSignOut: () => void
+  build: string | null
 }) {
   const { t, lang } = useT()
   const langs = useOfferedLanguages()
@@ -370,7 +372,7 @@ function AccountMenu({
       {open && (
         <div
           role="menu"
-          className="absolute end-0 top-10 z-50 w-56 rounded-lg border border-zinc-200 bg-white p-1.5 shadow-lg ring-1 ring-black/5"
+          className="absolute end-0 top-10 z-50 w-64 rounded-lg border border-zinc-200 bg-white p-1.5 shadow-lg ring-1 ring-black/5"
         >
           <p className="truncate px-2.5 py-1.5 text-xs font-medium text-zinc-500">
             {user}
@@ -439,6 +441,7 @@ function AccountMenu({
             <KeyRound className="size-4 shrink-0 text-zinc-500" aria-hidden />
             {t("Change password")}
           </button>
+          <AlertSettings itemClassName={itemCls} />
           <div className="my-1 border-t border-zinc-100" />
           <button
             type="button"
@@ -452,6 +455,14 @@ function AccountMenu({
             <LogOut className="size-4 shrink-0 text-zinc-500" aria-hidden />
             {t("Sign out")}
           </button>
+          {build ? (
+            <p
+              className="px-2.5 pb-0.5 pt-1.5 text-xs text-zinc-400"
+              title={t("The Pranele version this site is running")}
+            >
+              Pranele v{build}
+            </p>
+          ) : null}
         </div>
       )}
     </div>
@@ -735,9 +746,12 @@ export default function AppShell() {
   const canBook = allowed("Reservation", "handle_stays", BOOKING_ROLES)
 
   // the module's sub-menu: the day's work only - settings and setup are
-  // all in the Settings module. "Show all pages" (remembered) adds back the
-  // advanced pages; the one you are on always shows.
+  // all in the Settings module. "Focus mode" (on by default) leaves out the
+  // advanced pages; the one you are on always shows. Turning it off shows
+  // every page. Stored as before under kamra:nav-all = on (all pages), so
+  // focus mode is that switch turned round.
   const [showAllPages, setShowAllPages] = useRemembered("kamra:nav-all", "on")
+  const focusMode = !showAllPages
   const pageItem = itemForPath(location.pathname, currentApp)
   const items = menuItems(
     (currentApp?.items ?? []).filter((item) => itemVisible(item, roles, can)),
@@ -961,20 +975,18 @@ export default function AppShell() {
 
   const navFooter = (drawer = false) => (
     <>
-      <div className="mt-auto pt-6">
-        <AlertSettings />
-      </div>
       <label
-        className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-zinc-500 hover:bg-zinc-100 hover:text-zinc-800"
+        title={t("Show only the pages used every day")}
+        className="mt-auto flex w-full cursor-pointer items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-zinc-500 hover:bg-zinc-100 hover:text-zinc-800"
       >
         <input
           type="checkbox"
           role="switch"
           className="size-3.5 accent-brand-600"
-          checked={showAllPages}
-          onChange={(e) => setShowAllPages(e.target.checked)}
+          checked={focusMode}
+          onChange={(e) => setShowAllPages(!e.target.checked)}
         />
-        <span className="flex-1 text-start">{t("Show all pages")}</span>
+        <span className="flex-1 text-start">{t("Focus mode")}</span>
       </label>
       {!drawer ? (
         <button
@@ -988,14 +1000,6 @@ export default function AppShell() {
           <span className="flex-1 text-start">{t("Collapse")}</span>
           <kbd className="rounded border border-zinc-200 bg-white px-1.5 text-xs font-semibold text-zinc-500">[</kbd>
         </button>
-      ) : null}
-      {build ? (
-        <p
-          className="px-2.5 pt-2 text-xs text-zinc-400"
-          title={t("The Pranele version this site is running")}
-        >
-          Pranele v{build}
-        </p>
       ) : null}
     </>
   )
@@ -1149,7 +1153,7 @@ export default function AppShell() {
                 <span className="hidden @4xl:inline">{t("Agent")}</span>
               </button>
             ) : null}
-            {user ? <AccountMenu user={user} onSignOut={signOut} /> : null}
+            {user ? <AccountMenu user={user} onSignOut={signOut} build={build} /> : null}
             {canBook && (
               <Button onClick={() => setBooking({})} aria-label={t("New booking")}>
                 <Plus className="size-4" aria-hidden />

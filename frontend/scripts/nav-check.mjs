@@ -99,8 +99,27 @@ for (const a of APPS)
     if (a.id !== "admin" && i.to && (i.to.startsWith("/settings") || i.to.startsWith("/booking-settings")))
       fail.push(`${i.to} is a settings page in ${a.id}; settings live in the Settings module`)
 
+// 6. advanced pages (left out of the sub-menu unless "Show all pages" is
+// on) are still real menu pages: each has exactly one home (part 1), and a
+// few that moved stay where they were put
+let advanced = 0
+for (const a of APPS)
+  for (const i of a.items) {
+    if (!i.advanced) continue
+    advanced++
+    const key = i.to ?? i.href
+    const n = APPS.filter((x) => x.items.some((j) => (j.to ?? j.href) === key)).length
+    if (n !== 1) fail.push(`advanced ${key} is in ${n} modules, expected exactly one`)
+  }
+const ar = APPS.filter((a) => a.items.some((i) => i.to === "/companies")).map((a) => a.id)
+if (ar.join() !== "finance") fail.push(`Accounts Receivable (/companies) is in ${ar.join(", ") || "no module"}, expected finance`)
+if (owner("/companies") !== "finance") fail.push(`/companies opens in ${owner("/companies")}, expected finance`)
+for (const a of APPS)
+  if (!a.items.some((i) => (i.to || i.href) && !i.advanced) && a.items.length)
+    console.warn(`nav-check: note - every page in ${a.id} is advanced; its first page shows`)
+
 if (fail.length) {
   console.error(fail.map((f) => `nav-check: ${f}`).join("\n"))
   process.exit(1)
 }
-console.log(`nav-check: ok - ${APPS.length} modules, ${homes.size} menu pages, each in one module; ${routes.length} shell routes reachable`)
+console.log(`nav-check: ok - ${APPS.length} modules, ${homes.size} menu pages, each in one module (${advanced} advanced); ${routes.length} shell routes reachable`)

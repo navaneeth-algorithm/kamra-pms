@@ -34,6 +34,7 @@ import {
   itemForPath,
   useConnectedApps,
   itemVisible,
+  menuItems,
   railTone,
   SETTINGS_APP,
   visibleApps,
@@ -734,9 +735,14 @@ export default function AppShell() {
   const canBook = allowed("Reservation", "handle_stays", BOOKING_ROLES)
 
   // the module's sub-menu: the day's work only - settings and setup are
-  // all in the Settings module
-  const items = (currentApp?.items ?? []).filter(
-    (item) => itemVisible(item, roles, can),
+  // all in the Settings module. "Show all pages" (remembered) adds back the
+  // advanced pages; the one you are on always shows.
+  const [showAllPages, setShowAllPages] = useRemembered("kamra:nav-all", "on")
+  const pageItem = itemForPath(location.pathname, currentApp)
+  const items = menuItems(
+    (currentApp?.items ?? []).filter((item) => itemVisible(item, roles, can)),
+    showAllPages,
+    pageItem,
   )
 
   // L1, the rail: tiles with labels, or tiles only (remembered)
@@ -782,8 +788,7 @@ export default function AppShell() {
     return () => window.removeEventListener("keydown", onKey)
   }, [showAgent])
 
-  // Module > Group > Page, straight from the registry
-  const pageItem = itemForPath(location.pathname, currentApp)
+  // Module > Group > Page, straight from the registry (pageItem, above)
   const crumbs = (() => {
     if (!currentApp) return []
     const first = currentApp.items.find((i) => i.to && itemVisible(i, roles, can))
@@ -959,6 +964,18 @@ export default function AppShell() {
       <div className="mt-auto pt-6">
         <AlertSettings />
       </div>
+      <label
+        className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-zinc-500 hover:bg-zinc-100 hover:text-zinc-800"
+      >
+        <input
+          type="checkbox"
+          role="switch"
+          className="size-3.5 accent-brand-600"
+          checked={showAllPages}
+          onChange={(e) => setShowAllPages(e.target.checked)}
+        />
+        <span className="flex-1 text-start">{t("Show all pages")}</span>
+      </label>
       {!drawer ? (
         <button
           type="button"

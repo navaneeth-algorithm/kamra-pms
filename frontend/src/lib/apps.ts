@@ -230,6 +230,10 @@ export interface AppNavItem {
   keywords?: string[]
   /** Drawn as a highlighted entry in the sidebar (Kamra Agent). */
   featured?: boolean
+  /** Left out of the module's sub-menu unless "Show all pages" is on (or
+   *  it is the page you are on). Menu only: search, links, breadcrumbs and
+   *  who may open it are unchanged. */
+  advanced?: boolean
 }
 
 export interface AppDef {
@@ -267,6 +271,8 @@ export const APPS: AppDef[] = [
     items: [
       { to: "/", label: "Today", icon: Home, group: "Today" },
       { to: "/assistant", label: "Pranele Agent", icon: Sparkles, featured: true, group: "Today",
+        // the right-side panel (Ctrl/Cmd+J) is the everyday way in
+        advanced: true,
         keywords: ["AI", "Assistant", "Copilot", "Ask"] },
     ],
     extraPrefixes: ["/agents"],
@@ -295,9 +301,9 @@ export const APPS: AppDef[] = [
     gate: "front-desk",
     items: [
       { to: "/reservations", label: "Reservations", icon: ClipboardList, group: "Reservations" },
-      { to: "/crs", label: "Central Reservations", icon: Search, group: "Reservations",
+      { to: "/crs", label: "Central Reservations", icon: Search, group: "Reservations", advanced: true,
         perm: ["Itinerary", "view_trips"] },
-      { to: "/room-blocks", label: "Room Blocks", icon: Lock, group: "Reservations",
+      { to: "/room-blocks", label: "Room Blocks", icon: Lock, group: "Reservations", advanced: true,
         perm: ["Room Block", "manage_blocks"] },
       { to: "/groups", label: "Group Booking", icon: Users, group: "Group bookings",
         perm: ["Group Booking", "book_group"],
@@ -319,6 +325,7 @@ export const APPS: AppDef[] = [
         perm: ["Guest", "handle_guests"],
         keywords: ["Guests", "Guest profiles", "Past guests"] },
       { to: "/recreation", label: "Recreation", icon: Dumbbell, group: "Guests", app: "front-desk",
+        advanced: true,
         keywords: ["Gym", "Pool", "Spa", "Membership", "Walk-in"] },
       { to: "/tickets", label: "Guest Requests (Tickets)", icon: Ticket, group: "Guest requests",
         keywords: ["tickets", "service ticket", "complaint", "sla", "request"] },
@@ -346,9 +353,9 @@ export const APPS: AppDef[] = [
         keywords: ["Room status", "Dirty rooms", "Assign rooms", "HK board"],
         roles: ["Housekeeping Supervisor", "Front Desk", ...ADMIN_ROLES] },
       { to: "/housekeeping", label: "Tasks", icon: ListChecks, group: "Housekeeping" },
-      { to: "/laundry", label: "Laundry", icon: Shirt, group: "Housekeeping" },
-      { to: "/lost-found", label: "Lost & Found", icon: PackageSearch, group: "Housekeeping" },
-      { href: "/kamra/hk", label: "Phone App", icon: Smartphone, group: "Housekeeping" },
+      { to: "/laundry", label: "Laundry", icon: Shirt, group: "Housekeeping", advanced: true },
+      { to: "/lost-found", label: "Lost & Found", icon: PackageSearch, group: "Housekeeping", advanced: true },
+      { href: "/kamra/hk", label: "Phone App", icon: Smartphone, group: "Housekeeping", advanced: true },
     ],
   },
   {
@@ -362,7 +369,7 @@ export const APPS: AppDef[] = [
       { to: "/pos-dashboard", label: "F&B Dashboard", icon: TrendingUp, group: "Overview" },
       { to: "/pos", label: "Restaurant POS", icon: UtensilsCrossed, group: "Service" },
       { to: "/kitchen", label: "Kitchen Display", icon: ConciergeBell, group: "Service" },
-      { to: "/inventory", label: "Kitchen Inventory", icon: PackageSearch, group: "Stock" },
+      { to: "/inventory", label: "Kitchen Inventory", icon: PackageSearch, group: "Stock", advanced: true },
     ],
   },
   {
@@ -398,8 +405,6 @@ export const APPS: AppDef[] = [
         keywords: ["min stay", "max stay", "closed to arrival", "CTA", "CTD", "stop sell", "restriction", "LOS"] },
       { to: "/vouchers", label: "Vouchers", icon: BadgePercent, group: "Offers" },
       { to: "/channel-manager", label: "Channel Manager", icon: Share2, group: "Distribution" },
-      { to: "/companies", label: "Accounts Receivable", icon: Building2, group: "Partners",
-        keywords: ["Companies", "Corporate accounts", "Credit", "AR"] },
     ],
   },
   {
@@ -414,9 +419,9 @@ export const APPS: AppDef[] = [
       { to: "/cashier", label: "My Till", icon: Wallet, group: "Cashier" },
       { to: "/cashier/board", label: "All Tills", icon: Landmark, group: "Cashier" },
       { to: "/cashier/sessions", label: "Sessions", icon: Clock, group: "Cashier" },
-      { to: "/cashier/petty-cash", label: "Petty Cash", icon: Banknote, group: "Cashier" },
+      { to: "/cashier/petty-cash", label: "Petty Cash", icon: Banknote, group: "Cashier", advanced: true },
       { to: "/shifts", label: "Shift Handover", icon: Clock, group: "Cashier" },
-      { to: "/cashier/fx", label: "Currency Desk", icon: Calculator, group: "Cashier",
+      { to: "/cashier/fx", label: "Currency Desk", icon: Calculator, group: "Cashier", advanced: true,
         perm: ["Exchange Rate", "use_currency_desk"] },
       // Billing - Night Audit and Billing were also on the Front Desk menu
       { to: "/end-of-day", label: "Night Audit", icon: MoonStar, group: "Billing",
@@ -431,25 +436,28 @@ export const APPS: AppDef[] = [
       { to: "/receivables", label: "Receivables", icon: Building2, group: "Books",
         perm: ["City Ledger Account", "view_account"],
         keywords: ["AR", "Accounts receivable", "City ledger", "Direct bill", "Company invoice"] },
-      { to: "/ledgers", label: "Books check", icon: BookOpen, group: "Books",
+      // company accounts - moved from Revenue, behind the Revenue gate it had there
+      { to: "/companies", label: "Accounts Receivable", icon: Building2, group: "Books", app: "revenue",
+        keywords: ["Companies", "Corporate accounts", "Credit", "AR"] },
+      { to: "/ledgers", label: "Books check", icon: BookOpen, group: "Books", advanced: true,
         keywords: ["Ledgers", "Trial balance", "Journal", "Reconciliation"] },
-      { to: "/payables", label: "Payables", icon: HandCoins, group: "Books",
+      { to: "/payables", label: "Payables", icon: HandCoins, group: "Books", advanced: true,
         keywords: ["Accounts payable", "Vendors", "Suppliers", "Supplier bills"],
         roles: MONEY_ROLES },
-      { to: "/cash-forecast", label: "Cash outlook", icon: CalendarClock, group: "Books",
+      { to: "/cash-forecast", label: "Cash outlook", icon: CalendarClock, group: "Books", advanced: true,
         keywords: ["Cash flow", "Working capital", "Cash forecast", "Next 5 days"],
         roles: MONEY_ROLES },
-      { to: "/profit-and-loss", label: "Profit and loss", icon: Scale, group: "Books",
+      { to: "/profit-and-loss", label: "Profit and loss", icon: Scale, group: "Books", advanced: true,
         keywords: ["P&L", "Balance sheet", "Expenses"],
         roles: MONEY_ROLES },
-      { to: "/accounting-export", label: "Accounting Export", icon: FileSpreadsheet, group: "Books",
+      { to: "/accounting-export", label: "Accounting Export", icon: FileSpreadsheet, group: "Books", advanced: true,
         perm: ["Folio Ledger Entry", "export_books"] },
       // Owners - Owner view was in Revenue (open) and Finance (by role)
-      { to: "/owner", label: "Owner view", icon: Smartphone, group: "Owners", app: "revenue",
+      { to: "/owner", label: "Owner view", icon: Smartphone, group: "Owners", app: "revenue", advanced: true,
         also: [{ app: "finance", roles: ["Finance", "Night Auditor", ...ADMIN_ROLES] }],
         keywords: ["Phone", "Mobile", "Owner", "Flash", "MTD"] },
       // Unit owners: managed from Admin, and the owner's own "My units"
-      { to: "/unit-owners", label: "Unit owners", icon: Building2, group: "Owners", app: "admin",
+      { to: "/unit-owners", label: "Unit owners", icon: Building2, group: "Owners", app: "admin", advanced: true,
         also: [{ app: "unit-owners" }],
         keywords: ["Owner", "Landlord", "Owner login", "Owner portal", "My units", "Occupancy"] },
     ],
@@ -685,6 +693,15 @@ export function visibleApps(roles: string[], modules?: string[], can: Can = null
       accessOf(i, a.gate).some((x) => open.has(x.app) && passes(x, roles, can)),
     ),
   })).filter((a) => a.items.some((i) => i.to || i.href))
+}
+
+/** The sub-menu's entries: everything when "Show all pages" is on;
+ *  otherwise the advanced pages are left out, except the one you are on.
+ *  A module with only advanced pages keeps its first. */
+export function menuItems(items: AppNavItem[], showAll: boolean, current?: AppNavItem): AppNavItem[] {
+  if (showAll) return items
+  const shown = items.filter((i) => !i.advanced || (!!current?.to && i.to === current.to))
+  return shown.length ? shown : items.slice(0, 1)
 }
 
 /** Is this menu item for this user? Its permission, else its role list -

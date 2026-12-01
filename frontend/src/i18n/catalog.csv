@@ -5925,6 +5925,7 @@ Shortest stay allowed on these dates. 0 = no minimum,Shortest stay allowed on th
 Show,Show,عرض,Mostrar,Exibir,显示,screens/Receivables.tsx,,translated
 Show {n} deactivated,Show {n} deactivated,عرض {n} معطّلين,Mostrar personal desactivado: {n},Mostrar {n} desativado,显示 {n} 项已停用,screens/settings/AccessPages.tsx,n,translated
 Show a reservation from,Show a reservation from,عرض حجز من,Mostrar una reserva desde,Mostrar uma reserva de,显示以下来源的预订,,,translated
+Show all pages,Show all pages,عرض كل الصفحات,Mostrar todas las páginas,Mostrar todas as páginas,显示所有页面,AppShell.tsx,,translated
 Show closed,Show closed,إظهار المغلق,Mostrar cerrados,Mostra encerrada,显示已关闭,,,translated
 Show guest name and phone,Show guest name and phone,إظهار اسم النزيل وهاتفه,Mostrar nombre y teléfono del huésped,Mostrar nome e telefone do hóspede,显示客人姓名和电话,screens/UnitOwners.tsx,,translated
 Show in,Show in,عرض بـ,Mostrar en,Mostrar em,显示于,screens/FolioView.tsx,,translated

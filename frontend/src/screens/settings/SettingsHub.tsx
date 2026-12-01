@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { Link, Navigate, useNavigate, useParams, useSearchParams } from "react-router-dom"
+import { Navigate, useNavigate, useParams, useSearchParams } from "react-router-dom"
 import {
   Activity,
   BarChart3,
@@ -8,9 +8,7 @@ import {
   Building2,
   CalendarRange,
   ClipboardCheck,
-  Code2,
   CreditCard,
-  ExternalLink,
   FileCheck2,
   Globe,
   Landmark,
@@ -33,7 +31,6 @@ import { call, getCurrentProperty } from "../../lib/api"
 import { useT, t as translate } from "../../lib/i18n"
 import { useLocale } from "../../lib/money"
 import { serverError } from "../../lib/resource"
-import { cn } from "../../lib/utils"
 import { ModulesPage, StaffPage } from "./AccessPages"
 import { settingsSchema, setModuleEnabled, type SettingsSchema, type SettingsModule } from "./api"
 import {
@@ -58,9 +55,10 @@ import { UsageReportingPage } from "./UsageReportingPage"
 import { WebhooksPage } from "./WebhooksPage"
 
 
-/** Settings hub. One place, one left rail: the property, each module's
- *  own page, who can do what, and the integrations - with search across
- *  every setting. Each module page is also linked from its own app. */
+/** Settings hub: the property, each module's own page, who can do what,
+ *  and the integrations - with search across every setting and a page
+ *  picker. It opens inside the Settings module, whose sub-menu is the side
+ *  menu, so the hub draws no rail of its own. */
 
 const MODULE_ICON: Record<string, LucideIcon> = {
   general: Building2,
@@ -264,13 +262,14 @@ export default function SettingsHub() {
 
   return (
     // Full width of the shell - list and settings pages should use the desk.
-    <div className="w-full lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-8">
-      {/* rail */}
-      <aside className="mb-6 lg:mb-0">
-        {/* the menu scrolls on its own; the settings page scrolls with the window */}
-        <div className="lg:sticky lg:top-20 lg:flex lg:max-h-[calc(100dvh-6rem)] lg:flex-col">
-          <h1 className="mb-3 text-xl font-semibold tracking-tight">{t("Settings")}</h1>
-          <div className="relative mb-4">
+    // The shell's Settings sub-menu is the one side menu; the hub keeps its
+    // search and a page picker on one row above the page, which also
+    // reaches the hub's own pages (Languages, Modules, Payments, ...).
+    <div className="w-full">
+      <div className="mb-6 border-b border-zinc-100 pb-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <h1 className="text-xl font-semibold tracking-tight sm:me-auto">{t("Settings")}</h1>
+          <div className="relative sm:w-72">
             <Search className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-zinc-400" aria-hidden />
             <input
               ref={searchRef}
@@ -326,9 +325,9 @@ export default function SettingsHub() {
             )}
           </div>
 
-          {/* phone / tablet: a picker instead of the rail */}
+          {/* every hub page, grouped */}
           <select
-            className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm lg:hidden"
+            className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-sm sm:w-64"
             value={section}
             onChange={(e) => go(e.target.value)}
             aria-label={t("Settings page")}
@@ -345,56 +344,8 @@ export default function SettingsHub() {
             })}
           </select>
 
-          <nav
-            className="hidden space-y-5 lg:block lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain lg:pe-1"
-            aria-label={t("Settings")}
-          >
-            {GROUPS.map((g) => {
-              const items = nav.filter((n) => n.group === g.id)
-              if (!items.length) return null
-              return (
-                <div key={g.id}>
-                  <p className="mb-1 px-2.5 text-xs font-semibold uppercase tracking-wider text-zinc-400">{t(g.label)}</p>
-                  <ul className="space-y-0.5">
-                    {items.map((n) => (
-                      <li key={n.id}>
-                        <button
-                          type="button"
-                          onClick={() => go(n.id)}
-                          aria-current={n.id === section ? "page" : undefined}
-                          className={cn(
-                            "flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-start text-sm",
-                            n.id === section
-                              ? "bg-brand-50 font-medium text-brand-800"
-                              : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900",
-                          )}
-                        >
-                          <n.icon className="size-4 shrink-0" aria-hidden />
-                          <span className="flex-1 truncate">{t(n.title)}</span>
-                          {n.off && <span className="text-xs font-medium uppercase text-zinc-400">{t("Off")}</span>}
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )
-            })}
-            {schema.is_it_admin && (
-              <div>
-                <p className="mb-1 px-2.5 text-xs font-semibold uppercase tracking-wider text-zinc-400">{t("IT")}</p>
-                <Link
-                  to="/developers"
-                  className="flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-sm text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900"
-                >
-                  <Code2 className="size-4" aria-hidden />
-                  <span className="flex-1">{t("Developers & API keys")}</span>
-                  <ExternalLink className="size-3.5 text-zinc-400" aria-hidden />
-                </Link>
-              </div>
-            )}
-          </nav>
         </div>
-      </aside>
+      </div>
 
       {/* page */}
       <div className="min-w-0">

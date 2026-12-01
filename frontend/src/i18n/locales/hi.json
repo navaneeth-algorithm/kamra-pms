@@ -7137,5 +7137,19 @@
   "Pranele Agent → Connect your AI": "Pranele Agent → अपना AI कनेक्ट करें",
   "Pranele Agent → AI Provider": "Pranele Agent → AI Provider",
   "Bring your own AI key for Pranele Agent in the console.": "कंसोल में Pranele Agent के लिए अपनी AI की (key) लाएँ।",
-  "When forecast occupancy for a date crosses a threshold, quotes carry the premium automatically and no rate may sell below the hurdle. A room-type tier beats the all-types tier. Guardrails (floor and ceiling) only bound rates set through set_room_rate - Pranele Agent, MCP or the API - not these premiums, staff seasons or quotes.": "जब किसी तारीख की अनुमानित ऑक्यूपेंसी सीमा पार करती है, तो कोटेशन में प्रीमियम अपने-आप जुड़ता है और कोई दर हर्डल से कम पर नहीं बिक सकती। कमरे के प्रकार का टियर सभी-प्रकार वाले टियर से ऊपर है। गार्डरेल (न्यूनतम और अधिकतम) केवल set_room_rate से तय दरों को सीमित करते हैं - Pranele Agent, MCP या API - इन प्रीमियम, स्टाफ़ सीज़न या कोटेशन को नहीं।"
+  "When forecast occupancy for a date crosses a threshold, quotes carry the premium automatically and no rate may sell below the hurdle. A room-type tier beats the all-types tier. Guardrails (floor and ceiling) only bound rates set through set_room_rate - Pranele Agent, MCP or the API - not these premiums, staff seasons or quotes.": "जब किसी तारीख की अनुमानित ऑक्यूपेंसी सीमा पार करती है, तो कोटेशन में प्रीमियम अपने-आप जुड़ता है और कोई दर हर्डल से कम पर नहीं बिक सकती। कमरे के प्रकार का टियर सभी-प्रकार वाले टियर से ऊपर है। गार्डरेल (न्यूनतम और अधिकतम) केवल set_room_rate से तय दरों को सीमित करते हैं - Pranele Agent, MCP या API - इन प्रीमियम, स्टाफ़ सीज़न या कोटेशन को नहीं।",
+  "Audit": "ऑडिट",
+  "Every module's settings and setup, in one place.": "हर मॉड्यूल की सेटिंग्स और सेटअप, एक ही जगह।",
+  "General": "सामान्य",
+  "General settings": "सामान्य सेटिंग्स",
+  "Front desk settings": "फ्रंट डेस्क सेटिंग्स",
+  "Guests and messaging": "गेस्ट और मैसेजिंग",
+  "Guest requests settings": "गेस्ट रिक्वेस्ट सेटिंग्स",
+  "Rooms and housekeeping": "कमरे और हाउसकीपिंग",
+  "Housekeeping settings": "हाउसकीपिंग सेटिंग्स",
+  "F&B settings": "F&B सेटिंग्स",
+  "Events settings": "इवेंट सेटिंग्स",
+  "Revenue settings": "रेवेन्यू सेटिंग्स",
+  "Booking engine settings": "बुकिंग इंजन सेटिंग्स",
+  "Finance settings": "वित्त सेटिंग्स"
 }

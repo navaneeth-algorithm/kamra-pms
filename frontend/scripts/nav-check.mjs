@@ -83,10 +83,21 @@ for (const s of strings) if (!catalog.has(s)) fail.push(`not in catalog: ${s}`)
 // 4. a few paths open the module that owns them
 const owner = (p) => appForPath(p, APPS).id
 for (const [p, want] of [["/", "home"], ["/reports", "reports"], ["/room-board", "rooms"], ["/end-of-day", "finance"],
-  ["/groups", "bookings"], ["/room-types", "rooms"], ["/owner", "finance"], ["/billing/F-1", "finance"],
-  ["/booking-settings/photos", "revenue"], ["/settings/staff", "admin"], ["/settings/fnb", "fnb"], ["/guests/G-1", "guests"],
-  ["/voids-allowances", "reports"], ["/cashier/shift-report", "reports"], ["/tickets", "guests"]])
+  ["/groups", "bookings"], ["/room-types", "admin"], ["/owner", "finance"], ["/billing/F-1", "finance"],
+  ["/booking-settings/photos", "admin"], ["/settings/staff", "admin"], ["/settings/fnb", "admin"], ["/guests/G-1", "guests"],
+  ["/voids-allowances", "reports"], ["/cashier/shift-report", "reports"], ["/tickets", "guests"], ["/activity", "reports"]])
   if (owner(p) !== want) fail.push(`${p} opens in ${owner(p)}, expected ${want}`)
+
+// 5. Settings (id "admin") is the one place for settings and setup: every
+// /settings page opens there whichever module you came from, and no other
+// module lists a settings page
+for (const [p, from] of [["/settings/policies", "fnb"], ["/settings/front-desk", "front-desk"], ["/rate-plans", "revenue"],
+  ["/booking-settings/seo", "revenue"], ["/outlets", "fnb"], ["/floors", "rooms"]])
+  if (appForPath(p, APPS, from).id !== "admin") fail.push(`${p} from ${from} opens in ${appForPath(p, APPS, from).id}, expected admin`)
+for (const a of APPS)
+  for (const i of a.items)
+    if (a.id !== "admin" && i.to && (i.to.startsWith("/settings") || i.to.startsWith("/booking-settings")))
+      fail.push(`${i.to} is a settings page in ${a.id}; settings live in the Settings module`)
 
 if (fail.length) {
   console.error(fail.map((f) => `nav-check: ${f}`).join("\n"))

@@ -7137,5 +7137,19 @@
   "Pranele Agent → Connect your AI": "Agente Pranele → Conecte sua IA",
   "Pranele Agent → AI Provider": "Agente Pranele → Provedor de IA",
   "Bring your own AI key for Pranele Agent in the console.": "Traga sua própria chave de IA para o Agente Pranele no console.",
-  "When forecast occupancy for a date crosses a threshold, quotes carry the premium automatically and no rate may sell below the hurdle. A room-type tier beats the all-types tier. Guardrails (floor and ceiling) only bound rates set through set_room_rate - Pranele Agent, MCP or the API - not these premiums, staff seasons or quotes.": "Quando a ocupação prevista para uma data ultrapassa um limite, as cotações carregam o prêmio automaticamente e nenhuma tarifa pode ser vendida abaixo da barreira. Uma camada de tipo de quarto supera a camada de todos os tipos. As proteções (piso e teto) vinculam apenas as taxas definidas por meio de set_room_rate - Agente Pranele, MCP ou API - e não esses prêmios, temporadas de funcionários ou cotações."
+  "When forecast occupancy for a date crosses a threshold, quotes carry the premium automatically and no rate may sell below the hurdle. A room-type tier beats the all-types tier. Guardrails (floor and ceiling) only bound rates set through set_room_rate - Pranele Agent, MCP or the API - not these premiums, staff seasons or quotes.": "Quando a ocupação prevista para uma data ultrapassa um limite, as cotações carregam o prêmio automaticamente e nenhuma tarifa pode ser vendida abaixo da barreira. Uma camada de tipo de quarto supera a camada de todos os tipos. As proteções (piso e teto) vinculam apenas as taxas definidas por meio de set_room_rate - Agente Pranele, MCP ou API - e não esses prêmios, temporadas de funcionários ou cotações.",
+  "Audit": "Auditoria",
+  "Every module's settings and setup, in one place.": "As configurações e a preparação de cada módulo, em um só lugar.",
+  "General": "Geral",
+  "General settings": "Configurações gerais",
+  "Front desk settings": "Configurações da recepção",
+  "Guests and messaging": "Hóspedes e mensagens",
+  "Guest requests settings": "Configurações de solicitações de hóspedes",
+  "Rooms and housekeeping": "Quartos e governança",
+  "Housekeeping settings": "Configurações de governança",
+  "F&B settings": "Configurações de A&B",
+  "Events settings": "Configurações de eventos",
+  "Revenue settings": "Configurações de receita",
+  "Booking engine settings": "Configurações do motor de reservas",
+  "Finance settings": "Configurações de finanças"
 }

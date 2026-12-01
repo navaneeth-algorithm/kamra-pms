@@ -7137,5 +7137,19 @@
   "Pranele Agent → Connect your AI": "Wakala wa Pranele → Unganisha AI yako",
   "Pranele Agent → AI Provider": "Pranele Agent → Mtoa Huduma wa AI",
   "Bring your own AI key for Pranele Agent in the console.": "Tumia ufunguo wako wa AI kwa Pranele Agent kwenye dashibodi.",
-  "When forecast occupancy for a date crosses a threshold, quotes carry the premium automatically and no rate may sell below the hurdle. A room-type tier beats the all-types tier. Guardrails (floor and ceiling) only bound rates set through set_room_rate - Pranele Agent, MCP or the API - not these premiums, staff seasons or quotes.": "Ukaliaji unaotarajiwa kwa tarehe ukivuka kiwango, nukuu hubeba nyongeza moja kwa moja na hakuna bei inayoweza kuuzwa chini ya kizingiti. Kiwango cha aina ya chumba hushinda kiwango cha aina zote. Mipaka (chini na juu) hudhibiti tu bei zilizowekwa kupitia set_room_rate - Pranele Agent, MCP au API - si nyongeza hizi, misimu ya wafanyakazi au nukuu."
+  "When forecast occupancy for a date crosses a threshold, quotes carry the premium automatically and no rate may sell below the hurdle. A room-type tier beats the all-types tier. Guardrails (floor and ceiling) only bound rates set through set_room_rate - Pranele Agent, MCP or the API - not these premiums, staff seasons or quotes.": "Ukaliaji unaotarajiwa kwa tarehe ukivuka kiwango, nukuu hubeba nyongeza moja kwa moja na hakuna bei inayoweza kuuzwa chini ya kizingiti. Kiwango cha aina ya chumba hushinda kiwango cha aina zote. Mipaka (chini na juu) hudhibiti tu bei zilizowekwa kupitia set_room_rate - Pranele Agent, MCP au API - si nyongeza hizi, misimu ya wafanyakazi au nukuu.",
+  "Audit": "Ukaguzi",
+  "Every module's settings and setup, in one place.": "Mipangilio na usanidi wa kila moduli, mahali pamoja.",
+  "General": "Jumla",
+  "General settings": "Mipangilio ya jumla",
+  "Front desk settings": "Mipangilio ya mapokezi",
+  "Guests and messaging": "Wageni na ujumbe",
+  "Guest requests settings": "Mipangilio ya maombi ya wageni",
+  "Rooms and housekeeping": "Vyumba na usafi wa vyumba",
+  "Housekeeping settings": "Mipangilio ya usafi wa vyumba",
+  "F&B settings": "Mipangilio ya chakula na vinywaji",
+  "Events settings": "Mipangilio ya matukio",
+  "Revenue settings": "Mipangilio ya mapato",
+  "Booking engine settings": "Mipangilio ya mfumo wa uhifadhi",
+  "Finance settings": "Mipangilio ya fedha"
 }

@@ -7137,5 +7137,19 @@
   "Pranele Agent → Connect your AI": "Pranele Agent → Kết nối AI của bạn",
   "Pranele Agent → AI Provider": "Pranele Agent → Nhà cung cấp AI",
   "Bring your own AI key for Pranele Agent in the console.": "Dùng khóa AI của riêng bạn cho Pranele Agent trong bảng điều khiển.",
-  "When forecast occupancy for a date crosses a threshold, quotes carry the premium automatically and no rate may sell below the hurdle. A room-type tier beats the all-types tier. Guardrails (floor and ceiling) only bound rates set through set_room_rate - Pranele Agent, MCP or the API - not these premiums, staff seasons or quotes.": "Khi công suất phòng dự báo cho một ngày vượt ngưỡng, báo giá tự động cộng phụ thu và không giá nào được bán dưới giá ngưỡng. Bậc theo loại phòng ưu tiên hơn bậc cho mọi loại. Giới hạn giá (sàn và trần) chỉ giới hạn các mức giá được đặt qua set_room_rate - Pranele Agent, MCP hoặc API - không áp dụng cho các phụ thu này, mùa do nhân viên đặt hay báo giá."
+  "When forecast occupancy for a date crosses a threshold, quotes carry the premium automatically and no rate may sell below the hurdle. A room-type tier beats the all-types tier. Guardrails (floor and ceiling) only bound rates set through set_room_rate - Pranele Agent, MCP or the API - not these premiums, staff seasons or quotes.": "Khi công suất phòng dự báo cho một ngày vượt ngưỡng, báo giá tự động cộng phụ thu và không giá nào được bán dưới giá ngưỡng. Bậc theo loại phòng ưu tiên hơn bậc cho mọi loại. Giới hạn giá (sàn và trần) chỉ giới hạn các mức giá được đặt qua set_room_rate - Pranele Agent, MCP hoặc API - không áp dụng cho các phụ thu này, mùa do nhân viên đặt hay báo giá.",
+  "Audit": "Kiểm toán",
+  "Every module's settings and setup, in one place.": "Cài đặt và thiết lập của mọi phân hệ, ở một nơi.",
+  "General": "Chung",
+  "General settings": "Cài đặt chung",
+  "Front desk settings": "Cài đặt lễ tân",
+  "Guests and messaging": "Khách và tin nhắn",
+  "Guest requests settings": "Cài đặt yêu cầu của khách",
+  "Rooms and housekeeping": "Phòng và buồng phòng",
+  "Housekeeping settings": "Cài đặt buồng phòng",
+  "F&B settings": "Cài đặt F&B",
+  "Events settings": "Cài đặt sự kiện",
+  "Revenue settings": "Cài đặt doanh thu",
+  "Booking engine settings": "Cài đặt công cụ đặt phòng",
+  "Finance settings": "Cài đặt tài chính"
 }

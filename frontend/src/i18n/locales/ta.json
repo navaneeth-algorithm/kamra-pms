@@ -7137,5 +7137,19 @@
   "Pranele Agent → Connect your AI": "Pranele Agent → உங்கள் AI-ஐ இணை",
   "Pranele Agent → AI Provider": "Pranele Agent → AI வழங்குநர்",
   "Bring your own AI key for Pranele Agent in the console.": "கன்சோலில் Pranele Agent க்கு உங்கள் சொந்த AI key ஐக் கொண்டுவாருங்கள்.",
-  "When forecast occupancy for a date crosses a threshold, quotes carry the premium automatically and no rate may sell below the hurdle. A room-type tier beats the all-types tier. Guardrails (floor and ceiling) only bound rates set through set_room_rate - Pranele Agent, MCP or the API - not these premiums, staff seasons or quotes.": "ஒரு தேதிக்கான முன்கணிப்பு ஆக்குபென்சி விகிதம் வரம்பைத் தாண்டும்போது, மதிப்பீடுகளில் கூடுதல் கட்டணம் தானாகச் சேரும், எந்தக் கட்டணமும் தடைவரம்புக்குக் கீழே விற்கப்படாது. அறை-வகை அடுக்கு அனைத்து-வகை அடுக்கை விட முன்னுரிமை பெறும். பாதுகாப்பு வரம்புகள் (குறைந்தபட்சம் மற்றும் அதிகபட்சம்) set_room_rate மூலம் - Pranele Agent, MCP அல்லது API - அமைக்கப்படும் கட்டணங்களை மட்டுமே கட்டுப்படுத்தும், இந்தக் கூடுதல் கட்டணங்கள், ஸ்டாஃப் சீசன்கள் அல்லது மதிப்பீடுகளை அல்ல."
+  "When forecast occupancy for a date crosses a threshold, quotes carry the premium automatically and no rate may sell below the hurdle. A room-type tier beats the all-types tier. Guardrails (floor and ceiling) only bound rates set through set_room_rate - Pranele Agent, MCP or the API - not these premiums, staff seasons or quotes.": "ஒரு தேதிக்கான முன்கணிப்பு ஆக்குபென்சி விகிதம் வரம்பைத் தாண்டும்போது, மதிப்பீடுகளில் கூடுதல் கட்டணம் தானாகச் சேரும், எந்தக் கட்டணமும் தடைவரம்புக்குக் கீழே விற்கப்படாது. அறை-வகை அடுக்கு அனைத்து-வகை அடுக்கை விட முன்னுரிமை பெறும். பாதுகாப்பு வரம்புகள் (குறைந்தபட்சம் மற்றும் அதிகபட்சம்) set_room_rate மூலம் - Pranele Agent, MCP அல்லது API - அமைக்கப்படும் கட்டணங்களை மட்டுமே கட்டுப்படுத்தும், இந்தக் கூடுதல் கட்டணங்கள், ஸ்டாஃப் சீசன்கள் அல்லது மதிப்பீடுகளை அல்ல.",
+  "Audit": "தணிக்கை",
+  "Every module's settings and setup, in one place.": "ஒவ்வொரு மாட்யூலின் செட்டிங்ஸும் அமைப்பும், ஒரே இடத்தில்.",
+  "General": "பொது",
+  "General settings": "பொது செட்டிங்ஸ்",
+  "Front desk settings": "வரவேற்பு செட்டிங்ஸ்",
+  "Guests and messaging": "கெஸ்ட்களும் மெசேஜிங்கும்",
+  "Guest requests settings": "கெஸ்ட் கோரிக்கை செட்டிங்ஸ்",
+  "Rooms and housekeeping": "அறைகளும் ஹவுஸ்கீப்பிங்கும்",
+  "Housekeeping settings": "ஹவுஸ்கீப்பிங் செட்டிங்ஸ்",
+  "F&B settings": "F&B செட்டிங்ஸ்",
+  "Events settings": "நிகழ்ச்சி செட்டிங்ஸ்",
+  "Revenue settings": "வருவாய் செட்டிங்ஸ்",
+  "Booking engine settings": "புக்கிங் இன்ஜின் செட்டிங்ஸ்",
+  "Finance settings": "நிதி செட்டிங்ஸ்"
 }

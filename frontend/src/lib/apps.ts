@@ -1,6 +1,7 @@
 /*  The Kamra navigation registry. One PMS, laid out as rail modules -
     Home, Front Desk, Bookings, Guests, Rooms, F&B, Events, Revenue,
-    Finance, Reports and Admin. The left rail moves between modules, the
+    Finance and Reports, plus Settings at the rail's foot - every module's
+    settings and setup in one place. The left rail moves between modules, the
     sidebar is the active module's grouped sub-menu, the /apps launcher is
     the fallback, and Search (Ctrl/Cmd+K) jumps anywhere and the sidebar
     follows. Every screen has exactly one home here.
@@ -225,8 +226,6 @@ export interface AppNavItem {
   also?: NavAccess[]
   /** Sub-menu heading within a module (e.g. Cashier / Billing / Books). */
   group?: string
-  /** The module's settings page: drawn at the foot of the sub-menu. */
-  settings?: boolean
   /** Other words search (Ctrl/Cmd+K) finds this page by. */
   keywords?: string[]
   /** Drawn as a highlighted entry in the sidebar (Kamra Agent). */
@@ -245,11 +244,18 @@ export interface AppDef {
   items: AppNavItem[]
   /** extra route prefixes that belong to this module (detail pages etc.) */
   extraPrefixes?: string[]
+  /** its pages (and its prefixes) open in this module whichever module
+   *  you came from - a drill-in does not keep you where you were */
+  claims?: boolean
 }
+
+/** The rail module that holds every module's settings and setup. */
+export const SETTINGS_APP = "admin"
 
 const DESK = import.meta.env.PROD ? "" : "http://localhost:8000"
 
-/*  The rail, top to bottom. Every screen has exactly one home; Admin last. */
+/*  The rail, top to bottom. Every screen has exactly one home; Settings
+    last (the rail draws it at its foot). */
 export const APPS: AppDef[] = [
   {
     id: "home",
@@ -277,8 +283,6 @@ export const APPS: AppDef[] = [
         keywords: ["Arrivals", "Departures", "In-house guests", "Who is in", "Due out"] },
       { to: "/tape", label: "Tape Chart", icon: LayoutGrid, group: "Desk", perm: ["Room", "view_tape"] },
       { to: "/calendar", label: "Calendar", icon: CalendarDays, group: "Desk", perm: ["Room", "view_tape"] },
-      { to: "/settings/front-desk", label: "Settings", icon: SettingsIcon, settings: true,
-        roles: ADMIN_ROLES },
     ],
     extraPrefixes: ["/grc", "/arrivals", "/departures"],
   },
@@ -319,10 +323,6 @@ export const APPS: AppDef[] = [
       { to: "/tickets", label: "Guest Requests (Tickets)", icon: Ticket, group: "Guest requests",
         keywords: ["tickets", "service ticket", "complaint", "sla", "request"] },
       { to: "/whatsapp", label: "WhatsApp", icon: MessageCircle, group: "Guest requests" },
-      { to: "/channels", label: "Channels", icon: PhoneCall, group: "Guest requests",
-        roles: ADMIN_ROLES },
-      { to: "/settings/operations", label: "Settings", icon: SettingsIcon, settings: true,
-        roles: ADMIN_ROLES },
     ],
   },
   {
@@ -349,16 +349,6 @@ export const APPS: AppDef[] = [
       { to: "/laundry", label: "Laundry", icon: Shirt, group: "Housekeeping" },
       { to: "/lost-found", label: "Lost & Found", icon: PackageSearch, group: "Housekeeping" },
       { href: "/kamra/hk", label: "Phone App", icon: Smartphone, group: "Housekeeping" },
-      // the setup trio, in the order you set a property up
-      { to: "/floors", label: "Floors", icon: Layers, group: "Room setup", app: "admin",
-        keywords: ["Floor order", "Storeys", "Levels"] },
-      // Room Types hold the base rates revenue works from
-      { to: "/room-types", label: "Room Types", icon: LayoutGrid, group: "Room setup", app: "admin",
-        also: [{ app: "revenue" }] },
-      { to: "/rooms", label: "Rooms", icon: BedDouble, group: "Room setup", app: "admin",
-        keywords: ["Add rooms", "Room setup", "Floors", "Room numbers"] },
-      { to: "/settings/housekeeping", label: "Settings", icon: SettingsIcon, settings: true,
-        roles: ["Housekeeping Supervisor", ...ADMIN_ROLES] },
     ],
   },
   {
@@ -372,17 +362,8 @@ export const APPS: AppDef[] = [
       { to: "/pos-dashboard", label: "F&B Dashboard", icon: TrendingUp, group: "Overview" },
       { to: "/pos", label: "Restaurant POS", icon: UtensilsCrossed, group: "Service" },
       { to: "/kitchen", label: "Kitchen Display", icon: ConciergeBell, group: "Service" },
-      { to: "/menu-items", label: "Menu", icon: ClipboardList, group: "Stock" },
-      { to: "/ingredients", label: "Ingredients", icon: Boxes, group: "Stock",
-        keywords: ["Store cupboard", "UOM", "Recipes", "Stock"] },
       { to: "/inventory", label: "Kitchen Inventory", icon: PackageSearch, group: "Stock" },
-      { to: "/outlets", label: "Outlets", icon: Store, group: "Setup" },
-      { to: "/printers", label: "Printers", icon: Printer, group: "Setup",
-        keywords: ["Kitchen printers", "KOT", "Print station", "Thermal"] },
-      { to: "/settings/fnb", label: "Settings", icon: SettingsIcon, settings: true,
-        roles: ["Finance", "F&B Manager", ...ADMIN_ROLES] },
     ],
-    extraPrefixes: ["/menu"],
   },
   {
     id: "events",
@@ -398,10 +379,6 @@ export const APPS: AppDef[] = [
       { to: "/banquet-registers", label: "Registers", icon: ScrollText, group: "Functions" },
       { to: "/banquet-diary", label: "Function Diary", icon: CalendarDays, group: "Availability" },
       { to: "/banquet-month", label: "Month Availability", icon: CalendarRange, group: "Availability" },
-      { to: "/venues", label: "Halls & Venues", icon: Landmark, group: "Setup", perm: ["Venue", "read"] },
-      { to: "/banquet-catalogue", label: "Menus & Services", icon: UtensilsCrossed, group: "Setup" },
-      { to: "/settings/events", label: "Settings", icon: SettingsIcon, settings: true,
-        roles: ["Revenue Manager", ...ADMIN_ROLES] },
     ],
     extraPrefixes: ["/banquet", "/venue-calendar"],
   },
@@ -417,38 +394,13 @@ export const APPS: AppDef[] = [
         keywords: ["Dashboard", "KPIs", "ADR", "RevPAR", "Portfolio"] },
       { to: "/rate-calendar", label: "Rate Calendar", icon: CalendarDays, group: "Rates",
         keywords: ["bar", "best available rate", "base rate", "rack rate", "tariff", "pricing", "price by date"] },
-      { to: "/rate-plans", label: "Rate Plans", icon: Tags, group: "Rates" },
-      { to: "/seasons", label: "Seasons", icon: CalendarDays, group: "Rates" },
       { to: "/rate-restrictions", label: "Stay restrictions", icon: CalendarDays, group: "Rates",
         keywords: ["min stay", "max stay", "closed to arrival", "CTA", "CTD", "stop sell", "restriction", "LOS"] },
-      { to: "/guardrails", label: "Guardrails", icon: ShieldCheck, group: "Rates" },
-      { to: "/packages", label: "Packages", icon: Package, group: "Offers",
-        keywords: ["holiday package", "pacote", "carnaval", "reveillon", "special offer", "feriado", "closed package"] },
       { to: "/vouchers", label: "Vouchers", icon: BadgePercent, group: "Offers" },
-      { to: "/long-stay", label: "Long-stay Discounts", icon: BadgePercent, group: "Offers",
-        keywords: ["length of stay", "LOS", "weekly", "monthly", "extended stay"] },
-      { to: "/meal-plans", label: "Meal Plans", icon: UtensilsCrossed, group: "Offers" },
-      { to: "/experiences", label: "Experiences", icon: Compass, group: "Offers" },
       { to: "/channel-manager", label: "Channel Manager", icon: Share2, group: "Distribution" },
-      { to: "/ota-mappings", label: "OTA Room Mappings", icon: Network, group: "Distribution" },
-      // the Booking Engine app, now a group of its own; same gate as before
-      { to: "/booking-settings/profile", label: "Hotel Profile", icon: Home, group: "Booking Engine", app: "booking-engine" },
-      { to: "/booking-settings/amenities", label: "Amenities", icon: ClipboardList, group: "Booking Engine", app: "booking-engine" },
-      { to: "/booking-settings/photos", label: "Photos", icon: Camera, group: "Booking Engine", app: "booking-engine" },
-      { to: "/booking-settings/policies", label: "Policies", icon: ScrollText, group: "Booking Engine", app: "booking-engine" },
-      { to: "/booking-settings/payments", label: "Payments", icon: Receipt, group: "Booking Engine", app: "booking-engine" },
-      { to: "/booking-settings/faq", label: "FAQ", icon: HelpCircle, group: "Booking Engine", app: "booking-engine" },
-      { to: "/booking-settings/seo", label: "SEO", icon: Search, group: "Booking Engine", app: "booking-engine" },
-      { to: "/booking-settings/links", label: "Booking links", icon: Link2, group: "Booking Engine", app: "booking-engine" },
-      { to: "/settings/booking-engine", label: "Settings", icon: SettingsIcon, group: "Booking Engine",
-        app: "booking-engine", roles: ["Revenue Manager", ...ADMIN_ROLES] },
-      { to: "/travel-agents", label: "Travel Agents", icon: Briefcase, group: "Partners" },
       { to: "/companies", label: "Accounts Receivable", icon: Building2, group: "Partners",
         keywords: ["Companies", "Corporate accounts", "Credit", "AR"] },
-      { to: "/settings/revenue", label: "Settings", icon: SettingsIcon, settings: true,
-        roles: ["Revenue Manager", ...ADMIN_ROLES] },
     ],
-    extraPrefixes: ["/booking-settings"],
   },
   {
     id: "finance",
@@ -492,12 +444,6 @@ export const APPS: AppDef[] = [
         roles: MONEY_ROLES },
       { to: "/accounting-export", label: "Accounting Export", icon: FileSpreadsheet, group: "Books",
         perm: ["Folio Ledger Entry", "export_books"] },
-      { to: "/transaction-codes", label: "Transaction Codes", icon: Hash, group: "Setup",
-        keywords: ["Txn codes", "Revenue group", "Chart of accounts"],
-        roles: MONEY_ROLES },
-      { to: "/reason-codes", label: "Reason Codes", icon: ListOrdered, group: "Setup",
-        keywords: ["Void reason", "Refund reason", "Allowance"],
-        roles: MONEY_ROLES },
       // Owners - Owner view was in Revenue (open) and Finance (by role)
       { to: "/owner", label: "Owner view", icon: Smartphone, group: "Owners", app: "revenue",
         also: [{ app: "finance", roles: ["Finance", "Night Auditor", ...ADMIN_ROLES] }],
@@ -506,12 +452,10 @@ export const APPS: AppDef[] = [
       { to: "/unit-owners", label: "Unit owners", icon: Building2, group: "Owners", app: "admin",
         also: [{ app: "unit-owners" }],
         keywords: ["Owner", "Landlord", "Owner login", "Owner portal", "My units", "Occupancy"] },
-      { to: "/settings/finance", label: "Settings", icon: SettingsIcon, settings: true,
-        roles: MONEY_ROLES },
     ],
     extraPrefixes: [
       "/billing/", "/cashier/", "/ledgers", "/receivables", "/folio-history",
-      "/end-of-day", "/night-audit", "/reason-codes", "/transaction-codes",
+      "/end-of-day", "/night-audit",
       "/balance-sheet", "/allowances", "/allowance-voucher",
     ],
   },
@@ -539,33 +483,113 @@ export const APPS: AppDef[] = [
       { to: "/voids-allowances", label: "Voids and allowances", icon: FileX2, group: "Finance", app: "finance",
         perm: ["Folio", "audit_voids"], roles: MONEY_ROLES },
       { to: "/ops-sla", label: "SLA report", icon: Timer, group: "Operations", app: "operations" },
+      // who did what - was under Admin, behind the same gate
+      { to: "/activity", label: "Activity Log", icon: ScrollText, group: "Audit", app: "admin" },
     ],
   },
   {
+    // Settings: every module's settings and setup in one place, so each
+    // module's own menu holds only the day's work. The rail draws it at its
+    // foot as a gear. Each item keeps the gate it had in its old module, so
+    // nobody gains or loses a page; the module shows for anyone who can see
+    // one item in it.
     id: "admin",
-    name: "Admin",
+    name: "Settings",
     icon: SettingsIcon,
     tint: APP_TILE,
-    description: "Settings, staff and access, rooms, audit and the Marketplace.",
+    description: "Every module's settings and setup, in one place.",
     gate: "admin",
-    // every other settings page belongs here unless a module claims it
-    extraPrefixes: ["/settings"],
+    // its pages and everything under them open here, whichever module you
+    // came from; every settings page belongs here
+    claims: true,
+    extraPrefixes: ["/settings", "/booking-settings", "/menu"],
     items: [
-      { to: "/settings/staff", label: "Staff & Access", icon: UserCog, group: "Staff" },
-      { to: "/activity", label: "Activity Log", icon: ScrollText, group: "Staff" },
-      { to: "/finish-setup", label: "Finish setup", icon: ListChecks, group: "Setup",
+      // General
+      { to: "/settings/general", label: "General settings", icon: SettingsIcon, group: "General" },
+      { to: "/settings/staff", label: "Staff & Access", icon: UserCog, group: "General" },
+      { to: "/finish-setup", label: "Finish setup", icon: ListChecks, group: "General",
         keywords: ["onboarding", "checklist", "getting started", "setup wizard"] },
-      { to: "/go-live", label: "Go-live Import", icon: FileUp, group: "Setup",
+      { to: "/go-live", label: "Go-live Import", icon: FileUp, group: "General",
         keywords: ["Data import", "Import", "Migrate"] },
-      { to: "/setup", label: "New Property", icon: Plus, group: "Setup",
+      { to: "/setup", label: "New Property", icon: Plus, group: "General",
         roles: ["System Manager", "Administrator"] },
+      // Front desk
+      { to: "/settings/front-desk", label: "Front desk settings", icon: SettingsIcon, group: "Front desk",
+        app: "front-desk", roles: ADMIN_ROLES },
+      // Guests and messaging (the Operations gate)
+      { to: "/channels", label: "Channels", icon: PhoneCall, group: "Guests and messaging",
+        app: "operations", roles: ADMIN_ROLES },
+      { to: "/settings/operations", label: "Guest requests settings", icon: SettingsIcon,
+        group: "Guests and messaging", app: "operations", roles: ADMIN_ROLES },
+      // Rooms and housekeeping - the setup trio, in the order you set a property up
+      { to: "/floors", label: "Floors", icon: Layers, group: "Rooms and housekeeping",
+        keywords: ["Floor order", "Storeys", "Levels"] },
+      // Room Types hold the base rates revenue works from
+      { to: "/room-types", label: "Room Types", icon: LayoutGrid, group: "Rooms and housekeeping",
+        also: [{ app: "revenue" }] },
+      { to: "/rooms", label: "Rooms", icon: BedDouble, group: "Rooms and housekeeping",
+        keywords: ["Add rooms", "Room setup", "Floors", "Room numbers"] },
+      { to: "/settings/housekeeping", label: "Housekeeping settings", icon: SettingsIcon,
+        group: "Rooms and housekeeping", app: "housekeeping",
+        roles: ["Housekeeping Supervisor", ...ADMIN_ROLES] },
+      // F&B
+      { to: "/menu-items", label: "Menu", icon: ClipboardList, group: "F&B", app: "fnb" },
+      { to: "/ingredients", label: "Ingredients", icon: Boxes, group: "F&B", app: "fnb",
+        keywords: ["Store cupboard", "UOM", "Recipes", "Stock"] },
+      { to: "/outlets", label: "Outlets", icon: Store, group: "F&B", app: "fnb" },
+      { to: "/printers", label: "Printers", icon: Printer, group: "F&B", app: "fnb",
+        keywords: ["Kitchen printers", "KOT", "Print station", "Thermal"] },
+      { to: "/settings/fnb", label: "F&B settings", icon: SettingsIcon, group: "F&B", app: "fnb",
+        roles: ["Finance", "F&B Manager", ...ADMIN_ROLES] },
+      // Events
+      { to: "/venues", label: "Halls & Venues", icon: Landmark, group: "Events", app: "events",
+        perm: ["Venue", "read"] },
+      { to: "/banquet-catalogue", label: "Menus & Services", icon: UtensilsCrossed, group: "Events",
+        app: "events" },
+      { to: "/settings/events", label: "Events settings", icon: SettingsIcon, group: "Events",
+        app: "events", roles: ["Revenue Manager", ...ADMIN_ROLES] },
+      // Revenue
+      { to: "/rate-plans", label: "Rate Plans", icon: Tags, group: "Revenue", app: "revenue" },
+      { to: "/seasons", label: "Seasons", icon: CalendarDays, group: "Revenue", app: "revenue" },
+      { to: "/guardrails", label: "Guardrails", icon: ShieldCheck, group: "Revenue", app: "revenue" },
+      { to: "/packages", label: "Packages", icon: Package, group: "Revenue", app: "revenue",
+        keywords: ["holiday package", "pacote", "carnaval", "reveillon", "special offer", "feriado", "closed package"] },
+      { to: "/long-stay", label: "Long-stay Discounts", icon: BadgePercent, group: "Revenue", app: "revenue",
+        keywords: ["length of stay", "LOS", "weekly", "monthly", "extended stay"] },
+      { to: "/meal-plans", label: "Meal Plans", icon: UtensilsCrossed, group: "Revenue", app: "revenue" },
+      { to: "/experiences", label: "Experiences", icon: Compass, group: "Revenue", app: "revenue" },
+      { to: "/ota-mappings", label: "OTA Room Mappings", icon: Network, group: "Revenue", app: "revenue" },
+      { to: "/travel-agents", label: "Travel Agents", icon: Briefcase, group: "Revenue", app: "revenue" },
+      { to: "/settings/revenue", label: "Revenue settings", icon: SettingsIcon, group: "Revenue",
+        app: "revenue", roles: ["Revenue Manager", ...ADMIN_ROLES] },
+      // Booking engine - the Booking Engine app's own gate, as before
+      { to: "/booking-settings/profile", label: "Hotel Profile", icon: Home, group: "Booking Engine", app: "booking-engine" },
+      { to: "/booking-settings/amenities", label: "Amenities", icon: ClipboardList, group: "Booking Engine", app: "booking-engine" },
+      { to: "/booking-settings/photos", label: "Photos", icon: Camera, group: "Booking Engine", app: "booking-engine" },
+      { to: "/booking-settings/policies", label: "Policies", icon: ScrollText, group: "Booking Engine", app: "booking-engine" },
+      { to: "/booking-settings/payments", label: "Payments", icon: Receipt, group: "Booking Engine", app: "booking-engine" },
+      { to: "/booking-settings/faq", label: "FAQ", icon: HelpCircle, group: "Booking Engine", app: "booking-engine" },
+      { to: "/booking-settings/seo", label: "SEO", icon: Search, group: "Booking Engine", app: "booking-engine" },
+      { to: "/booking-settings/links", label: "Booking links", icon: Link2, group: "Booking Engine", app: "booking-engine" },
+      { to: "/settings/booking-engine", label: "Booking engine settings", icon: SettingsIcon, group: "Booking Engine",
+        app: "booking-engine", roles: ["Revenue Manager", ...ADMIN_ROLES] },
+      // Finance
+      { to: "/transaction-codes", label: "Transaction Codes", icon: Hash, group: "Finance", app: "finance",
+        keywords: ["Txn codes", "Revenue group", "Chart of accounts"],
+        roles: MONEY_ROLES },
+      { to: "/reason-codes", label: "Reason Codes", icon: ListOrdered, group: "Finance", app: "finance",
+        keywords: ["Void reason", "Refund reason", "Allowance"],
+        roles: MONEY_ROLES },
+      { to: "/settings/finance", label: "Finance settings", icon: SettingsIcon, group: "Finance", app: "finance",
+        roles: MONEY_ROLES },
+      // Integrations
       { to: "/marketplace", label: "Marketplace", icon: Store, group: "Integrations" },
       { to: "/developers", label: "Developers", icon: Code2, group: "Integrations",
         roles: ["System Manager", "Administrator"] },
+      // System
       { to: "/health", label: "System Health", icon: HeartPulse, group: "System" },
       { href: `${DESK}/app/build`, label: "Frappe Desk", icon: ExternalLink, group: "System",
         roles: ["Administrator", "System Manager"] },
-      { to: "/settings/general", label: "Settings", icon: SettingsIcon, settings: true },
     ],
   },
 ]
@@ -578,12 +602,15 @@ export function appForPath(pathname: string, among: AppDef[] = APPS, keep?: stri
   // The module you are in stays put for a drill-in (a folio, a GRC, a
   // guest) it has no menu page for. Only another module's own menu page
   // switches modules.
+  const owns = (a: AppDef) =>
+    [...a.items.filter((i) => i.to).map((i) => i.to!), ...(a.extraPrefixes ?? [])].some(
+      (p) => (p === "/" ? pathname === "/" : pathname === p || pathname.startsWith(p.endsWith("/") ? p : p + "/")),
+    )
+  // Settings claims its pages and everything under them, from anywhere
+  const claimer = pool.find((a) => a.claims && owns(a))
+  if (claimer) return claimer
   const kept = keep ? pool.find((a) => a.id === keep) : undefined
   if (kept) {
-    const owns = (a: AppDef) =>
-      [...a.items.filter((i) => i.to).map((i) => i.to!), ...(a.extraPrefixes ?? [])].some(
-        (p) => (p === "/" ? pathname === "/" : pathname === p || pathname.startsWith(p.endsWith("/") ? p : p + "/")),
-      )
     if (owns(kept)) return kept
     const menuApp = pool.find((a) => a.items.some((i) => i.to === pathname))
     return menuApp ?? kept
@@ -647,7 +674,9 @@ const passes = (a: NavAccess, roles: string[], can: Can) =>
     : !a.roles || a.roles.some((r) => roles.includes(r))
 
 /** The rail modules this user can reach, each holding only the items one
- *  of its gates opens for them. A module with nothing left is not shown. */
+ *  of its gates opens for them. A module with nothing left is not shown -
+ *  and one item is enough: Settings shows for an F&B manager who may only
+ *  edit outlets and the menu. */
 export function visibleApps(roles: string[], modules?: string[], can: Can = null): AppDef[] {
   const open = openGates(roles, modules, can)
   return APPS.map((a) => ({
@@ -655,7 +684,7 @@ export function visibleApps(roles: string[], modules?: string[], can: Can = null
     items: a.items.filter((i) =>
       accessOf(i, a.gate).some((x) => open.has(x.app) && passes(x, roles, can)),
     ),
-  })).filter((a) => a.items.some((i) => (i.to || i.href) && !i.settings))
+  })).filter((a) => a.items.some((i) => i.to || i.href))
 }
 
 /** Is this menu item for this user? Its permission, else its role list -

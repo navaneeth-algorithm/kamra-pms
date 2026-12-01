@@ -35,6 +35,7 @@ import {
   useConnectedApps,
   itemVisible,
   railTone,
+  SETTINGS_APP,
   visibleApps,
   type AppDef,
   type AppNavItem,
@@ -484,7 +485,7 @@ function ModuleRail({
   const connected = useConnectedApps()
   const go = (app: AppDef) => {
     if (app.id === current?.id && onReopenMenu) return onReopenMenu()
-    const first = app.items.find((i) => i.to && !i.settings)
+    const first = app.items.find((i) => i.to)
     if (first?.to) navigate(first.to, { state: { app: app.id } })
   }
   // labelled: the tile with a short label under it (12px, up to two
@@ -512,33 +513,37 @@ function ModuleRail({
   const tileCls = "flex size-8 shrink-0 items-center justify-center rounded-xl transition-colors"
   // the quiet grey tile for the launcher and the collapse switch
   const plainTile = cn(tileCls, "text-zinc-500 group-hover:bg-white group-hover:text-zinc-800")
+  // one rail entry: a module's tile with its label
+  const moduleButton = (app: AppDef) => {
+    const active = app.id === current?.id
+    const tone = railTone(app.id)
+    return (
+      <button
+        key={app.id}
+        type="button"
+        onClick={() => go(app)}
+        title={
+          active && onReopenMenu
+            ? t("Show the {module} menu", { module: t(app.name) })
+            : t(app.name)
+        }
+        aria-current={active ? "page" : undefined}
+        className={rowCls(active)}
+      >
+        <span className={cn(tileCls, active ? tone.active : tone.tile)}>
+          <app.icon className="size-[18px]" strokeWidth={1.75} aria-hidden />
+        </span>
+        {label(t(app.name), active)}
+      </button>
+    )
+  }
+  // Settings is not a module of the day's work: it sits at the rail's foot
+  const settings = apps.find((a) => a.id === SETTINGS_APP)
   return (
     <div className="flex h-full min-h-0 flex-col">
       {brand ? <div className="mb-2 shrink-0">{brand}</div> : null}
       <nav aria-label={t("Modules")} className="min-h-0 flex-1 space-y-0.5 overflow-y-auto overscroll-contain">
-        {apps.map((app) => {
-          const active = app.id === current?.id
-          const tone = railTone(app.id)
-          return (
-            <button
-              key={app.id}
-              type="button"
-              onClick={() => go(app)}
-              title={
-                active && onReopenMenu
-                  ? t("Show the {module} menu", { module: t(app.name) })
-                  : t(app.name)
-              }
-              aria-current={active ? "page" : undefined}
-              className={rowCls(active)}
-            >
-              <span className={cn(tileCls, active ? tone.active : tone.tile)}>
-                <app.icon className="size-[18px]" strokeWidth={1.75} aria-hidden />
-              </span>
-              {label(t(app.name), active)}
-            </button>
-          )
-        })}
+        {apps.filter((a) => a.id !== SETTINGS_APP).map(moduleButton)}
         {connected.length > 0 && <div className="my-2 border-t border-zinc-200/70" />}
         {connected.map((app) => (
           <a
@@ -559,6 +564,7 @@ function ModuleRail({
         ))}
       </nav>
       <div className="mt-1.5 shrink-0 space-y-0.5 border-t border-zinc-200/70 pt-1.5">
+        {settings ? moduleButton(settings) : null}
         <NavLink to="/apps" title={t("View all apps")} className={({ isActive }) => rowCls(isActive)}>
           <span className={plainTile}>
             <LayoutGrid className="size-[18px]" strokeWidth={1.75} aria-hidden />
@@ -727,12 +733,11 @@ export default function AppShell() {
   const { on: kiosk } = useKiosk()
   const canBook = allowed("Reservation", "handle_stays", BOOKING_ROLES)
 
-  const visible = (currentApp?.items ?? []).filter(
+  // the module's sub-menu: the day's work only - settings and setup are
+  // all in the Settings module
+  const items = (currentApp?.items ?? []).filter(
     (item) => itemVisible(item, roles, can),
   )
-  // the module's settings page(s) sit at the foot of its sub-menu
-  const items = visible.filter((item) => !item.settings)
-  const settingsItems = visible.filter((item) => item.settings)
 
   // L1, the rail: tiles with labels, or tiles only (remembered)
   const [railCollapsed, setRailCollapsed] = useRemembered("kamra:rail", "collapsed")
@@ -781,13 +786,13 @@ export default function AppShell() {
   const pageItem = itemForPath(location.pathname, currentApp)
   const crumbs = (() => {
     if (!currentApp) return []
-    const first = currentApp.items.find((i) => i.to && !i.settings && itemVisible(i, roles, can))
+    const first = currentApp.items.find((i) => i.to && itemVisible(i, roles, can))
     const out: { label: string; to?: string }[] = [
       { label: t(currentApp.name), to: first?.to },
     ]
     if (pageItem) {
       const page = t(pageItem.label)
-      const group = pageItem.settings ? t("Settings") : pageItem.group ? t(pageItem.group) : null
+      const group = pageItem.group ? t(pageItem.group) : null
       if (group && group !== page && group !== out[0].label) out.push({ label: group })
       if (page !== out[out.length - 1].label) out.push({ label: page, to: pageItem.to })
     }
@@ -890,7 +895,7 @@ export default function AppShell() {
         last.items.push(item)
       }
     }
-    const blocks = groups.map((g, gi) => (
+    return groups.map((g, gi) => (
       <div key={g.label ?? `ungrouped-${gi}`} className={gi > 0 ? "mt-3" : undefined}>
         {g.label ? (
           <div className="mb-1 px-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-zinc-400">
@@ -900,13 +905,6 @@ export default function AppShell() {
         <div className="space-y-0.5">{g.items.map(renderItem)}</div>
       </div>
     ))
-    if (settingsItems.length)
-      blocks.push(
-        <div key="module-settings" className="mt-3 space-y-0.5 border-t border-zinc-100 pt-3">
-          {settingsItems.map(renderItem)}
-        </div>,
-      )
-    return blocks
   })()
 
   // the brand heads the rail: the plain-text Pranele wordmark (just "P"

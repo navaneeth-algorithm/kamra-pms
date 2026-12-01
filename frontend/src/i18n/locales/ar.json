@@ -7137,5 +7137,19 @@
   "Pranele Agent → Connect your AI": "Pranele Agent ← اربط الذكاء الاصطناعي",
   "Pranele Agent → AI Provider": "وكيل Pranele ← مزوّد الذكاء الاصطناعي",
   "Bring your own AI key for Pranele Agent in the console.": "استخدم مفتاح الذكاء الاصطناعي الخاص بك لوكيل Pranele في لوحة التحكم.",
-  "When forecast occupancy for a date crosses a threshold, quotes carry the premium automatically and no rate may sell below the hurdle. A room-type tier beats the all-types tier. Guardrails (floor and ceiling) only bound rates set through set_room_rate - Pranele Agent, MCP or the API - not these premiums, staff seasons or quotes.": "عندما يتجاوز الإشغال المتوقع لتاريخ ما حدًا معينًا، تتضمن عروض الأسعار العلاوة تلقائيًا ولا يُباع أي سعر دون الحد الأدنى. مستوى نوع الغرفة يتقدم على مستوى كل الأنواع. الضوابط (الحد الأدنى والأعلى) تقيّد فقط الأسعار المحددة عبر set_room_rate (Pranele Agent أو MCP أو API)، وليس هذه العلاوات أو مواسم الموظفين أو عروض الأسعار."
+  "When forecast occupancy for a date crosses a threshold, quotes carry the premium automatically and no rate may sell below the hurdle. A room-type tier beats the all-types tier. Guardrails (floor and ceiling) only bound rates set through set_room_rate - Pranele Agent, MCP or the API - not these premiums, staff seasons or quotes.": "عندما يتجاوز الإشغال المتوقع لتاريخ ما حدًا معينًا، تتضمن عروض الأسعار العلاوة تلقائيًا ولا يُباع أي سعر دون الحد الأدنى. مستوى نوع الغرفة يتقدم على مستوى كل الأنواع. الضوابط (الحد الأدنى والأعلى) تقيّد فقط الأسعار المحددة عبر set_room_rate (Pranele Agent أو MCP أو API)، وليس هذه العلاوات أو مواسم الموظفين أو عروض الأسعار.",
+  "Audit": "التدقيق",
+  "Every module's settings and setup, in one place.": "إعدادات وتجهيز كل الوحدات في مكان واحد.",
+  "General": "عام",
+  "General settings": "الإعدادات العامة",
+  "Front desk settings": "إعدادات الاستقبال",
+  "Guests and messaging": "الضيوف والمراسلة",
+  "Guest requests settings": "إعدادات طلبات النزيل",
+  "Rooms and housekeeping": "الغرف والتدبير المنزلي",
+  "Housekeeping settings": "إعدادات التدبير المنزلي",
+  "F&B settings": "إعدادات المأكولات والمشروبات",
+  "Events settings": "إعدادات الفعاليات",
+  "Revenue settings": "إعدادات الإيرادات",
+  "Booking engine settings": "إعدادات محرك الحجز",
+  "Finance settings": "إعدادات المالية"
 }

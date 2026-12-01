@@ -7137,5 +7137,19 @@
   "Pranele Agent → Connect your AI": "Agente Pranele → Conecte su IA",
   "Pranele Agent → AI Provider": "Agente Pranele → Proveedor de IA",
   "Bring your own AI key for Pranele Agent in the console.": "Utilice su propia clave de IA para Pranele Agent en la consola.",
-  "When forecast occupancy for a date crosses a threshold, quotes carry the premium automatically and no rate may sell below the hurdle. A room-type tier beats the all-types tier. Guardrails (floor and ceiling) only bound rates set through set_room_rate - Pranele Agent, MCP or the API - not these premiums, staff seasons or quotes.": "Cuando la ocupación prevista supera un umbral, se aplica un recargo automático a las cotizaciones y una tarifa mínima de venta. El nivel específico de un tipo de habitación tiene prioridad sobre el general. Los límites mínimo y máximo solo se aplican a tarifas establecidas mediante set_room_rate (Pranele Agent, MCP o API), no a estos recargos, temporadas del personal ni cotizaciones."
+  "When forecast occupancy for a date crosses a threshold, quotes carry the premium automatically and no rate may sell below the hurdle. A room-type tier beats the all-types tier. Guardrails (floor and ceiling) only bound rates set through set_room_rate - Pranele Agent, MCP or the API - not these premiums, staff seasons or quotes.": "Cuando la ocupación prevista supera un umbral, se aplica un recargo automático a las cotizaciones y una tarifa mínima de venta. El nivel específico de un tipo de habitación tiene prioridad sobre el general. Los límites mínimo y máximo solo se aplican a tarifas establecidas mediante set_room_rate (Pranele Agent, MCP o API), no a estos recargos, temporadas del personal ni cotizaciones.",
+  "Audit": "Auditoría",
+  "Every module's settings and setup, in one place.": "La configuración y la puesta en marcha de cada módulo, en un solo lugar.",
+  "General": "General",
+  "General settings": "Configuración general",
+  "Front desk settings": "Configuración de recepción",
+  "Guests and messaging": "Huéspedes y mensajería",
+  "Guest requests settings": "Configuración de solicitudes de huéspedes",
+  "Rooms and housekeeping": "Habitaciones y limpieza",
+  "Housekeeping settings": "Configuración de limpieza",
+  "F&B settings": "Configuración de alimentos y bebidas",
+  "Events settings": "Configuración de eventos",
+  "Revenue settings": "Configuración de ingresos",
+  "Booking engine settings": "Configuración del motor de reservas",
+  "Finance settings": "Configuración de finanzas"
 }

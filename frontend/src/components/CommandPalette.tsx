@@ -244,9 +244,7 @@ export function CommandPalette() {
         .map(({ item, app }) => ({
           id: `nav:${item.to ?? item.href ?? item.label}`,
           label: t(item.label),
-          hint: item.settings
-            ? `${t(app)} · ${t("Settings")}`
-            : item.group && item.group !== app ? `${t(app)} · ${t(item.group)}` : t(app),
+          hint: item.group && item.group !== app ? `${t(app)} · ${t(item.group)}` : t(app),
           icon: item.icon,
           onSelect: () => {
             setOpen(false)

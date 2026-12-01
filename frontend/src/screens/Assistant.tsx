@@ -932,7 +932,7 @@ export default function Assistant({
           <div className="flex items-center gap-2 rounded-2xl border border-zinc-200 bg-white px-4 py-1.5 shadow-sm transition focus-within:border-brand-400 focus-within:ring-2 focus-within:ring-brand-100">
             <input
               ref={inputRef}
-              className="flex-1 bg-transparent py-2 text-sm outline-none text-zinc-900 placeholder:text-zinc-400 disabled:cursor-not-allowed"
+              className="min-w-0 flex-1 bg-transparent py-2 text-sm outline-none text-zinc-900 placeholder:text-zinc-400 disabled:cursor-not-allowed"
               placeholder={
                 chatLocked
                   ? translate("Tap a task. Typing a question needs an AI key.")
@@ -952,7 +952,7 @@ export default function Assistant({
               type="submit"
               aria-label={translate("Send")}
               disabled={busy || stepping || !input.trim()}
-              className="flex size-9 items-center justify-center rounded-full bg-brand-600 text-white transition hover:bg-brand-700 disabled:opacity-40"
+              className="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-600 text-white transition hover:bg-brand-700 disabled:opacity-40"
             >
               {busy ? (
                 <Loader2 className="size-4 animate-spin" />

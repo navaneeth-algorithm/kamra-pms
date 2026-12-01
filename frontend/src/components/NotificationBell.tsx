@@ -117,12 +117,13 @@ export default function NotificationBell({ property }: { property: string }) {
   const tabs = data.modules.length > 1 ? ["all", ...data.modules] : []
 
   return (
-    <div className="relative" ref={ref}>
+    // below sm the panel hangs off the header, full width, not off the bell
+    <div className="sm:relative" ref={ref}>
       <button
         onClick={() => setOpen((o) => !o)}
         aria-label={t("Notifications")}
         title={t("Notifications")}
-        className="relative rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700"
+        className="relative grid size-8 shrink-0 place-items-center rounded-lg text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700"
       >
         <Bell className="size-4" aria-hidden />
         {data.unread > 0 && (
@@ -132,7 +133,7 @@ export default function NotificationBell({ property }: { property: string }) {
         )}
       </button>
       {open && (
-        <div className="absolute end-0 top-10 z-50 flex max-h-[70vh] w-[22rem] max-w-[calc(100vw-2rem)] flex-col rounded-lg border border-zinc-200 bg-white shadow-lg ring-1 ring-black/5 dark:border-zinc-700 dark:bg-zinc-900">
+        <div className="absolute end-0 top-10 z-50 flex max-h-[70vh] w-[22rem] max-w-[calc(100vw-2rem)] max-sm:inset-x-3 max-sm:top-full max-sm:mt-1 max-sm:w-auto max-sm:max-w-none flex-col rounded-lg border border-zinc-200 bg-white shadow-lg ring-1 ring-black/5 dark:border-zinc-700 dark:bg-zinc-900">
           <div className="flex items-center justify-between border-b border-zinc-100 px-3 py-2 dark:border-zinc-800">
             <span className="text-sm font-semibold">{t("Notifications")}</span>
             {data.unread > 0 && (

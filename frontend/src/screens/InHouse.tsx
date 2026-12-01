@@ -39,13 +39,14 @@ const short = (d: string) =>
     month: "short",
   })
 
-function Balance({ row }: { row: ReservationRow }) {
+function Balance({ row, quiet }: { row: ReservationRow; quiet?: boolean }) {
   const { t } = useT()
   const due = Number(row.balance_due ?? 0)
   const paid = Number(row.paid_total ?? 0)
   if (due <= 0 && paid > 0) return <Badge tone="green">{t("Paid")}</Badge>
   if (due > 0) return <span className="font-medium tabular-nums text-amber-700">{money(due)}</span>
-  return <span className="text-zinc-400">-</span>
+  // nothing due and nothing paid: the table keeps its dash, a phone card shows nothing
+  return quiet ? null : <span className="text-zinc-400">-</span>
 }
 
 export default function InHouse() {
@@ -124,6 +125,37 @@ export default function InHouse() {
     month: "short",
     year: "numeric",
   })
+
+  // the desk's buttons for one row, shared by the phone cards and the table
+  const rowActions = (row: ReservationRow) => (
+    <div className="flex justify-end gap-1.5">
+      {tab === "arrivals" && date === today && (
+        <Button className="whitespace-nowrap px-2.5 py-1 text-xs" onClick={() => setCheckingIn(row.name)}>
+          {t("Check in")}
+        </Button>
+      )}
+      {tab !== "arrivals" && (
+        <Button
+          variant={tab === "departures" ? "primary" : "outline"}
+          className="whitespace-nowrap px-2.5 py-1 text-xs"
+          onClick={() => setCheckingOut(row.name)}
+        >
+          {t("Check out")}
+        </Button>
+      )}
+      {tab !== "arrivals" && (
+        <Button
+          variant="ghost"
+          className="px-2 py-1 text-xs"
+          title={t("Open folio")}
+          aria-label={t("Open folio")}
+          onClick={() => void openFolio(row.name)}
+        >
+          <Receipt className="size-3.5" aria-hidden />
+        </Button>
+      )}
+    </div>
+  )
 
   return (
     <div className="space-y-4">
@@ -204,10 +236,39 @@ export default function InHouse() {
                 : t("Nobody is in house.")}
           </p>
         ) : (
-          <div className="overflow-x-auto">
+          <>
+          {/* phones: one card per guest, so the actions never hide behind a sideways scroll */}
+          <ul className="divide-y divide-zinc-100 sm:hidden">
+            {shown.map((row) => (
+              <li
+                key={row.name}
+                className="flex cursor-pointer items-center gap-3 px-4 py-3 hover:bg-zinc-50"
+                onClick={() => navigate(`/grc/${encodeURIComponent(row.name)}`)}
+              >
+                <Avatar name={row.guest_name} />
+                <div className="min-w-0 flex-1">
+                  <div className="truncate text-sm font-medium text-zinc-900">{row.guest_name}</div>
+                  <div className="truncate text-xs text-zinc-500">
+                    {row.room ? t("Room {room}", { room: row.room.split("-").pop() ?? "" }) : t("Unassigned")}
+                    {" · "}
+                    {t("{n} ad", { n: row.adults })}
+                    {row.children ? translate(" + {v0} ch", { v0: String(row.children) }) : ""}
+                    {row.eta && translate(" · ETA {v0}", { v0: String(row.eta) })}
+                  </div>
+                  <div className="mt-0.5 text-xs empty:hidden">
+                    <Balance row={row} quiet />
+                  </div>
+                </div>
+                <div className="shrink-0" onClick={(e) => e.stopPropagation()}>
+                  {rowActions(row)}
+                </div>
+              </li>
+            ))}
+          </ul>
+          <div className="hidden overflow-x-auto sm:block">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-zinc-100 text-left text-xs font-medium uppercase tracking-wider text-zinc-400">
+                <tr className="border-b border-zinc-100 text-start text-xs font-medium uppercase tracking-wider text-zinc-400">
                   <th className="px-4 py-2.5">{t("Guest")}</th>
                   <th className="px-3 py-2.5">{t("Room")}</th>
                   <th className="hidden px-3 py-2.5 sm:table-cell">{t("Stay")}</th>
@@ -252,39 +313,14 @@ export default function InHouse() {
                       <Balance row={row} />
                     </td>
                     <td className="px-4 py-2.5" onClick={(e) => e.stopPropagation()}>
-                      <div className="flex justify-end gap-1.5">
-                        {tab === "arrivals" && date === today && (
-                          <Button className="px-2.5 py-1 text-xs" onClick={() => setCheckingIn(row.name)}>
-                            {t("Check in")}
-                          </Button>
-                        )}
-                        {tab !== "arrivals" && (
-                          <Button
-                            variant={tab === "departures" ? "primary" : "outline"}
-                            className="px-2.5 py-1 text-xs"
-                            onClick={() => setCheckingOut(row.name)}
-                          >
-                            {t("Check out")}
-                          </Button>
-                        )}
-                        {tab !== "arrivals" && (
-                          <Button
-                            variant="ghost"
-                            className="px-2 py-1 text-xs"
-                            title={t("Open folio")}
-                            aria-label={t("Open folio")}
-                            onClick={() => void openFolio(row.name)}
-                          >
-                            <Receipt className="size-3.5" aria-hidden />
-                          </Button>
-                        )}
-                      </div>
+                      {rowActions(row)}
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
+          </>
         )}
       </div>
 

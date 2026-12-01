@@ -216,7 +216,9 @@ function PropertySwitcher({
   }
 
   return (
-    <div className="relative min-w-0" ref={ref}>
+    // below sm the menu hangs off the header (the nearest positioned box),
+    // so it spans the screen instead of running off the right edge
+    <div className="min-w-0 sm:relative" ref={ref}>
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
@@ -224,23 +226,25 @@ function PropertySwitcher({
         aria-expanded={open}
         aria-label={t("Property: {name}. Switch property", { name: here.property_name })}
         title={t("Switch property")}
-        className="flex min-w-0 max-w-[46vw] items-center gap-2.5 rounded-xl border border-zinc-200 bg-white px-2 py-1.5 text-start shadow-xs hover:border-zinc-300 hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-brand-600 sm:max-w-[16rem]"
+        className="flex min-w-0 max-w-full items-center gap-2 rounded-xl border border-zinc-200 bg-white px-1.5 py-1 text-start sm:gap-2.5 sm:px-2 sm:py-1.5 shadow-xs hover:border-zinc-300 hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-brand-600 sm:max-w-[16rem]"
       >
         <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-brand-600 text-xs font-semibold text-white">
           {initials(here.property_name)}
         </span>
-        <span className="min-w-0 flex-1">
+        {/* phones: the name truncates (and goes below 360px, leaving the
+            initials); the city and the chevron come back from sm */}
+        <span className="hidden min-w-0 flex-1 min-[360px]:block">
           <span className="block truncate text-sm font-semibold leading-tight text-zinc-900">
             {here.property_name}
           </span>
           {here.city ? (
-            <span className="block truncate text-xs leading-tight text-zinc-500">{here.city}</span>
+            <span className="hidden truncate text-xs leading-tight text-zinc-500 sm:block">{here.city}</span>
           ) : null}
         </span>
-        <ChevronsUpDown className="size-4 shrink-0 text-zinc-400" aria-hidden />
+        <ChevronsUpDown className="hidden size-4 shrink-0 text-zinc-400 sm:block" aria-hidden />
       </button>
       {open && (
-        <div className="absolute start-0 top-full z-50 mt-1.5 w-72 rounded-xl border border-zinc-200 bg-white p-1.5 shadow-lg ring-1 ring-black/5">
+        <div className="absolute start-0 top-full z-50 mt-1.5 w-72 rounded-xl max-sm:inset-x-3 max-sm:w-auto border border-zinc-200 bg-white p-1.5 shadow-lg ring-1 ring-black/5">
           <p className="px-2.5 pb-1 pt-1.5 text-xs font-semibold uppercase tracking-wide text-zinc-500">
             {t("Properties")}
           </p>
@@ -361,13 +365,13 @@ function AccountMenu({
         aria-expanded={open}
         aria-haspopup="menu"
         title={user}
-        className="inline-flex max-w-[11rem] items-center gap-1.5 rounded-lg px-1.5 py-1 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900"
+        className="inline-flex max-w-[11rem] items-center gap-1.5 rounded-lg p-0.5 text-zinc-600 sm:px-1.5 sm:py-1 hover:bg-zinc-100 hover:text-zinc-900"
       >
         <Avatar name={user} className="size-7 text-xs" />
         <span className="hidden min-w-0 truncate text-xs font-medium @4xl:inline">
           {user}
         </span>
-        <ChevronDown className="size-3.5 shrink-0 text-zinc-400" aria-hidden />
+        <ChevronDown className="hidden size-3.5 shrink-0 text-zinc-400 sm:block" aria-hidden />
       </button>
       {open && (
         <div
@@ -1082,7 +1086,7 @@ export default function AppShell() {
 
       <div className="flex min-w-0 flex-1 flex-col">
         {!kiosk && (
-        <header className="@container sticky top-0 z-40 flex min-w-0 items-center gap-2 border-b border-zinc-200/80 bg-panel/90 px-4 py-2 backdrop-blur">
+        <header className="@container sticky top-0 z-40 flex min-w-0 items-center gap-1.5 border-b border-zinc-200/80 bg-panel/90 px-3 pb-2 pt-[max(0.5rem,env(safe-area-inset-top))] backdrop-blur sm:gap-2 sm:px-4">
           <button
             type="button"
             className="grid size-8 shrink-0 place-items-center rounded-md text-zinc-500 hover:bg-zinc-100 hover:text-zinc-800 sm:hidden"
@@ -1114,7 +1118,9 @@ export default function AppShell() {
           {/* the header answers to its own width, not the window's: with the
               Agent panel open the column is ~25rem narrower, so the search
               box folds to an icon and the labels drop before anything overlaps */}
-          <div className="flex min-w-0 flex-1 justify-end px-2 @5xl:justify-center">
+          {/* one row, nothing painted over anything: the property card is the
+              only part that shrinks (min-w-0), every icon is shrink-0 */}
+          <div className="ms-auto flex shrink-0 justify-end sm:px-2 @5xl:ms-0 @5xl:min-w-0 @5xl:flex-1 @5xl:justify-center">
             <div className="hidden w-full max-w-md @5xl:block">
               <SearchShortcut />
             </div>
@@ -1123,12 +1129,12 @@ export default function AppShell() {
               onClick={() => window.dispatchEvent(new Event("kamra:open-palette"))}
               aria-label={t("Open search")}
               title={t("Open search")}
-              className="grid size-9 shrink-0 place-items-center rounded-lg text-zinc-500 hover:bg-zinc-100 @5xl:hidden"
+              className="grid size-8 shrink-0 place-items-center rounded-lg text-zinc-500 hover:bg-zinc-100 sm:size-9 @5xl:hidden"
             >
               <Search className="size-4" aria-hidden />
             </button>
           </div>
-          <div className="flex shrink-0 items-center gap-2 ps-1 @3xl:gap-3">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2 sm:ps-1 @3xl:gap-3">
             <NotificationBell property={property} />
             {canAgent && !onAgentPage && !floor ? (
               <button
@@ -1138,7 +1144,7 @@ export default function AppShell() {
                 aria-keyshortcuts="Control+J Meta+J"
                 title={agentOpen ? t("Hide Pranele Agent (Ctrl+J)") : t("Ask Pranele Agent (Ctrl+J)")}
                 className={cn(
-                  "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-sm font-medium transition-colors",
+                  "inline-flex h-8 min-w-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border px-1.5 text-sm font-medium transition-colors sm:h-auto sm:px-2.5 sm:py-1.5",
                   agentOpen
                     ? "border-brand-200 bg-brand-50 text-brand-700"
                     : "border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50",
@@ -1150,7 +1156,11 @@ export default function AppShell() {
             ) : null}
             {user ? <AccountMenu user={user} onSignOut={signOut} build={build} /> : null}
             {canBook && (
-              <Button onClick={() => setBooking({})} aria-label={t("New booking")}>
+              <Button
+                onClick={() => setBooking({})}
+                aria-label={t("New booking")}
+                className="shrink-0 justify-center max-sm:size-8 max-sm:p-0"
+              >
                 <Plus className="size-4" aria-hidden />
                 <span className="hidden @4xl:inline">{t("New booking")}</span>
               </Button>

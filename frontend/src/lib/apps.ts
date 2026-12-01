@@ -536,7 +536,7 @@ export const APPS: AppDef[] = [
       // Guests and messaging (the Operations gate)
       { to: "/channels", label: "Channels", icon: PhoneCall, group: "Guests and messaging",
         app: "operations", roles: ADMIN_ROLES },
-      { to: "/settings/operations", label: "Guest requests settings", icon: SettingsIcon,
+      { to: "/settings/operations", label: "Guest requests", icon: SettingsIcon,
         group: "Guests and messaging", app: "operations", roles: ADMIN_ROLES },
       // Rooms and housekeeping - the setup trio, in the order you set a property up
       { to: "/floors", label: "Floors", icon: Layers, group: "Rooms and housekeeping",

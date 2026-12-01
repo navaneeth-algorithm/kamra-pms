@@ -28,6 +28,10 @@ export interface OptionSources {
   timezones: string[]
 }
 
+/** Settings shown read-only on this page: the value as text (or `fallback`
+ *  when unset), with `hint` (already translated) in place of the setting's own. */
+export type LockedSettings = Record<string, { fallback: string; hint: string }>
+
 const same = (a: unknown, b: unknown) =>
   String(a ?? "") === String(b ?? "") ||
   (typeof b === "number" && a !== null && a !== "" && Number(a) === b)
@@ -122,7 +126,7 @@ function Control({
 }
 
 function SettingRow({
-  spec, value, saved, disabled, highlight, onChange, sources, taxIdLabel,
+  spec, value, saved, disabled, highlight, onChange, sources, taxIdLabel, lock,
 }: {
   spec: SettingSpec
   value: unknown
@@ -132,6 +136,7 @@ function SettingRow({
   onChange: (v: unknown) => void
   sources: OptionSources
   taxIdLabel?: string
+  lock?: { fallback: string; hint: string }
 }) {
   const { t } = useT()
   const dirty = !same(value, saved)
@@ -157,8 +162,15 @@ function SettingRow({
             <span className="size-1.5 rounded-full bg-amber-500" title={t("Unsaved")} />
           )}
         </label>
-        {spec.hint && <p className="mt-0.5 text-xs leading-relaxed text-zinc-500">{t(spec.hint)}</p>}
+        {(lock || spec.hint) && (
+          <p className="mt-0.5 text-xs leading-relaxed text-zinc-500">{lock ? lock.hint : t(spec.hint)}</p>
+        )}
       </div>
+      {lock ? (
+        <p id={`setting-${spec.key}`} className="min-w-0 self-center text-sm font-medium tabular-nums text-zinc-800">
+          {String(saved || lock.fallback)}
+        </p>
+      ) : (
       <div className="min-w-0">
         <Control spec={spec} value={value} disabled={disabled} onChange={onChange} sources={sources} />
         {offDefault && !disabled && (
@@ -172,15 +184,18 @@ function SettingRow({
           </button>
         )}
       </div>
+      )}
     </div>
   )
 }
 
 export function ModulePage({
-  module, sources, focusKey, taxIdLabel, onSaved, onDirtyChange, children,
+  module, sources, locked, focusKey, taxIdLabel, onSaved, onDirtyChange, children,
 }: {
   module: SettingsModule
   sources: OptionSources
+  /** settings shown read-only here (India-only: the home currency) */
+  locked?: LockedSettings
   focusKey?: string | null
   taxIdLabel?: string
   onSaved: (values: Record<string, unknown>) => void
@@ -257,6 +272,7 @@ export function ModulePage({
                 highlight={focusKey === s.key}
                 sources={sources}
                 taxIdLabel={taxIdLabel}
+                lock={locked?.[s.key]}
                 onChange={(v) => {
                   setMsg(null)
                   setDraft((d) => ({ ...d, [s.key]: v }))

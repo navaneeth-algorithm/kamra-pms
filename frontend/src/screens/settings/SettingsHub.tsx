@@ -29,6 +29,7 @@ import {
 import { Badge } from "../../components/ui/badge"
 import { call, getCurrentProperty } from "../../lib/api"
 import { useT, t as translate } from "../../lib/i18n"
+import { INDIA, INDIA_CURRENCY, NON_INDIA_PAGES, indiaOnly } from "../../lib/indiaOnly"
 import { useLocale } from "../../lib/money"
 import { serverError } from "../../lib/resource"
 import { ModulesPage, StaffPage } from "./AccessPages"
@@ -204,6 +205,7 @@ export default function SettingsHub() {
     const custom = CUSTOM_PAGES.filter((p) => {
       if (p.group === "personal") return true
       if (!schema.is_admin) return false
+      if (indiaOnly(country) && NON_INDIA_PAGES.has(p.id)) return false
       if (p.id === "zatca") return country === "Saudi Arabia"
       if (p.id === "verify") return verifyOn
       return true
@@ -212,8 +214,18 @@ export default function SettingsHub() {
   }, [schema, country, verifyOn])
 
   const sources: OptionSources = useMemo(
-    () => ({ countries, timezones: TIMEZONES }),
-    [countries],
+    // India-only: the country picker offers India (ModulePage keeps a
+    // stored value that isn't in the list, so nothing breaks)
+    () => ({ countries: indiaOnly(country) ? [INDIA] : countries, timezones: TIMEZONES }),
+    [countries, country],
+  )
+  // India-only: the home currency is shown, not picked
+  const locked = useMemo(
+    () =>
+      indiaOnly(country)
+        ? { currency: { fallback: INDIA_CURRENCY, hint: t("Properties in India keep their accounts in INR.") } }
+        : undefined,
+    [country, t],
   )
 
   const hits: SearchHit[] = useMemo(() => {
@@ -373,6 +385,7 @@ export default function SettingsHub() {
           <ModulePage
             module={mod}
             sources={sources}
+            locked={locked}
             focusKey={focus}
             taxIdLabel={loc.tax_id_label}
             onDirtyChange={setDirty}

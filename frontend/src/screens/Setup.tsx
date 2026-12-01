@@ -10,6 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card"
 import { cn } from "../lib/utils"
 import { cur, loadLocale } from "../lib/money"
 import { useT, t as translate } from "../lib/i18n"
+import { INDIA, indiaOnly } from "../lib/indiaOnly"
 import GoLiveImport from "./GoLiveImport"
 import { UsageSetupCard } from "./settings/UsageReportingPage"
 
@@ -127,6 +128,8 @@ export default function Setup() {
   // to India by accident.
   const [countries, setCountries] = useState<CountryPack[]>([])
   const [otherCountry, setOtherCountry] = useState(false)
+  // a new property has no country yet, so India-only applies when it is on
+  const onlyIndia = indiaOnly()
   function pickCountry(c: CountryPack | null) {
     setOtherCountry(!c)
     setProp((p) => ({
@@ -138,11 +141,14 @@ export default function Setup() {
   }
   useEffect(() => {
     call<CountryPack[]>("kamra.api.localization_countries")
-      .then((cs) => {
+      .then((all) => {
+        // India-only: offer India and start on it (every pack if its pack is missing)
+        const india = all.filter((c) => c.country === INDIA)
+        const cs = onlyIndia && india.length ? india : all
         setCountries(cs)
         // preselect from the browser clock; the operator can still change it
         const tz = Intl.DateTimeFormat().resolvedOptions().timeZone
-        const guess = cs.find((c) => c.timezone === tz)
+        const guess = onlyIndia && india.length ? india[0] : cs.find((c) => c.timezone === tz)
         if (guess) pickCountry(guess)
       })
       .catch(() => setCountries([]))
@@ -406,7 +412,7 @@ export default function Setup() {
                 {countries.map((c) => (
                   <option key={c.country} value={c.country}>{c.country}</option>
                 ))}
-                <option value="__other">{t("Other country")}</option>
+                {!onlyIndia && <option value="__other">{t("Other country")}</option>}
               </select>
             </label>
             {otherCountry && (
@@ -541,7 +547,7 @@ export default function Setup() {
                       {c.country}
                     </option>
                   ))}
-                  <option value="__other">{t("Other country")}</option>
+                  {!onlyIndia && <option value="__other">{t("Other country")}</option>}
                 </select>
                 <span className="mt-1.5 block text-xs text-zinc-500">
                   {pack

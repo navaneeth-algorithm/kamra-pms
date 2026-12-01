@@ -88,6 +88,7 @@ import { useEffect, useState } from "react"
 
 import { call } from "./api"
 import { locale } from "./money"
+import { NON_INDIA_PAGES, indiaOnly } from "./indiaOnly"
 
 import { hasPerm, type Can } from "./can"
 
@@ -750,6 +751,7 @@ function shownHere(item: AppNavItem): boolean {
   if (!loc) return false
   if (item.when === "verify")
     return !!(loc.integrations?.verify_tax_id || loc.integrations?.verify_guest_id)
+  if (indiaOnly(loc.country) && NON_INDIA_PAGES.has(item.when)) return false
   return loc.country === "Saudi Arabia"
 }
 

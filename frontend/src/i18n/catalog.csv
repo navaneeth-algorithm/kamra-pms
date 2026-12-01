@@ -5057,6 +5057,7 @@ Proforma,Proforma,فاتورة أولية,Proforma,Pró-forma,形式发票,scree
 Promo code,Promo code,رمز ترويجي,Código promocional,Código promocional,促销码,components/FolioDiscount.tsx; screens/PublicBooking.tsx,,translated
 Promoted from waitlist,Promoted from waitlist,تمت الترقية من قائمة الانتظار,Reserva trasladada desde la lista de espera,Promovido da lista de espera,已从候补转为预订,,,translated
 Properties,Properties,العقارات,Alojamientos,Propriedades,酒店,AppShell.tsx; screens/Dashboard.tsx,,translated
+Properties in India keep their accounts in INR.,Properties in India keep their accounts in INR.,تحتفظ المنشآت في الهند بحساباتها بالروبية الهندية (INR).,Los establecimientos en India llevan sus cuentas en INR.,As propriedades na Índia mantêm as contas em INR.,印度的物业以 INR（印度卢比）记账。,screens/settings/SettingsHub.tsx,,translated
 Property,Property,العقار,Alojamiento,Propriedade,酒店,screens/Dashboard.tsx; screens/EndOfDay.tsx; screens/Owner.tsx,,translated
 Property access,Property access,الوصول إلى العقارات,Acceso a alojamientos,Acesso à propriedade,酒店访问权限,screens/settings/AccessPages.tsx,,translated
 Property ID,Property ID,معرّف العقار,ID del alojamiento,ID da propriedade,酒店编号,,,translated

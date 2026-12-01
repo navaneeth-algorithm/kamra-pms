@@ -33,6 +33,13 @@
   --color-zinc-50: #f8f7f5;
   --color-zinc-100: #f1efec;
   --color-zinc-200: #e6e3de;
+
+  /* App surfaces (Sri Ranjan: no pure white behind the shell). The page is a
+     soft blue-grey, the left rail a step deeper, and the sub-menu, top bar
+     and agent panel sit between them, so white cards stand out. */
+  --color-canvas: #f4f6fa;
+  --color-rail: #e9edf4;
+  --color-panel: #f8f9fc;
 }
 
 html {
@@ -56,6 +63,9 @@ html {
   --color-zinc-800: #ebebee;
   --color-zinc-900: #f6f6f7;
   --color-zinc-950: #ffffff;
+  --color-canvas: #151517;
+  --color-rail: #111113;
+  --color-panel: #19191c;
   --color-brand-50: #172554;
   --color-brand-100: #1e3a8a;
   --color-brand-200: #1e3a8a;
@@ -108,6 +118,9 @@ html {
     --color-zinc-800: #27272a;
     --color-zinc-900: #18181b;
     --color-zinc-950: #09090b;
+    --color-canvas: #ffffff;
+    --color-rail: #ffffff;
+    --color-panel: #ffffff;
     --color-brand-50: #eff6ff;
     --color-brand-100: #dbeafe;
     --color-brand-200: #bfdbfe;
@@ -146,7 +159,7 @@ html {
 }
 
 body {
-  @apply bg-zinc-50 text-zinc-900 antialiased;
+  @apply bg-canvas text-zinc-900 antialiased;
 }
 
 /* Dropdowns: the browser's own arrow sits flush against the border. Draw

@@ -22,7 +22,9 @@ const SUGGESTIONS = [
   "Where do I manage users?",
 ]
 
-export default function HelpPanel() {
+/** `besidePanel`: the Kamra Agent panel is open on the right, so the help
+ *  bubble moves to its left instead of covering the agent's Send button. */
+export default function HelpPanel({ besidePanel = false }: { besidePanel?: boolean } = {}) {
   useUILanguage()
   const [enabled, setEnabled] = useState(false)
   const [open, setOpen] = useState(false)
@@ -108,13 +110,13 @@ export default function HelpPanel() {
       <button
         aria-label={translate("Open help")}
         onClick={() => setOpen((o) => !o)}
-        className="fixed bottom-5 right-5 z-40 flex size-12 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-600 shadow-lg hover:text-brand-700 print:hidden"
+        className={cn("fixed bottom-5 right-5 z-40 flex size-12 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-600 shadow-lg hover:text-brand-700 print:hidden", besidePanel && "lg:right-[25rem] xl:right-[27rem]")}
       >
         {open ? <X className="size-5" /> : <HelpCircle className="size-5" />}
       </button>
 
       {open && (
-        <div className="fixed bottom-20 right-5 z-40 flex h-[520px] w-[360px] max-w-[calc(100vw-2.5rem)] flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-2xl print:hidden">
+        <div className={cn("fixed bottom-20 right-5 z-40 flex h-[520px] w-[360px] max-w-[calc(100vw-2.5rem)] flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-2xl print:hidden", besidePanel && "lg:right-[25rem] xl:right-[27rem]")}>
           <div className="flex items-center gap-2 border-b border-zinc-100 px-4 py-3">
             <HelpCircle className="size-4 text-brand-600" />
             <span className="text-sm font-semibold">{translate("How-to help")}</span>

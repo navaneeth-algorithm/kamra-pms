@@ -706,6 +706,7 @@ Add a person,Add a person,إضافة شخص,Agregar una persona,Adicionar pessoa
 Add a photo of your ID,Add a photo of your ID,أضف صورة لهويتك,Agregue una foto de su documento de identidad,Adicione uma foto do seu documento de identidade,添加证件照片,,,translated
 Add a photo of your ID (optional),Add a photo of your ID (optional),أضف صورة لهويتك (اختياري),Agrega una foto de tu documento de identidad (opcional),Adicione uma foto do seu documento de identidade (opcional),添加证件照片（可选）,screens/PublicCheckin.tsx,,translated
 "Add a printer to route KOTs by outlet and station. Status (online, waiting, failed) shows here once a kitchen screen is set to Print for it.","Add a printer to route KOTs by outlet and station. Status (online, waiting, failed) shows here once a kitchen screen is set to Print for it.",أضف طابعة لتوجيه أمر المطبخ حسب المنفذ والمحطة. تظهر الحالة (متصلة، بانتظار، فشل) هنا بمجرد ضبط شاشة مطبخ على الطباعة لها.,"Agregue una impresora para dirigir las comandas de cocina al punto de venta y la estación correspondientes. Aquí se muestra el estado (en línea, en espera o con error) cuando una pantalla de cocina está configurada para imprimir en ella.","Adicione uma impressora para rotear KOTs por saída e estação. O status (on-line, aguardando, com falha) é exibido aqui quando a tela da cozinha é definida como Imprimir.",添加打印机以按营业点与出品档口分发厨房单。厨房屏设为向该打印机打印后，此处显示状态（在线、等待、失败）。,screens/KitchenPrinters.tsx,,translated
+Add a property,Add a property,,,,,AppShell.tsx,,needs_translation
 Add a Room Service outlet to give each room an in-room dining code.,Add a Room Service outlet to give each room an in-room dining code.,أضف منفذ خدمة الغرف ليحصل كل غرفة على رمز لطلب الطعام داخل الغرفة.,Agregue un punto de venta de servicio a la habitación para generar un código de pedidos para cada habitación.,Adicione um ponto de serviço de quarto para dar a cada quarto um código de refeições no quarto.,添加客房送餐营业点，为每间客房生成送餐码。,,,translated
 Add a service,Add a service,إضافة خدمة,Agregar servicio,Adicionar um serviço,添加服务,screens/BanquetFunction.tsx,,translated
 Add a till or terminal,Add a till or terminal,إضافة صندوق أو جهاز,Agregar una caja o terminal,Adicionar um caixa ou terminal,添加钱箱或终端,,,translated
@@ -825,7 +826,7 @@ Afternoon,Afternoon,بعد الظهر,Tarde,Tarde,下午,,,translated
 Age,Age,العمر,Edad,Idade,年龄,components/CheckInGuests.tsx; screens/PublicCheckin.tsx; screens/RegistrationCard.tsx; screens/Tickets.tsx,,translated
 Age of what is owed,Age of what is owed,أعمار المبالغ المستحقة,Antigüedad de lo adeudado,Vencimentos do que está em aberto,欠款账龄,screens/Receivables.tsx,,translated
 Age…,Age…,العمر…,Edad…,Idade…,年龄…,components/ChildAges.tsx,,translated
-Agent,Agent,الوكيل,Agente,Agente,代理,,,translated
+Agent,Agent,الوكيل,Agente,Agente,代理,AppShell.tsx,,translated
 Agent access (MCP),Agent access (MCP),وصول الوكيل (MCP),Acceso de agentes (MCP),Acesso do agente (MCP),智能体访问（MCP）,,,translated
 Agent name,Agent name,اسم الوكيل,Nombre de la agencia,Nome do agente,代理名称,,,translated
 Aging by days overdue,Aging by days overdue,التقادم حسب أيام التأخير,Antigüedad por días de retraso,Envelhecimento por dias de atraso,按逾期天数划分账龄,,,translated
@@ -1063,6 +1064,7 @@ Ask for feedback,Ask for feedback,اطلب رأي الضيف,Solicitar comentari
 Ask housekeeping / inspect for damage. Withhold from the deposit or refund the balance.,Ask housekeeping / inspect for damage. Withhold from the deposit or refund the balance.,اسأل التدبير المنزلي أو افحص الغرفة. احتجز من التأمين أو رد الرصيد.,Consulte al personal de limpieza y revise si hay daños. Retenga del depósito de garantía el importe correspondiente o reembolse el saldo.,Pergunte ao serviço de limpeza/inspecione se há danos. Retenha o depósito ou devolva o saldo.,请客房部检查是否有损坏。可从押金中扣除赔偿，或退还余额。,,,translated
 Ask how to do anything in Kamra - I'll walk you through it.,Ask how to do anything in Kamra - I'll walk you through it.,اسأل كيف تنجز أي مهمة في Kamra وسأرشدك خطوة بخطوة.,Pregunte cómo realizar cualquier tarea en Kamra y le indicaré los pasos.,Pergunte como fazer qualquer coisa em Kamra - eu orientarei você.,询问 Kamra 的任何操作 - 我会带你完成。,components/HelpPanel.tsx,,translated
 "Ask if they need anything: an extra bed, a wake-up call, an airport drop.","Ask if they need anything: an extra bed, a wake-up call, an airport drop.",اسأل الضيف إن كان يحتاج شيئا: سريرا إضافيا، أو مكالمة إيقاظ، أو توصيلا إلى المطار.,"Pregunte si necesitan algún servicio: una cama adicional, una llamada de despertador o un traslado al aeropuerto.","Pergunte se eles precisam de alguma coisa: uma cama extra, um serviço de despertador, um serviço de entrega no aeroporto.",询问宾客需求：加床、叫醒、送机。,components/CheckInDialog.tsx,,translated
+Ask Kamra Agent (Ctrl+J),Ask Kamra Agent (Ctrl+J),,,,,AppShell.tsx,,needs_translation
 Ask Kamra Agent to help,Ask Kamra Agent to help,اطلب المساعدة من وكيل Kamra,Pídale ayuda al agente Kamra,Peça ajuda ao Agente Kamra,请 Kamra 智能助手协助,screens/EndOfDayWizard.tsx,,translated
 "Ask the company for a payment, or have Finance raise the limit before more is billed to them.","Ask the company for a payment, or have Finance raise the limit before more is billed to them.",اطلب دفعة من الشركة، أو اطلب من المالية رفع الحد قبل فوترة المزيد عليها.,Solicite un pago a la empresa o pida a Finanzas que aumente el límite antes de facturarle más.,Solicite o pagamento à empresa ou peça ao Financeiro para aumentar o limite antes de faturar novos lançamentos.,请向公司催款，或在继续向其开票前让财务提高额度。,,,translated
 Ask the company to pay or raise the limit.,Ask the company to pay or raise the limit.,اطلب من الشركة السداد أو رفع الحد.,Solicite el pago a la empresa o aumente el límite de crédito.,Peça à empresa para pagar ou aumentar o limite.,请公司付款或提高额度。,,,translated
@@ -1801,7 +1803,8 @@ Code (e.g. DLX),Code (e.g. DLX),الرمز (مثل DLX),"Código (p. ej., DLX)",
 Code (prints on the event order),Code (prints on the event order),الرمز (يُطبع على أمر المناسبة),Código (se imprime en la orden del evento),Código (imprime na ordem do evento),代码（打印在宴会执行单上）,,,translated
 "Coded reasons for voids, adjustments, refunds and paid-outs. Prefer these over free text so Voids & Allowances and audits stay consistent. Defaults are seeded; disable instead of deleting codes already on the books.","Coded reasons for voids, adjustments, refunds and paid-outs. Prefer these over free text so Voids & Allowances and audits stay consistent. Defaults are seeded; disable instead of deleting codes already on the books.",أسباب مرمّزة للإبطال والتسويات والاسترداد والمدفوعات للخارج. فضّلها على النص الحر ليبقى تقرير الإلغاءات والخصومات والتدقيق متسقاً. القيم الافتراضية مُعدّة مسبقاً؛ عطّل الرموز المستخدمة في الدفاتر بدلاً من حذفها.,"Motivos codificados para anulaciones, ajustes, reembolsos y salidas de efectivo. Utilícelos para mantener la coherencia de los informes y auditorías. Los valores iniciales ya están creados; desactive los códigos usados en lugar de eliminarlos.","Razões codificadas para anulações, ajustes, reembolsos e pagamentos. Prefira-os em vez de texto livre para que Anulações e Abatimentos e auditorias permaneçam consistentes. Os padrões são propagados; desativar em vez de excluir os códigos já registrados.",作废、调整、退款与付款的编码原因。优先使用编码而非自由文本，以保持作废与减免及审计一致。已预置默认值；已入账的代码请停用而非删除。,,,translated
 Cold Kitchen,Cold Kitchen,المطبخ البارد,Cocina fría,Cozinha Fria,冷厨,,,translated
-Collapse menu,Collapse menu,طي القائمة,Contraer menú,Recolher menu,收起菜单,AppShell.tsx,,translated
+Collapse,Collapse,,,,,AppShell.tsx,,needs_translation
+Collapse menu,Collapse menu,طي القائمة,Contraer menú,Recolher menu,收起菜单,,,translated
 Collect ,Collect ,تحصيل ,Recoger ,Coletar ,收取 ,screens/HkLaundry.tsx,,translated
 Collect {amount},Collect {amount},تحصيل {amount},Cobrar {amount},Coletar {amount},收取 {amount},components/AgentCards.tsx; components/CheckOutDialog.tsx,amount,translated
 Collect {amt},Collect {amt},تحصيل {amt},Cobrar {amt},Coletar {amt},收取 {amt},components/SecurityDepositPanel.tsx,amt,translated
@@ -2541,7 +2544,7 @@ Exit full screen,Exit full screen,الخروج من ملء الشاشة,Salir de
 Exit full screen (Esc),Exit full screen (Esc),الخروج من ملء الشاشة (Esc),Salir de pantalla completa (Esc),Sair da tela inteira (Esc),退出全屏（Esc）,screens/Kitchen.tsx,,translated
 Exit POS - back to the PMS,Exit POS - back to the PMS,الخروج من نقطة البيع - العودة إلى النظام,Salir del punto de venta y volver al PMS,Sair do PDV - voltar ao PMS,退出餐饮收银 - 返回 PMS,,,translated
 Exit the kitchen pass - back to the PMS,Exit the kitchen pass - back to the PMS,الخروج من ممر المطبخ - العودة إلى نظام الإدارة,Salir del pase de cocina - volver al PMS,Sair do passe da cozinha - voltar ao PMS,退出出菜口 - 返回 PMS,screens/Kitchen.tsx,,translated
-Expand menu,Expand menu,توسيع القائمة,Expandir menú,Expandir menu,展开菜单,AppShell.tsx,,translated
+Expand menu,Expand menu,توسيع القائمة,Expandir menú,Expandir menu,展开菜单,,,translated
 Expected,Expected,المتوقع,Esperado,Esperado,预计,components/DepositPanel.tsx; screens/CashierSessions.tsx; screens/CashierShiftReport.tsx,,translated
 Expected ({pct}%),Expected ({pct}%),المتوقع ({pct}%),Esperado ({pct}%),Esperado ({pct}%),预计（{pct}%）,components/DepositPanel.tsx,pct,translated
 Expected cash,Expected cash,النقد المتوقع,Efectivo esperado,Dinheiro esperado,账面应收现金,screens/CashierTill.tsx,,translated
@@ -2659,6 +2662,7 @@ Finance Manager,Finance Manager,المدير المالي,Gerente financiero,Ger
 Finance or a Hotel Admin can change these.,Finance or a Hotel Admin can change these.,يمكن للمالية أو مدير الفندق تغيير هذه.,Finanzas o el administrador del hotel pueden cambiarlos.,As finanças ou um administrador de hotel podem alterá-los.,财务或酒店管理员可修改这些。,components/CreditTermsEditor.tsx,,translated
 Find a booking,Find a booking,البحث عن حجز,Buscar una reserva,Encontrar uma reserva,查找预订,components/AgentGuide.tsx,,translated
 Find a dish…,Find a dish…,ابحث عن طبق…,Buscar un plato…,Encontre um prato…,查找菜品…,screens/ModifierManager.tsx; screens/RecipeManager.tsx,,translated
+Find a property,Find a property,,,,,AppShell.tsx,,needs_translation
 "Find a room across every property you manage, and book into whichever has space.","Find a room across every property you manage, and book into whichever has space.",اعثر على غرفة عبر كل عقار تديره، واحجز حيث يوجد مكان.,Busque habitaciones en todos los alojamientos que administra y reserve donde haya disponibilidad.,Encontre um quarto em cada propriedade que você gerencia e reserve em qualquer que tenha espaço.,在你管理的所有酒店中查找客房，预订到有空房的那家。,screens/CRS.tsx,,translated
 Find a tool,Find a tool,ابحث عن أداة,Buscar una herramienta,Encontre uma ferramenta,查找工具,screens/settings/McpAccessPage.tsx,,translated
 Find it under Arrivals on the stay date.,Find it under Arrivals on the stay date.,ابحث عنه تحت الوصول في تاريخ الإقامة.,Encontrará la reserva en Llegadas para la fecha de entrada.,Encontre em Chegadas na data da estadia.,在住宿日期的「到店」中查找。,components/BookingDialog.tsx,,translated
@@ -3054,8 +3058,11 @@ Hi-Tea,Hi-Tea,شاي العصر,Té de la tarde,Olá-chá,下午茶,,,translated
 Hidden,Hidden,مخفي,Oculto,Escondido,已隐藏,components/CustomizeToday.tsx,,translated
 Hide deactivated staff,Hide deactivated staff,إخفاء الموظفين المعطّلين,Ocultar personal desactivado,Ocultar equipe desativada,隐藏已停用员工,screens/settings/AccessPages.tsx,,translated
 Hide for a week,Hide for a week,إخفاء لمدة أسبوع,Ocultar por una semana,Esconda-se por uma semana,隐藏一周,components/SetupNag.tsx,,translated
+Hide Kamra Agent (Ctrl+J),Hide Kamra Agent (Ctrl+J),,,,,AppShell.tsx,,needs_translation
+Hide labels,Hide labels,,,,,AppShell.tsx,,needs_translation
 Hide payload,Hide payload,إخفاء الحمولة,Ocultar carga útil,Ocultar carga útil,隐藏载荷,screens/settings/WebhooksPage.tsx,,translated
 Hide prices,Hide prices,إخفاء الأسعار,Ocultar precios,Ocultar preços,隐藏价格,screens/laundry/GuestLaundryCard.tsx,,translated
+Hide this menu for more room. Press [ to show or hide it.,Hide this menu for more room. Press [ to show or hide it.,,,,,AppShell.tsx,,needs_translation
 Hide who makes it up,Hide who makes it up,إخفاء من يكوّن الرصيد,Ocultar quién compone el saldo,Ocultar quem compõe o saldo,隐藏明细,screens/Ledgers.tsx,,translated
 High,High,عالية,Alta,Alto,高,,,translated
 High balances in house,High balances in house,أرصدة مرتفعة للمقيمين,Saldos elevados de huéspedes alojados,Hóspedes com saldo elevado,在住高余额,,,translated
@@ -3347,7 +3354,7 @@ Journey,Journey,الرحلة,Historial de la estancia,Viagem,旅程,screens/Gues
 JPG/PNG/WebP · under 1 MB,JPG/PNG/WebP · under 1 MB,JPG/PNG/WebP · أقل من 1 ميجابايت,"JPG, PNG o WebP · menos de 1 MB",JPG/PNG/WebP · menos de 1 MB,JPG/PNG/WebP · 小于 1 MB,,,translated
 Jump to date,Jump to date,الانتقال إلى تاريخ,Ir a una fecha,Ir para a data,跳转日期,components/CalendarView.tsx,,translated
 Kamra {latest} is available - you are on {installed}.,Kamra {latest} is available - you are on {installed}.,كامرا {latest} متاح - أنت على {installed}.,Kamra {latest} está disponible: usted está en {installed}.,Kamra {latest} está disponível - você está em {installed}.,Kamra {latest} 已发布 - 你当前为 {installed}。,components/UpdateNag.tsx,latest installed,translated
-Kamra Agent,Kamra Agent,وكيل كامرا,Agente Kamra,Agente Kamra,Kamra 智能助手,screens/Agents.tsx,,translated
+Kamra Agent,Kamra Agent,وكيل كامرا,Agente Kamra,Agente Kamra,Kamra 智能助手,AppShell.tsx; screens/Agents.tsx,,translated
 Kamra Agent → AI Provider,Kamra Agent → AI Provider,وكيل Kamra ← مزوّد الذكاء الاصطناعي,Agente Kamra → Proveedor de IA,Agente Kamra → Provedor de IA,Kamra 智能助手 → AI 提供商,screens/Developers.tsx; screens/settings/cards.tsx,,translated
 Kamra Agent → Connect Claude,Kamra Agent → Connect Claude,Kamra Agent ← ربط Claude,Kamra Agent → Conectar Claude,Agente Kamra → Conectar Claude,Kamra 智能助手 → 连接 Claude,,,translated
 Kamra Agent → Connect your AI,Kamra Agent → Connect your AI,Kamra Agent ← اربط الذكاء الاصطناعي,Agente Kamra → Conecte su IA,Agente Kamra → Conecte sua IA,Kamra 智能助手 → 连接你的 AI,screens/settings/cards.tsx,,translated
@@ -3855,7 +3862,7 @@ New booking {name},New booking {name},حجز جديد {name},Nueva reserva {name
 "New booking. {facts} Quote it and tell me the total. When I say yes, create the booking.","New booking. {facts} Quote it and tell me the total. When I say yes, create the booking.",حجز جديد. {facts} احسب السعر وأخبرني بالإجمالي. عندما أوافق، أنشئ الحجز.,"Nueva reserva. {facts} Cotízala y dime el total. Cuando diga que sí, crea la reserva.","Nova reserva. {facts} Faça a cotação e me diga o total. Quando eu disser sim, crie a reserva.",新增预订。{facts} 给出报价并告知总价，待我确认后创建预订。,components/AgentGuide.tsx,facts,translated
 New bookings for this guest will be allowed again.,New bookings for this guest will be allowed again.,سيُسمح مجددا بالحجوزات الجديدة لهذا الضيف.,Se volverán a permitir reservas para este huésped.,Novas reservas para este hóspede serão permitidas novamente.,将重新允许该宾客的新增预订单。,screens/GuestJourney.tsx,,translated
 New charges of this room stay on its own bill,New charges of this room stay on its own bill,تبقى الرسوم الجديدة لهذه الغرفة على فاتورتها الخاصة,Los nuevos cargos de esta habitación quedan en su propia cuenta,Novos lançamentos deste quarto permanecem em sua própria fatura,此客房的新增费用记在其自身账单,,,translated
-New chat,New chat,محادثة جديدة,Nueva conversación,Novo bate-papo,新建对话,,,translated
+New chat,New chat,محادثة جديدة,Nueva conversación,Novo bate-papo,新建对话,AppShell.tsx,,translated
 New company,New company,الشركة الجديدة,Nueva empresa,Nova empresa,新建公司,components/ChangeCompany.tsx,,translated
 New company account,New company account,حساب شركة جديد,Nueva cuenta de empresa,Nova conta de empresa,新建公司账户,screens/Receivables.tsx,,translated
 New dates re-price this stay: {v0} → {v1},New dates re-price this stay: {v0} → {v1},التواريخ الجديدة تعيد تسعير هذه الإقامة: {v0} → {v1},Las nuevas fechas cambian el precio de la estancia: {v0} → {v1},Novas datas reajustam o preço desta estadia: {v0} → {v1},新日期重新计价：{v0} → {v1},screens/ReservationDetail.tsx,v0 v1,translated
@@ -4072,6 +4079,7 @@ No postings in these dates.,No postings in these dates.,لا توجد قيود �
 No postings on this business date.,No postings on this business date.,لا ترحيلات في تاريخ العمل هذا.,No hay cargos registrados en esta fecha operativa.,Nenhuma postagem nesta data contábil.,本营业日无入账。,screens/AuditPack.tsx,,translated
 No price set,No price set,لا يوجد سعر,Sin precio definido,Sem preço definido,未定价,components/AgentGuide.tsx; screens/Assistant.tsx,,translated
 No proof photos were uploaded for this task.,No proof photos were uploaded for this task.,لم تُرفع صور إثبات لهذه المهمة.,No se subieron fotos de comprobación para esta tarea.,Nenhuma foto de prova foi carregada para esta tarefa.,此任务未上传凭证照片。,components/HkMedia.tsx,,translated
+No property matches.,No property matches.,,,,,AppShell.tsx,,needs_translation
 No quote issued yet.,No quote issued yet.,لم يصدر عرض سعر بعد.,Aún no se ha emitido una cotización.,Nenhuma cotação emitida ainda.,尚未出具报价。,screens/BanquetFunction.tsx,,translated
 No rate card yet - add laundry rates in Settings.,No rate card yet - add laundry rates in Settings.,لا بطاقة أسعار بعد، أضف أسعار الغسيل في الإعدادات.,Aún no hay tarifario. Agregue las tarifas de lavandería en Configuración.,Ainda não há tabela de preços. Adicione tarifas de lavanderia em Configurações.,暂无价目表 - 请在设置中添加洗衣价格。,screens/HkLaundry.tsx,,translated
 No rate card yet - add laundry rates in the Price menu tab.,No rate card yet - add laundry rates in the Price menu tab.,لا بطاقة أسعار بعد - أضف أسعار الغسيل في تبويب قائمة الأسعار.,Aún no hay tarifas de lavandería. Agréguelas en la pestaña «Tarifario».,Ainda não há tabela de preços - adicione taxas de lavanderia na guia do menu Preço.,暂无价目表 - 请在「价格菜单」标签中添加洗衣价格。,screens/Laundry.tsx,,translated
@@ -4499,6 +4507,7 @@ Open the app with the code filled in,Open the app with the code filled in,افت
 Open the card to show or print,Open the card to show or print,افتح البطاقة لعرضها أو طباعتها,Abra la tarjeta para mostrar o imprimir,Abra o cartão para mostrar ou imprimir,打开卡片以展示或打印,components/CheckInDialog.tsx,,translated
 Open the enquiry,Open the enquiry,فتح الاستفسار,Abrir la consulta,Abra o inquérito,打开询价,screens/Banquet.tsx,,translated
 Open the folio and check why: a manual rate change is fine if intended.,Open the folio and check why: a manual rate change is fine if intended.,افتح الفاتورة وتحقق من السبب: تغيير السعر يدويا مقبول إن كان مقصودا.,Abra el folio y revise el motivo. Un cambio manual de tarifa es válido si fue intencional.,"Abra o extrato e verifique o porquê: uma alteração manual da taxa é adequada, se pretendida.",打开客账核查原因：若为有意的手工改价则无妨。,,,translated
+"Open the full page, with your past chats","Open the full page, with your past chats",,,,,AppShell.tsx,,needs_translation
 Open the function sheet,Open the function sheet,فتح ورقة المناسبة,Abrir ficha del evento,Abra a planilha de funções,打开活动执行单,components/EventLinks.tsx,,translated
 Open the quotation to print or send,Open the quotation to print or send,فتح عرض السعر للطباعة أو الإرسال,Abra la cotización para imprimirla o enviarla,Abrir orçamento para impressão ou envio,打开报价单以打印或发送,components/GroupBookingDialog.tsx,,translated
 Open the stay's bill,Open the stay's bill,فتح فاتورة الإقامة,Abrir la cuenta de la estancia,Abrir fatura da estadia,打开住宿账单,screens/Receivables.tsx,,translated
@@ -5025,8 +5034,8 @@ Proforma,Proforma,فاتورة أولية,Proforma,Pró-forma,形式发票,scree
 "Projectors, LED walls, DJ, podium, stage, decor, bar. Add it free to give it away.","Projectors, LED walls, DJ, podium, stage, decor, bar. Add it free to give it away.",أجهزة عرض، شاشات LED، DJ، منصة خطابة، مسرح، ديكور، بار. أضفه مجاناً لتقديمه هدية.,"Proyectores, pantallas LED, DJ, atril, escenario, decoración y bar. Márquelo sin cargo para incluirlo de cortesía.","Projetores, paredes de LED, DJ, pódio, palco, decoração, bar. Adicione-o gratuitamente para distribuí-lo.",投影仪、LED 屏、DJ、讲台、舞台、装饰、吧台。免费添加即为赠送。,screens/BanquetFunction.tsx,,translated
 Promo code,Promo code,رمز ترويجي,Código promocional,Código promocional,促销码,components/FolioDiscount.tsx; screens/PublicBooking.tsx,,translated
 Promoted from waitlist,Promoted from waitlist,تمت الترقية من قائمة الانتظار,Reserva trasladada desde la lista de espera,Promovido da lista de espera,已从候补转为预订,,,translated
-Properties,Properties,العقارات,Alojamientos,Propriedades,酒店,screens/Dashboard.tsx,,translated
-Property,Property,العقار,Alojamiento,Propriedade,酒店,AppShell.tsx; screens/Dashboard.tsx; screens/EndOfDay.tsx; screens/Owner.tsx,,translated
+Properties,Properties,العقارات,Alojamientos,Propriedades,酒店,AppShell.tsx; screens/Dashboard.tsx,,translated
+Property,Property,العقار,Alojamiento,Propriedade,酒店,screens/Dashboard.tsx; screens/EndOfDay.tsx; screens/Owner.tsx,,translated
 Property access,Property access,الوصول إلى العقارات,Acceso a alojamientos,Acesso à propriedade,酒店访问权限,screens/settings/AccessPages.tsx,,translated
 Property ID,Property ID,معرّف العقار,ID del alojamiento,ID da propriedade,酒店编号,,,translated
 Property kind,Property kind,نوع العقار,Tipo de alojamiento,Tipo de propriedade,物业类型,,,translated
@@ -5040,6 +5049,7 @@ Property time,Property time,وقت المنشأة,Hora del alojamiento,Tempo de 
 property time {now},property time {now},وقت المنشأة {now},hora del alojamiento: {now},horário da propriedade {now},酒店时间 {now},screens/EndOfDayWizard.tsx,now,translated
 Property-level Amenities (one per line),Property-level Amenities (one per line),مرافق العقار (واحد في كل سطر),Servicios e instalaciones del alojamiento (uno por línea),Comodidades ao nível da propriedade (uma por linha),酒店级设施（每行一项）,screens/BookingEngine.tsx,,translated
 "property-specific guidance - upsell priorities, tone","property-specific guidance - upsell priorities, tone",إرشادات خاصة بالعقار: أولويات البيع الإضافي، والأسلوب,Instrucciones del alojamiento: prioridades de venta de servicios adicionales y tono,"orientação específica para propriedades - prioridades de upsell, tom",酒店专属指引 - 加购优先级、语气,screens/settings/cards.tsx,,translated
+Property: {name}. Switch property,Property: {name}. Switch property,,,,,AppShell.tsx,name,needs_translation
 Provider,Provider,المزوّد,Proveedor,Provedor,提供商,screens/settings/cards.tsx,,translated
 Provider rate ID,Provider rate ID,معرّف السعر لدى المزوّد,ID de tarifa en el proveedor,ID da taxa do provedor,渠道房价 ID,,,translated
 Provider rate plan ID,Provider rate plan ID,معرّف خطة السعر لدى المزوّد,ID de plan tarifario en el proveedor,ID do plano tarifário do provedor,渠道房价计划 ID,,,translated
@@ -5895,6 +5905,9 @@ Show a reservation from,Show a reservation from,عرض حجز من,Mostrar una r
 Show closed,Show closed,إظهار المغلق,Mostrar cerrados,Mostra encerrada,显示已关闭,,,translated
 Show guest name and phone,Show guest name and phone,إظهار اسم النزيل وهاتفه,Mostrar nombre y teléfono del huésped,Mostrar nome e telefone do hóspede,显示客人姓名和电话,screens/UnitOwners.tsx,,translated
 Show in,Show in,عرض بـ,Mostrar en,Mostrar em,显示于,screens/FolioView.tsx,,translated
+Show labels,Show labels,,,,,AppShell.tsx,,needs_translation
+Show menu,Show menu,,,,,AppShell.tsx,,needs_translation
+Show menu ([),Show menu ([),,,,,AppShell.tsx,,needs_translation
 Show menus / exit full screen,Show menus / exit full screen,إظهار القوائم / الخروج من ملء الشاشة,Mostrar menús o salir de pantalla completa,Mostrar menus / sair da tela cheia,显示菜单 / 退出全屏,,,translated
 Show more bills,Show more bills,عرض فواتير أكثر,Mostrar más cuentas,Exibir mais faturas,显示更多账单,screens/pos/OrderHistory.tsx,,translated
 Show on the public booking page,Show on the public booking page,العرض في صفحة الحجز العامة,Mostrar en la página pública de reservas,Mostrar na página de reserva pública,显示在公开预订页,,,translated
@@ -5904,6 +5917,7 @@ Show PMS menus,Show PMS menus,عرض قوائم PMS,Mostrar menús PMS,Mostrar m
 Show PMS menus (Esc),Show PMS menus (Esc),إظهار قوائم النظام (Esc),Mostrar menús de PMS (Esc),Mostrar menus do PMS (Esc),显示 PMS 菜单（Esc）,screens/Kitchen.tsx,,translated
 Show split,Show split,عرض التوزيع,Ver reparto,Ver divisão,显示分账,screens/CRS.tsx,,translated
 Show statement,Show statement,عرض الكشف,Mostrar estado de cuenta,Mostrar extrato,显示对账单,screens/UnitOwners.tsx,,translated
+Show the {module} menu,Show the {module} menu,,,,,AppShell.tsx,module,needs_translation
 Show the app menu (Esc),Show the app menu (Esc),إظهار قائمة التطبيق (Esc),Mostrar el menú de la aplicación (Esc),Mostrar o menu do aplicativo (Esc),显示应用菜单（Esc）,screens/Kitchen.tsx; screens/POS.tsx,,translated
 Showing {n},Showing {n},عرض {n},Mostrando {n},Mostrando {n},显示 {n} 项,screens/pos/PosSidePanel.tsx,n,translated
 Showing {n} of {total} bills,Showing {n} of {total} bills,عرض {n} من {total} فاتورة,Mostrando {n} de {total} cuentas,Exibindo {n} de {total} faturas,显示 {total} 张账单中的 {n} 张,screens/pos/OrderHistory.tsx,n total,translated
@@ -6171,6 +6185,7 @@ Switch off single tools for AI clients at this property. Staff can still do the 
 Switch off the parts of Kamra this property doesn't run.,Switch off the parts of Kamra this property doesn't run.,أوقف أجزاء Kamra التي لا يستخدمها هذا العقار.,Desactive las funciones de Kamra que este alojamiento no utiliza.,Desligue as partes de Kamra que esta propriedade não executa.,关闭本酒店不使用的 Kamra 功能。,,,translated
 "Switch off what this property doesn't run. Its apps leave the launcher, search and the AI agent's tools for everyone. Data is kept and comes back when you switch it on.","Switch off what this property doesn't run. Its apps leave the launcher, search and the AI agent's tools for everyone. Data is kept and comes back when you switch it on.",أوقف ما لا يستخدمه هذا العقار. تختفي تطبيقاته من المشغّل والبحث وأدوات وكيل الذكاء الاصطناعي للجميع. تُحفظ البيانات وتعود عند تفعيله.,"Desactive los módulos que este alojamiento no utiliza. Dejarán de aparecer en el lanzador de aplicaciones, en las búsquedas y entre las herramientas disponibles para el agente de IA. Los datos se conservan y vuelven a aparecer cuando los active.","Desligue o que esta propriedade não executa. Seus apps deixam o launcher, a busca e as ferramentas do agente de IA para todos. Os dados são mantidos e voltam quando você o liga.",关闭本酒店不使用的功能。相关应用将从启动器、搜索与 AI 智能体工具中移除；数据保留，重新开启后恢复。,screens/settings/AccessPages.tsx,,translated
 Switch on what you need. You can change this any time in Settings.,Switch on what you need. You can change this any time in Settings.,فعّل ما تحتاجه. يمكنك تغيير ذلك في أي وقت من الإعدادات.,Active los módulos que necesite. Puede cambiarlos en cualquier momento en Configuración.,Ligue o que você precisa. Você pode alterar isso a qualquer momento em Configurações.,开启你需要的功能，可随时在设置中更改。,screens/Setup.tsx,,translated
+Switch property,Switch property,,,,,AppShell.tsx,,needs_translation
 Switch to dark mode,Switch to dark mode,التبديل إلى الوضع الداكن,Cambiar al modo oscuro,Mudar para o modo escuro,切换到深色模式,AppShell.tsx,,translated
 Switch to light mode,Switch to light mode,التبديل إلى الوضع الفاتح,Cambiar al modo claro,Mudar para o modo claro,切换到浅色模式,AppShell.tsx,,translated
 Switched off in Settings → Night audit checklist.,Switched off in Settings → Night audit checklist.,متوقف من الإعدادات ← قائمة التدقيق الليلي.,Desactivado en Configuración → Lista de comprobaciones de auditoría nocturna.,Desativado em Configurações → Lista de verificação da auditoria noturna.,已在「设置 → 夜审检查清单」中关闭。,screens/EndOfDayWizard.tsx,,translated

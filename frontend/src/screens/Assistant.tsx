@@ -160,8 +160,18 @@ function ChoiceButtons(props: {
   )
 }
 
-export default function Assistant() {
+/** `page`: the full Kamra Agent screen, with the chat list beside it.
+ *  `panel`: the same agent in the shell's right-hand panel, next to any page
+ *  (one column, no chat list; the full page is a link away). */
+export default function Assistant({
+  variant = "page",
+  shell: shellProp,
+}: {
+  variant?: "page" | "panel"
+  shell?: ShellContext
+} = {}) {
   useUILanguage()
+  const panel = variant === "panel"
   const [convos, setConvos] = useState<ConversationSummary[]>([])
   const [activeId, setActiveId] = useState<string | null>(null)
   const [msgs, setMsgs] = useState<ChatMsg[]>([])
@@ -174,7 +184,8 @@ export default function Assistant() {
   const inputRef = useRef<HTMLInputElement>(null)
   const voiceRef = useRef<VoiceHandle>(null)
   const [aiEnabled, setAiEnabled] = useState<boolean | null>(null)
-  const shell = useOutletContext<ShellContext | undefined>()
+  const outletShell = useOutletContext<ShellContext | undefined>()
+  const shell = shellProp ?? outletShell
 
   // msgs mirrored in a ref so a guided step can add a message and send
   // to the AI in the same tick without reading stale state
@@ -402,7 +413,9 @@ export default function Assistant() {
   }
   // a screen can hand the agent a ready question (End of Day blockers);
   // it is put in the box for the user to read and send, not sent for them
-  const handoffState = useLocation().state as { prompt?: string; property?: string } | null
+  // (the right-hand panel stays out of it: hand-offs go to the full page)
+  const locationState = useLocation().state as { prompt?: string; property?: string } | null
+  const handoffState = panel ? null : locationState
   const handoff = handoffState?.prompt
   // the question is about the property the screen was showing (Night Audit
   // lists every property), not whichever one the header switcher holds
@@ -609,8 +622,9 @@ export default function Assistant() {
 
   return (
     // fills the viewport under the top bar + page header; only panes scroll
-    <div className="flex h-[calc(100dvh-11rem)] min-h-[440px] gap-4">
+    <div className={panel ? "flex h-full min-h-0" : "flex h-[calc(100dvh-11rem)] min-h-[440px] gap-4"}>
       {/* conversations */}
+      {!panel && (
       <div className="hidden w-60 shrink-0 flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm md:flex">
         <div className="border-b border-zinc-100 p-2">
           <button
@@ -651,8 +665,15 @@ export default function Assistant() {
         </div>
       </div>
 
+      )}
+
       {/* chat */}
-      <div className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm">
+      <div
+        className={cn(
+          "flex min-w-0 flex-1 flex-col overflow-hidden",
+          panel ? "bg-panel" : "rounded-xl border border-zinc-200 bg-white shadow-sm",
+        )}
+      >
         <div className="flex items-center gap-2 border-b border-zinc-100 px-4 py-2.5 text-xs text-zinc-500">
           <span
             className={cn(
@@ -684,7 +705,7 @@ export default function Assistant() {
                   {translate("Open AI settings")}
                 </Link>
               )}
-              <div className="grid grid-cols-2 gap-2 pt-2 sm:grid-cols-3 lg:grid-cols-4">
+              <div className={cn("grid grid-cols-2 gap-2 pt-2", !panel && "sm:grid-cols-3 lg:grid-cols-4")}>
                 {menuTiles().map((tl) => (
                   <button
                     key={tl.id}
@@ -704,7 +725,7 @@ export default function Assistant() {
               {aiEnabled !== false && (
                 <>
                   <p className="pt-3 text-xs font-medium uppercase tracking-wide text-zinc-400">{translate("Or ask in your own words")}</p>
-                  <div className="grid gap-2 sm:grid-cols-2">
+                  <div className={cn("grid gap-2", !panel && "sm:grid-cols-2")}>
                     {SUGGESTIONS.map((s) => (
                       <button
                         key={s}
@@ -740,7 +761,8 @@ export default function Assistant() {
               )}
               <div
                 className={cn(
-                  "max-w-[75%] rounded-2xl px-4 py-2.5 text-sm shadow-sm",
+                  "rounded-2xl px-4 py-2.5 text-sm shadow-sm",
+                  panel ? "max-w-[88%]" : "max-w-[75%]",
                   m.role === "user"
                     ? "whitespace-pre-wrap rounded-br-md bg-brand-600 text-white"
                     : "space-y-2 rounded-bl-md border border-zinc-100 bg-white text-zinc-800",
@@ -778,7 +800,7 @@ export default function Assistant() {
               </div>
             </div>
             {m.role === "assistant" && m.cards && m.cards.length > 0 && (
-              <div className="ms-9 max-w-[75%]">
+              <div className={cn("ms-9", panel ? "max-w-[88%]" : "max-w-[75%]")}>
                 <AgentCards cards={m.cards} />
               </div>
             )}

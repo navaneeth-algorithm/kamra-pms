@@ -89,6 +89,63 @@ const EOD_KEYWORDS = ["End of day", "EOD", "Close the day", "Roll the date"]
 export const APP_TILE =
   "border border-zinc-200 bg-zinc-50 text-zinc-700"
 
+/** Left-rail colour per module, as in the wireframe (Sri Ranjan's call,
+ *  replacing the one-grey rule): a pale tile with a coloured icon, and a
+ *  solid tile with a white icon for the active module. Written out in full
+ *  so Tailwind sees every class. */
+export interface RailTone {
+  tile: string
+  active: string
+}
+const RAIL_GREY: RailTone = {
+  tile: "bg-zinc-100 text-zinc-600 dark:bg-zinc-500/15 dark:text-zinc-400",
+  active: "bg-zinc-700 text-white dark:bg-zinc-500",
+}
+export const RAIL_TONES: Record<string, RailTone> = {
+  home: {
+    tile: "bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400",
+    active: "bg-blue-600 text-white dark:bg-blue-500",
+  },
+  "front-desk": {
+    tile: "bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400",
+    active: "bg-indigo-600 text-white dark:bg-indigo-500",
+  },
+  bookings: {
+    tile: "bg-cyan-50 text-cyan-700 dark:bg-cyan-500/15 dark:text-cyan-400",
+    active: "bg-cyan-700 text-white dark:bg-cyan-500",
+  },
+  guests: {
+    tile: "bg-pink-50 text-pink-600 dark:bg-pink-500/15 dark:text-pink-400",
+    active: "bg-pink-600 text-white dark:bg-pink-500",
+  },
+  rooms: {
+    tile: "bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400",
+    active: "bg-amber-600 text-white dark:bg-amber-500",
+  },
+  fnb: {
+    tile: "bg-orange-50 text-orange-600 dark:bg-orange-500/15 dark:text-orange-400",
+    active: "bg-orange-600 text-white dark:bg-orange-500",
+  },
+  events: {
+    tile: "bg-violet-50 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400",
+    active: "bg-violet-600 text-white dark:bg-violet-500",
+  },
+  revenue: {
+    tile: "bg-green-50 text-green-700 dark:bg-green-500/15 dark:text-green-400",
+    active: "bg-green-700 text-white dark:bg-green-600",
+  },
+  finance: {
+    tile: "bg-teal-50 text-teal-700 dark:bg-teal-500/15 dark:text-teal-400",
+    active: "bg-teal-700 text-white dark:bg-teal-600",
+  },
+  reports: {
+    tile: "bg-slate-100 text-slate-600 dark:bg-slate-500/15 dark:text-slate-400",
+    active: "bg-slate-700 text-white dark:bg-slate-500",
+  },
+  admin: RAIL_GREY,
+}
+export const railTone = (id?: string): RailTone => (id && RAIL_TONES[id]) || RAIL_GREY
+
 /** Roles that ran each module's settings page before the reorganisation. */
 const ADMIN_ROLES = ["Hotel Admin", "System Manager", "Administrator"]
 const MONEY_ROLES = ["Finance", ...ADMIN_ROLES]

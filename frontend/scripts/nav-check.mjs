@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /** Navigation registry checks (src/lib/apps.ts against src/App.tsx):
- *  - every menu item `to` has exactly one home across the rail modules;
+ *  - every menu item `to` has exactly one home across the rail modules
+ *    (bar the few in TWO_HOMES);
  *  - every in-shell route is reachable: a menu item, under one (a detail
  *    or sub route), a module's extra prefix, or a known redirect/launcher;
  *  - every module name, group heading and item label is in the catalog. */
@@ -28,7 +29,10 @@ const { APPS, APP_GATES, appForPath } = mod.exports
 const fail = []
 const gates = new Set(APP_GATES.map((g) => g.id))
 
-// 1. one home per screen
+// 1. one home per screen - except these, each listed in exactly these
+// modules. Night Audit is shared by the front desk and finance teams, so
+// it is on both menus, each entry behind its own module's gate.
+const TWO_HOMES = new Map([["/end-of-day", ["front-desk", "finance"]]])
 const homes = new Map()
 for (const app of APPS) {
   if (!gates.has(app.gate)) fail.push(`${app.id}: unknown gate ${app.gate}`)
@@ -40,7 +44,11 @@ for (const app of APPS) {
     homes.get(item.to).push(app.id)
   }
 }
-for (const [to, apps] of homes) if (apps.length !== 1) fail.push(`${to} is in ${apps.length} modules: ${apps.join(", ")}`)
+for (const [to, apps] of homes) {
+  const want = TWO_HOMES.get(to)
+  if (want ? apps.join() !== want.join() : apps.length !== 1)
+    fail.push(`${to} is in ${apps.length} modules: ${apps.join(", ")}${want ? `, expected ${want.join(", ")}` : ""}`)
+}
 
 // 2. every route in the shell is reachable
 const app = read("src/App.tsx")
@@ -82,7 +90,7 @@ for (const s of strings) if (!catalog.has(s)) fail.push(`not in catalog: ${s}`)
 
 // 4. a few paths open the module that owns them
 const owner = (p) => appForPath(p, APPS).id
-for (const [p, want] of [["/", "home"], ["/reports", "reports"], ["/room-board", "rooms"], ["/end-of-day", "finance"],
+for (const [p, want] of [["/", "home"], ["/reports", "reports"], ["/room-board", "rooms"], ["/end-of-day", "front-desk"],
   ["/groups", "bookings"], ["/room-types", "admin"], ["/owner", "finance"], ["/billing/F-1", "finance"],
   ["/booking-settings/photos", "admin"], ["/settings/staff", "admin"], ["/settings/fnb", "admin"], ["/guests/G-1", "guests"],
   ["/voids-allowances", "reports"], ["/cashier/shift-report", "reports"], ["/tickets", "guests"], ["/activity", "reports"]])
@@ -114,6 +122,24 @@ for (const a of APPS)
 const ar = APPS.filter((a) => a.items.some((i) => i.to === "/companies")).map((a) => a.id)
 if (ar.join() !== "finance") fail.push(`Accounts Receivable (/companies) is in ${ar.join(", ") || "no module"}, expected finance`)
 if (owner("/companies") !== "finance") fail.push(`/companies opens in ${owner("/companies")}, expected finance`)
+// 7. Night Audit is in Front Desk and Finance, always shown, each entry
+// behind its own module's gate only (Front Desk's no longer lets a
+// Finance-only user in); its routes stay in whichever of the two you came
+// from, and open Front Desk with no module to keep
+const naItems = APPS.flatMap((a) => a.items.filter((i) => i.to === "/end-of-day").map((i) => ({ a: a.id, i })))
+for (const [mod, gate] of [["front-desk", "front-desk"], ["finance", "finance"]]) {
+  const e = naItems.find((x) => x.a === mod)
+  if (!e) { fail.push(`Night Audit is not in ${mod}`); continue }
+  if (e.i.advanced) fail.push(`Night Audit in ${mod} is advanced; it should always show`)
+  if ((e.i.app ?? APPS.find((a) => a.id === mod).gate) !== gate) fail.push(`Night Audit in ${mod} is behind the ${e.i.app} gate, expected ${gate}`)
+  if (e.i.also?.length) fail.push(`Night Audit in ${mod} has extra gates (${e.i.also.map((x) => x.app).join(", ")}); expected ${gate} only`)
+}
+for (const p of ["/end-of-day", "/end-of-day/2026-12-01", "/night-audit"]) {
+  if (owner(p) !== "front-desk") fail.push(`${p} opens in ${owner(p)}, expected front-desk`)
+  for (const from of ["finance", "front-desk"])
+    if (appForPath(p, APPS, from).id !== from) fail.push(`${p} from ${from} opens in ${appForPath(p, APPS, from).id}, expected ${from}`)
+}
+
 for (const a of APPS)
   if (!a.items.some((i) => (i.to || i.href) && !i.advanced) && a.items.length)
     console.warn(`nav-check: note - every page in ${a.id} is advanced; its first page shows`)
@@ -122,4 +148,4 @@ if (fail.length) {
   console.error(fail.map((f) => `nav-check: ${f}`).join("\n"))
   process.exit(1)
 }
-console.log(`nav-check: ok - ${APPS.length} modules, ${homes.size} menu pages, each in one module (${advanced} advanced); ${routes.length} shell routes reachable`)
+console.log(`nav-check: ok - ${APPS.length} modules, ${homes.size} menu pages, each in one module but ${TWO_HOMES.size} shared (${advanced} advanced); ${routes.length} shell routes reachable`)

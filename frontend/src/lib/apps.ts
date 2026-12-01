@@ -289,8 +289,16 @@ export const APPS: AppDef[] = [
         keywords: ["Arrivals", "Departures", "In-house guests", "Who is in", "Due out"] },
       { to: "/tape", label: "Tape Chart", icon: LayoutGrid, group: "Desk", perm: ["Room", "view_tape"] },
       { to: "/calendar", label: "Calendar", icon: CalendarDays, group: "Desk", perm: ["Room", "view_tape"] },
+      // Night Audit - also in Finance (Billing). This entry is for whoever
+      // opens Front Desk; Finance's is for whoever opens Finance, so
+      // together they reach the same people as the old finance + also
+      // front-desk entry, and a Finance-only user gets no Front Desk.
+      { to: "/end-of-day", label: "Night Audit", icon: MoonStar, group: "Close the day", app: "front-desk",
+        keywords: EOD_KEYWORDS },
     ],
-    extraPrefixes: ["/grc", "/arrivals", "/departures"],
+    // the night audit's wizard and pack stay in Front Desk or Finance,
+    // whichever you came from (both list Night Audit)
+    extraPrefixes: ["/grc", "/arrivals", "/departures", "/end-of-day", "/night-audit"],
   },
   {
     id: "bookings",
@@ -423,9 +431,10 @@ export const APPS: AppDef[] = [
       { to: "/shifts", label: "Shift Handover", icon: Clock, group: "Cashier" },
       { to: "/cashier/fx", label: "Currency Desk", icon: Calculator, group: "Cashier", advanced: true,
         perm: ["Exchange Rate", "use_currency_desk"] },
-      // Billing - Night Audit and Billing were also on the Front Desk menu
-      { to: "/end-of-day", label: "Night Audit", icon: MoonStar, group: "Billing",
-        also: [{ app: "front-desk" }], keywords: EOD_KEYWORDS },
+      // Billing - Night Audit is also in Front Desk (its own front-desk-gated
+      // entry); Billing was also on the Front Desk menu
+      { to: "/end-of-day", label: "Night Audit", icon: MoonStar, group: "Billing", app: "finance",
+        keywords: EOD_KEYWORDS },
       { to: "/billing", label: "Billing", icon: Receipt, group: "Billing",
         also: [{ app: "front-desk" }], keywords: ["Folios", "Bills", "Invoices"] },
       { to: "/folio-history", label: "Folio History", icon: History, group: "Billing" },
@@ -610,10 +619,10 @@ export function appForPath(pathname: string, among: AppDef[] = APPS, keep?: stri
   // The module you are in stays put for a drill-in (a folio, a GRC, a
   // guest) it has no menu page for. Only another module's own menu page
   // switches modules.
+  const under = (p: string) =>
+    p === "/" ? pathname === "/" : pathname === p || pathname.startsWith(p.endsWith("/") ? p : p + "/")
   const owns = (a: AppDef) =>
-    [...a.items.filter((i) => i.to).map((i) => i.to!), ...(a.extraPrefixes ?? [])].some(
-      (p) => (p === "/" ? pathname === "/" : pathname === p || pathname.startsWith(p.endsWith("/") ? p : p + "/")),
-    )
+    [...a.items.filter((i) => i.to).map((i) => i.to!), ...(a.extraPrefixes ?? [])].some(under)
   // Settings claims its pages and everything under them, from anywhere
   const claimer = pool.find((a) => a.claims && owns(a))
   if (claimer) return claimer

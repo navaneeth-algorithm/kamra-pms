@@ -34,6 +34,15 @@ def after_migrate():
 	ensure_user_fields()
 	sync_permission_types()
 	ensure_role_profiles()
+	rebrand_default_favicon()
+
+
+def rebrand_default_favicon():
+	"""Sites installed before the Pranele rebrand carry the old Kamra mark as
+	their favicon (Desk, login and website pages). Swap only that exact old
+	default; a favicon the hotelier uploaded is theirs and stays."""
+	if frappe.db.get_single_value("Website Settings", "favicon") == "/assets/kamra/kamra-mark.svg":
+		frappe.db.set_single_value("Website Settings", "favicon", "/assets/kamra/pranele-mark.svg")
 
 
 def ensure_user_fields():
@@ -135,7 +144,7 @@ def set_site_home_and_favicon():
 	ws = frappe.get_doc("Website Settings")
 	changed = False
 	if not ws.favicon:
-		ws.favicon = "/assets/kamra/kamra-mark.svg"
+		ws.favicon = "/assets/kamra/pranele-mark.svg"
 		changed = True
 	if (ws.home_page or "").strip() in ("", "login", "me", "index"):
 		ws.home_page = "kamra"

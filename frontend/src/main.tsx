@@ -20,9 +20,9 @@ function setIcon(rel: string, href: string, type?: string) {
   if (type) link.type = type
   document.head.appendChild(link)
 }
-setIcon("icon", "kamra-mark.svg", "image/svg+xml")
-setIcon("icon", "favicon-32.png", "image/png")
-setIcon("apple-touch-icon", "apple-touch-180.png")
+setIcon("icon", "pranele-mark.svg", "image/svg+xml")
+setIcon("icon", "pranele-32.png", "image/png")
+setIcon("apple-touch-icon", "pranele-180.png")
 
 // Offline (#228): the service worker keeps the app shell and built files
 // (kamra/www/kamra-sw.min.js, served at the site root so it may control

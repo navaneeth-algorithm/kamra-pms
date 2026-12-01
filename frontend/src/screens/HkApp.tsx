@@ -11,7 +11,6 @@ import {
 import { subscribeRealtime } from "../lib/realtime"
 import { Badge } from "../components/ui/badge"
 import { cn } from "../lib/utils"
-import { asset } from "../lib/asset"
 import Login from "./Login"
 import HkLaundry from "./HkLaundry"
 import { serverError } from "../lib/resource"
@@ -101,6 +100,11 @@ export default function HkApp() {
   useEffect(() => {
     checkAuth()
   }, [])
+
+  // the tab and a phone's home-screen shortcut name this app
+  useEffect(() => {
+    document.title = `Pranele ${t("Housekeeping")}`
+  }, [t])
 
   const load = useCallback(() => {
     call<{ tasks: HkTask[]; rooms: HkRoom[] }>("kamra.api.hk_queue", {
@@ -399,7 +403,8 @@ export default function HkApp() {
   return (
     <div className="min-h-screen bg-zinc-50 pb-20">
       <header className="sticky top-0 z-40 flex items-center gap-2 border-b border-zinc-200 bg-white px-4 py-3">
-        <img src={asset("kamra-mark.svg")} alt="" className="size-6" aria-hidden />
+        {/* the plain-text Pranele wordmark, as on the staff app's rail */}
+        <span className="text-sm font-bold tracking-tight text-brand-700">Pranele</span>
         <span className="font-semibold">{t("Housekeeping")}</span>
         <span className="ml-auto flex items-center gap-3">
           <button

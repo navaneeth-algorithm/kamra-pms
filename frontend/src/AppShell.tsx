@@ -1017,12 +1017,7 @@ export default function AppShell() {
         <div className="bg-amber-500 px-4 py-1.5 text-center text-xs font-medium text-amber-950">
           {t("Shared playground, not your hotel. Data is wiped every night.")}
           {" "}
-          <a
-            href="https://kamrapms.com"
-            className="underline underline-offset-2 hover:text-black"
-          >
-            {t("Get your own Pranele →")}
-          </a>
+          {t("Get your own Pranele")}
         </div>
       )}
       {!kiosk && !demoMode && <UpdateNag />}

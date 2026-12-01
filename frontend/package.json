@@ -24,7 +24,8 @@
     "offline:check": "node scripts/offline-check.mjs",
     "bill:check": "node scripts/bill-check.mjs",
     "money:check": "node scripts/money-check.mjs",
-    "nav:check": "node scripts/nav-check.mjs"
+    "nav:check": "node scripts/nav-check.mjs",
+    "icons": "node scripts/icons.mjs"
   },
   "dependencies": {
     "libphonenumber-js": "^1.13.15",

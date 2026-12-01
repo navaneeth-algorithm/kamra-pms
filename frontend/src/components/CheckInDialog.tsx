@@ -33,6 +33,7 @@ import {
   useStepFlow,
   type FlowStep,
 } from "./StepFlow"
+import { HK_TONE } from "../lib/hkTone"
 
 
 /* Guided check-in: one decision per screen, in the property's order
@@ -238,11 +239,7 @@ const REQUEST_LABEL: Record<string, string> = {
   special_occasion: translate("Special occasion"),
 }
 
-const hkTone: Record<string, string> = {
-  Clean: "border-emerald-200 bg-emerald-50 text-emerald-800",
-  Inspected: "border-sky-200 bg-sky-50 text-sky-800",
-  Dirty: "border-amber-200 bg-amber-50 text-amber-800",
-}
+const hkTone: Record<string, string> = HK_TONE
 
 const inputCls =
   "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-base sm:text-sm " +
@@ -943,7 +940,7 @@ export default function CheckInDialog(props: {
                     )}
                   </div>
                   {flow.room.housekeeping_status === "Dirty" && (
-                    <p className="text-sm font-medium text-amber-700">
+                    <p className="text-sm font-medium text-rose-700">
                       {t("This room is not cleaned yet. Pick a clean room, or ask housekeeping first.")}
                     </p>
                   )}

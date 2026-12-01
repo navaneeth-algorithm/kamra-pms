@@ -13,6 +13,7 @@ import { cn } from "../lib/utils"
 import { sortFloors, type FloorOrder } from "../lib/floors"
 import { useT, t as translate } from "../lib/i18n"
 import { InspectionQuality, RoomStatusCases } from "../components/HkQuality"
+import { HK_DOT, HK_TILE } from "../lib/hkTone"
 
 
 // Ready: passed its inspection when the turnover profile requires one
@@ -46,20 +47,8 @@ const STATUSES: HkStatus[] = ["Dirty", "Clean", "Inspected", "Ready", "Out of Or
 // supervisor's call - the server enforces the same rule
 const ATTENDANT: HkStatus[] = ["Dirty", "Clean"]
 
-const tone: Record<HkStatus, string> = {
-  Clean: "border-emerald-300 bg-emerald-50 text-emerald-900",
-  Inspected: "border-brand-200 bg-brand-50 text-brand-900",
-  Ready: "border-teal-400 bg-teal-50 text-teal-900",
-  Dirty: "border-amber-300 bg-amber-50 text-amber-900",
-  "Out of Order": "border-rose-300 bg-rose-50 text-rose-900",
-}
-const dot: Record<HkStatus, string> = {
-  Clean: "bg-emerald-500",
-  Inspected: "bg-brand-600",
-  Ready: "bg-teal-500",
-  Dirty: "bg-amber-500",
-  "Out of Order": "bg-rose-500",
-}
+const tone = HK_TILE
+const dot = HK_DOT
 
 type Filter = "All" | HkStatus | "Out of service" | "Due out" | "Has task"
 
@@ -210,7 +199,7 @@ export default function HousekeepingBoard() {
               (s) => [s, counts[s], dot[s]],
             ),
             ...(outOfService > 0 || filter === "Out of service"
-              ? [["Out of service", outOfService, "bg-rose-500"]]
+              ? [["Out of service", outOfService, HK_DOT["Out of Order"]]]
               : []),
             ["Due out", dueOut, "bg-violet-500"],
             ["Has task", withTask, "bg-zinc-700"],

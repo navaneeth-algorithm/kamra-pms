@@ -11,6 +11,7 @@ import { cur, fmtAmount } from "../lib/money"
 import { useT, t as translate } from "../lib/i18n"
 import { cn } from "../lib/utils"
 import { Button } from "./ui/button"
+import { HK_TONE } from "../lib/hkTone"
 
 
 interface MovableRoom {
@@ -42,12 +43,7 @@ type RateMode = "destination" | "source" | "custom"
 
 const REASONS = ["Guest request", "Upgrade", "Maintenance", "Noise / complaint", "Other"]
 
-const hkTone: Record<string, string> = {
-  Clean: "bg-emerald-50 text-emerald-700",
-  Inspected: "bg-sky-50 text-sky-700",
-  Dirty: "bg-amber-50 text-amber-700",
-  "Out of Order": "bg-rose-50 text-rose-700",
-}
+const hkTone: Record<string, string> = HK_TONE
 
 const money = (n: number) =>
   `${cur()}${fmtAmount(Math.abs(n))}`

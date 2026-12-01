@@ -55,21 +55,17 @@ import {
   type TodayLayoutInfo,
   type WidgetId,
 } from "../lib/rooms"
+import { HK_BADGE, HK_DOT, HK_HOVER, HK_TILE, HK_TONE } from "../lib/hkTone"
 
 // the menu's status buttons, in the board's colours and workflow order
 const HK_CHOICES: { status: RoomRow["housekeeping_status"]; label: string; tone: string }[] = [
-  { status: "Dirty", label: "Dirty", tone: "border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100" },
-  { status: "Clean", label: "Clean", tone: "border-emerald-300 bg-emerald-50 text-emerald-900 hover:bg-emerald-100" },
-  { status: "Inspected", label: "Inspected", tone: "border-brand-200 bg-brand-50 text-brand-900 hover:bg-brand-100" },
-  { status: "Out of Order", label: "Out of order", tone: "border-rose-300 bg-rose-50 text-rose-900 hover:bg-rose-100" },
+  { status: "Dirty", label: "Dirty", tone: cn(HK_TONE.Dirty, HK_HOVER.Dirty) },
+  { status: "Clean", label: "Clean", tone: cn(HK_TONE.Clean, HK_HOVER.Clean) },
+  { status: "Inspected", label: "Inspected", tone: cn(HK_TONE.Inspected, HK_HOVER.Inspected) },
+  { status: "Out of Order", label: "Out of order", tone: cn(HK_TONE["Out of Order"], HK_HOVER["Out of Order"]) },
 ]
 
-const hkTone: Record<RoomRow["housekeeping_status"], string> = {
-  Clean: "border-emerald-300 bg-emerald-50 text-emerald-900",
-  Inspected: "border-brand-200 bg-brand-50 text-brand-900",
-  Dirty: "border-amber-300 bg-amber-50 text-amber-900",
-  "Out of Order": "border-rose-300 bg-rose-50 text-rose-900",
-}
+const hkTone: Record<RoomRow["housekeeping_status"], string> = HK_TILE
 
 const inr0 = (n: number) =>
   fmtAmount(n)
@@ -900,13 +896,13 @@ export default function Today() {
   ]
   const hkRoom = kpi?.housekeeping?.room_status ?? {}
   const hkStats = [
-    { label: t("Clean"), value: hkRoom.Clean ?? 0, dot: "bg-emerald-500" },
-    { label: t("Dirty"), value: hkRoom.Dirty ?? 0, dot: "bg-amber-500" },
-    { label: t("Inspected"), value: hkRoom.Inspected ?? 0, dot: "bg-brand-600" },
+    { label: t("Clean"), value: hkRoom.Clean ?? 0, dot: HK_DOT.Clean },
+    { label: t("Dirty"), value: hkRoom.Dirty ?? 0, dot: HK_DOT.Dirty },
+    { label: t("Inspected"), value: hkRoom.Inspected ?? 0, dot: HK_DOT.Inspected },
     {
       label: t("Out of Order"),
       value: hkRoom["Out of Order"] ?? 0,
-      dot: "bg-rose-500",
+      dot: HK_DOT["Out of Order"],
     },
   ]
   const hh = new Date().getHours()
@@ -1123,10 +1119,10 @@ export default function Today() {
             ))}
           </div>
           <div className="mt-3 flex flex-wrap gap-2 text-xs text-zinc-500">
-            <Badge tone="green">{t("Clean")}</Badge>
-            <Badge tone="sky">{t("Inspected")}</Badge>
-            <Badge tone="amber">{t("Dirty")}</Badge>
-            <Badge tone="rose">{t("Out of Order")}</Badge>
+            <Badge tone={HK_BADGE.Clean}>{t("Clean")}</Badge>
+            <Badge tone={HK_BADGE.Inspected}>{t("Inspected")}</Badge>
+            <Badge tone={HK_BADGE.Dirty}>{t("Dirty")}</Badge>
+            <Badge tone={HK_BADGE["Out of Order"]}>{t("Out of Order")}</Badge>
             <span className="inline-flex items-center gap-1">
               <BedDouble className="size-3.5" aria-hidden /> {t("occupied")}
             </span>

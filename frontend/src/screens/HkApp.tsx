@@ -18,6 +18,7 @@ import { serverError } from "../lib/resource"
 import { cur } from "../lib/money"
 import { useT, t as translate } from "../lib/i18n"
 import { hasPerm } from "../lib/can"
+import { HK_TILE } from "../lib/hkTone"
 
 
 /** The housekeeper's phone app - big targets, one thumb, zero training. */
@@ -61,13 +62,7 @@ interface HkRoom {
   departure_today?: number
 }
 
-const hkTone: Record<HkRoom["housekeeping_status"], string> = {
-  Clean: "border-emerald-300 bg-emerald-50 text-emerald-900",
-  Ready: "border-emerald-400 bg-emerald-100 text-emerald-950",
-  Inspected: "border-brand-200 bg-brand-50 text-brand-900",
-  Dirty: "border-amber-300 bg-amber-50 text-amber-900",
-  "Out of Order": "border-rose-300 bg-rose-50 text-rose-900",
-}
+const hkTone: Record<HkRoom["housekeeping_status"], string> = HK_TILE
 
 export default function HkApp() {
   const { t, tn } = useT()

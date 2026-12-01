@@ -37,6 +37,7 @@ import { Button } from "./ui/button"
 import { Badge } from "./ui/badge"
 import { HkMediaView } from "./HkMedia"
 import { GuestRequests, StayBilling } from "./RoomStayPanels"
+import { HK_TONE } from "../lib/hkTone"
 
 
 export type RoomTab =
@@ -48,14 +49,6 @@ export type RoomTab =
   | "history"
   | "details"
 type Tab = RoomTab
-
-export const HK_TONE: Record<HkStatus, string> = {
-  Clean: "border-emerald-300 bg-emerald-50 text-emerald-900",
-  Inspected: "border-brand-200 bg-brand-50 text-brand-900",
-  Ready: "border-teal-400 bg-teal-50 text-teal-900",
-  Dirty: "border-amber-300 bg-amber-50 text-amber-900",
-  "Out of Order": "border-rose-300 bg-rose-50 text-rose-900",
-}
 
 const HK_SET: HkStatus[] = ["Dirty", "Clean", "Inspected", "Ready"]
 
@@ -195,7 +188,7 @@ export default function RoomDrawer(props: {
               {d.room.occupancy_status === "Occupied" ? t("Occupied") : t("Vacant")}
             </Badge>
             {d.blocks.some((b) => b.current) && (
-              <Badge tone="rose">{t("Out of service")}</Badge>
+              <Badge tone="zinc">{t("Out of service")}</Badge>
             )}
             {d.stay?.departing_today && <Badge tone="amber">{t("Departing today")}</Badge>}
             {d.next_arrival?.arriving_today && <Badge tone="sky">{t("Arriving today")}</Badge>}

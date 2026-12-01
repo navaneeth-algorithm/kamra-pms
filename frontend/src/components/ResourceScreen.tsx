@@ -31,6 +31,7 @@ import { fmtAmount } from "../lib/money"
 import { useT, t as translate, useUILanguage } from "../lib/i18n"
 import { useAuth } from "../lib/auth"
 import { downloadCsv } from "../lib/csv"
+import { HK_BADGE } from "../lib/hkTone"
 
 const BACKDATE_ROLES = ["Finance", "Hotel Admin", "System Manager", "Administrator"]
 
@@ -439,7 +440,7 @@ const BADGE_TONES: Record<string, "green" | "sky" | "amber" | "rose" | "zinc"> =
   Cancelled: "rose", "No Show": "rose", Waitlist: "amber",
   Requested: "amber", Held: "amber", "Pending Payment": "amber",
   Open: "amber", Closed: "zinc", Enquiry: "amber", Completed: "zinc",
-  Clean: "green", Dirty: "amber", Inspected: "sky", "Out of Order": "rose",
+  ...HK_BADGE,
   "In Progress": "sky", Done: "green",
 }
 

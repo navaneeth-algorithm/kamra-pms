@@ -12,7 +12,8 @@ import { serverError } from "../lib/resource"
 import { useT, t as translate } from "../lib/i18n"
 import { cn } from "../lib/utils"
 import { Button } from "../components/ui/button"
-import RoomDrawer, { HK_TONE } from "../components/RoomDrawer"
+import RoomDrawer from "../components/RoomDrawer"
+import { HK_DOT, HK_TILE, HK_TONE } from "../lib/hkTone"
 import RoomInsights from "../components/RoomInsights"
 import CheckOutDialog from "../components/CheckOutDialog"
 import CheckInDialog from "../components/CheckInDialog"
@@ -343,8 +344,8 @@ function RoomTile({ r, onOpen }: { r: BoardRoom; onOpen: () => void }) {
         occupied
           ? "border-brand-700 bg-brand-700 dark:bg-blue-700 text-white"
           : out
-            ? "border-rose-400 bg-rose-50 text-rose-900"
-            : HK_TONE[r.housekeeping_status],
+            ? HK_TILE["Out of Order"]
+            : HK_TILE[r.housekeeping_status],
       )}
     >
       <div className="flex w-full items-start justify-between gap-1">
@@ -358,7 +359,11 @@ function RoomTile({ r, onOpen }: { r: BoardRoom; onOpen: () => void }) {
       <div className="mt-auto w-full pt-1">
         {who && <div className="truncate text-sm font-semibold">{who}</div>}
         <div className="flex flex-wrap items-center gap-1">
-          <span className="truncate text-xs font-medium uppercase tracking-wide opacity-90">
+          <span className="inline-flex min-w-0 items-center gap-1 truncate text-xs font-medium uppercase tracking-wide opacity-90">
+            {/* an occupied room that needs cleaning still shows red */}
+            {occupied && !r.block && r.housekeeping_status === "Dirty" && (
+              <span className={cn("size-2 shrink-0 rounded-full ring-1 ring-white", HK_DOT.Dirty)} aria-hidden />
+            )}
             {r.block ? t("Out of service") : t(r.housekeeping_status)}
           </span>
           {r.stay?.departing_today && (
@@ -392,10 +397,10 @@ function RoomTile({ r, onOpen }: { r: BoardRoom; onOpen: () => void }) {
 function Legend() {
   const { t } = useT()
   const items: [string, string][] = [
-    [t("Clean"), "bg-emerald-100 border-emerald-300"],
-    [t("Inspected"), "bg-brand-50 border-brand-200"],
-    [t("Dirty"), "bg-amber-100 border-amber-300"],
-    [t("Out of service"), "bg-rose-100 border-rose-400"],
+    [t("Clean"), HK_TONE.Clean],
+    [t("Inspected"), HK_TONE.Inspected],
+    [t("Dirty"), HK_TILE.Dirty],
+    [t("Out of service"), HK_TILE["Out of Order"]],
     [t("Occupied"), "bg-brand-700 dark:bg-blue-700 border-brand-700"],
   ]
   return (

@@ -17,6 +17,7 @@ import { useT, t as translate, uiDateLocale } from "../lib/i18n"
 import CheckOutDialog from "../components/CheckOutDialog"
 import CheckInDialog from "../components/CheckInDialog"
 import RoomChangeDialog from "../components/RoomChangeDialog"
+import { HK_TEXT } from "../lib/hkTone"
 
 
 /** The tape chart: rooms × dates, bookings as bars. Click a bar to open the
@@ -583,9 +584,9 @@ export default function TapeChart() {
                         <div className="w-[130px] shrink-0 px-3 py-2.5">
                           <span className="text-sm font-semibold">{room.room_number}</span>
                           <span className={cn("ms-1.5 align-middle text-xs font-medium uppercase",
-                            room.housekeeping_status === "Dirty" ? "text-amber-600"
-                              : room.housekeeping_status === "Out of Order" ? "text-rose-600"
-                                : "text-zinc-400")}>
+                            room.housekeeping_status === "Dirty" || room.housekeeping_status === "Out of Order"
+                              ? HK_TEXT[room.housekeeping_status]
+                              : "text-zinc-400")}>
                             {t(room.housekeeping_status)}
                           </span>
                         </div>

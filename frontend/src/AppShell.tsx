@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react"
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react"
 import {
   Check,
   ChevronDown,
@@ -361,7 +361,7 @@ function AccountMenu({
         className="inline-flex max-w-[11rem] items-center gap-1.5 rounded-lg px-1.5 py-1 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900"
       >
         <Avatar name={user} className="size-7 text-xs" />
-        <span className="hidden min-w-0 truncate text-xs font-medium sm:inline">
+        <span className="hidden min-w-0 truncate text-xs font-medium @4xl:inline">
           {user}
         </span>
         <ChevronDown className="size-3.5 shrink-0 text-zinc-400" aria-hidden />
@@ -507,16 +507,16 @@ function ModuleRail({
   const rowCls = (active: boolean) =>
     cn(
       "group flex w-full flex-col items-center justify-center rounded-xl transition-colors",
-      stacked ? "gap-1 px-1 py-1.5 text-center" : "p-1",
+      stacked ? "gap-0.5 px-1 py-1 text-center" : "p-1",
       active ? "bg-white shadow-sm ring-1 ring-black/5" : "hover:bg-white/60",
     )
-  const tileCls = "flex size-9 shrink-0 items-center justify-center rounded-xl transition-colors"
+  const tileCls = "flex size-8 shrink-0 items-center justify-center rounded-xl transition-colors"
   // the quiet grey tile for the launcher and the collapse switch
   const plainTile = cn(tileCls, "text-zinc-500 group-hover:bg-white group-hover:text-zinc-800")
   return (
     <div className="flex h-full min-h-0 flex-col">
-      {brand ? <div className="mb-3">{brand}</div> : null}
-      <nav aria-label={t("Modules")} className="min-h-0 flex-1 space-y-1 overflow-y-auto">
+      {brand ? <div className="mb-2 shrink-0">{brand}</div> : null}
+      <nav aria-label={t("Modules")} className="min-h-0 flex-1 space-y-0.5 overflow-y-auto overscroll-contain">
         {apps.map((app) => {
           const active = app.id === current?.id
           const tone = railTone(app.id)
@@ -559,7 +559,7 @@ function ModuleRail({
           </a>
         ))}
       </nav>
-      <div className="mt-2 space-y-1 border-t border-zinc-200/70 pt-2">
+      <div className="mt-1.5 shrink-0 space-y-0.5 border-t border-zinc-200/70 pt-1.5">
         <NavLink to="/apps" title={t("View all apps")} className={({ isActive }) => rowCls(isActive)}>
           <span className={plainTile}>
             <LayoutGrid className="size-[18px]" strokeWidth={1.75} aria-hidden />
@@ -911,6 +911,21 @@ export default function AppShell() {
 
   // the brand heads the rail: the mark, with the hotel's (or Kamra's)
   // name as its tooltip - the narrow rail has no room for a wordmark
+  // The banner and nags above the shell push the sticky, screen-tall side
+  // columns down by their height; the columns pad their foot by the same
+  // amount (--shell-top) so it is never cut off below the window.
+  const topRef = useRef<HTMLDivElement>(null)
+  const [shellTop, setShellTop] = useState(0)
+  useLayoutEffect(() => {
+    const el = topRef.current
+    if (!el) return
+    const measure = () => setShellTop(el.offsetHeight)
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+
   const navBrand = (
     <NavLink
       to="/"
@@ -971,8 +986,12 @@ export default function AppShell() {
   return (
     // Floor pages (POS / Kitchen) get a bounded frame at lg+ so only pane
     // content scrolls; everything else keeps normal page flow.
-    <div className={cn("flex min-h-screen flex-col", floor && "lg:h-screen")}>
+    <div
+      className={cn("flex min-h-screen flex-col", floor && "lg:h-screen")}
+      style={{ "--shell-top": `${shellTop}px` } as React.CSSProperties}
+    >
       <NotificationHost />
+      <div ref={topRef}>
       {demoMode && !kiosk && (
         <div className="bg-amber-500 px-4 py-1.5 text-center text-xs font-medium text-amber-950">
           {t("Shared playground, not your hotel. Data is wiped every night.")}
@@ -987,11 +1006,12 @@ export default function AppShell() {
       )}
       {!kiosk && !demoMode && <UpdateNag />}
       {!kiosk && !demoMode && <SetupNag />}
+      </div>
       <div className="flex min-h-0 flex-1">
       {!kiosk && (
       <aside
         className={cn(
-          "hidden shrink-0 flex-col border-e border-zinc-200/80 bg-rail px-1.5 py-4 sm:sticky sm:top-0 sm:flex sm:h-screen",
+          "hidden shrink-0 flex-col border-e border-zinc-200/80 bg-rail px-1.5 pb-[calc(0.75rem+var(--shell-top,0px))] pt-3 sm:sticky sm:top-0 sm:flex sm:h-screen",
           railCollapsed ? "w-14" : "w-[5.5rem]",
         )}
       >
@@ -1006,7 +1026,7 @@ export default function AppShell() {
       </aside>
       )}
       {!kiosk && !menuCollapsed && (
-      <aside className="hidden w-56 shrink-0 flex-col border-e border-zinc-200/80 bg-panel px-3 py-5 sm:sticky sm:top-0 sm:flex sm:h-screen sm:overflow-y-auto sm:overscroll-contain">
+      <aside className="hidden w-56 shrink-0 flex-col border-e border-zinc-200/80 bg-panel px-3 pb-[calc(1.25rem+var(--shell-top,0px))] pt-5 sm:sticky sm:top-0 sm:flex sm:h-screen sm:overflow-y-auto sm:overscroll-contain">
         {navAppLabel}
         <nav className="space-y-0.5">{navGroups}</nav>
         {navFooter()}
@@ -1046,7 +1066,7 @@ export default function AppShell() {
 
       <div className="flex min-w-0 flex-1 flex-col">
         {!kiosk && (
-        <header className="sticky top-0 z-40 flex min-w-0 items-center gap-2 border-b border-zinc-200/80 bg-panel/90 px-4 py-2 backdrop-blur">
+        <header className="@container sticky top-0 z-40 flex min-w-0 items-center gap-2 border-b border-zinc-200/80 bg-panel/90 px-4 py-2 backdrop-blur">
           <button
             type="button"
             className="grid size-8 shrink-0 place-items-center rounded-md text-zinc-500 hover:bg-zinc-100 hover:text-zinc-800 sm:hidden"
@@ -1075,8 +1095,11 @@ export default function AppShell() {
             onSwitch={switchProperty}
             canAdd={roles.includes("System Manager") || roles.includes("Administrator")}
           />
-          <div className="flex min-w-0 flex-1 justify-center px-2">
-            <div className="hidden w-full max-w-md lg:block">
+          {/* the header answers to its own width, not the window's: with the
+              Agent panel open the column is ~25rem narrower, so the search
+              box folds to an icon and the labels drop before anything overlaps */}
+          <div className="flex min-w-0 flex-1 justify-end px-2 @5xl:justify-center">
+            <div className="hidden w-full max-w-md @5xl:block">
               <SearchShortcut />
             </div>
             <button
@@ -1084,12 +1107,12 @@ export default function AppShell() {
               onClick={() => window.dispatchEvent(new Event("kamra:open-palette"))}
               aria-label={t("Open search")}
               title={t("Open search")}
-              className="ms-auto grid size-9 place-items-center rounded-lg text-zinc-500 hover:bg-zinc-100 lg:hidden"
+              className="grid size-9 shrink-0 place-items-center rounded-lg text-zinc-500 hover:bg-zinc-100 @5xl:hidden"
             >
               <Search className="size-4" aria-hidden />
             </button>
           </div>
-          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-2 ps-1 @3xl:gap-3">
             <NotificationBell property={property} />
             {canAgent && !onAgentPage && !floor ? (
               <button
@@ -1106,14 +1129,14 @@ export default function AppShell() {
                 )}
               >
                 <Sparkles className="size-4" aria-hidden />
-                <span className="hidden md:inline">{t("Agent")}</span>
+                <span className="hidden @4xl:inline">{t("Agent")}</span>
               </button>
             ) : null}
             {user ? <AccountMenu user={user} onSignOut={signOut} /> : null}
             {canBook && (
               <Button onClick={() => setBooking({})} aria-label={t("New booking")}>
                 <Plus className="size-4" aria-hidden />
-                <span className="hidden sm:inline">{t("New booking")}</span>
+                <span className="hidden @4xl:inline">{t("New booking")}</span>
               </Button>
             )}
           </div>
@@ -1162,7 +1185,7 @@ export default function AppShell() {
           />
           <aside
             aria-label={t("Kamra Agent")}
-            className="fixed inset-y-0 end-0 z-50 flex w-[24rem] max-w-[92vw] flex-col border-s border-zinc-200/80 bg-panel shadow-2xl animate-sheet-in lg:sticky lg:inset-auto lg:top-0 lg:z-auto lg:h-screen lg:max-w-none lg:shrink-0 lg:shadow-none lg:animate-none xl:w-[26rem]"
+            className="fixed inset-y-0 end-0 z-50 flex w-[24rem] max-w-[92vw] flex-col border-s border-zinc-200/80 bg-panel shadow-2xl animate-sheet-in lg:sticky lg:inset-auto lg:top-0 lg:z-auto lg:h-screen lg:pb-[var(--shell-top,0px)] lg:max-w-none lg:shrink-0 lg:shadow-none lg:animate-none xl:w-[26rem]"
           >
             <div className="flex items-center gap-2 border-b border-zinc-200/80 px-3 py-2.5">
               <span className="grid size-7 place-items-center rounded-lg bg-brand-600 text-white">

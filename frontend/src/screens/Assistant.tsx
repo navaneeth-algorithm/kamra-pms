@@ -180,7 +180,8 @@ export default function Assistant({
   const [error, setError] = useState<string | null>(null)
   // the provider refused for money: the error gets a link to the AI settings
   const [noCredit, setNoCredit] = useState(false)
-  const endRef = useRef<HTMLDivElement>(null)
+  // the chat's own scroll box: new messages scroll it, never the page or panel
+  const scrollRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const voiceRef = useRef<VoiceHandle>(null)
   const [aiEnabled, setAiEnabled] = useState<boolean | null>(null)
@@ -442,7 +443,14 @@ export default function Assistant({
   }, [refreshList])
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" })
+    const el = scrollRef.current
+    if (!el) return
+    // nothing said yet: the task list opens at its top
+    if (msgs.length === 0 && !busy) {
+      el.scrollTop = 0
+      return
+    }
+    el.scrollTo({ top: el.scrollHeight, behavior: "smooth" })
   }, [msgs, busy])
 
   async function openConvo(name: string) {
@@ -690,7 +698,7 @@ export default function Assistant({
           </span>
         </div>
 
-        <div className="flex-1 space-y-4 overflow-y-auto px-4 py-5">
+        <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto px-4 py-5">
           {msgs.length === 0 && (
             <div className="mx-auto max-w-3xl space-y-3 py-4 text-center">
               <Sparkles className="mx-auto size-8 text-brand-500" />
@@ -833,7 +841,6 @@ export default function Assistant({
               )}
             </p>
           )}
-          <div ref={endRef} />
         </div>
 
         <div className="flex flex-wrap gap-1.5 border-t border-zinc-100 px-3 pt-2.5">

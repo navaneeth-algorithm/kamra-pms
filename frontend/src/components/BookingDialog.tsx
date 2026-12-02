@@ -66,10 +66,10 @@ const inputCls =
   "focus:outline-2 focus:outline-offset-1 focus:outline-brand-600"
 
 
-function Field(props: { label: string; children: React.ReactNode }) {
+function Field(props: { label: string; children: React.ReactNode; className?: string }) {
   useUILanguage()
   return (
-    <label className="block">
+    <label className={"block min-w-0" + (props.className ? " " + props.className : "")}>
       <span className="mb-1.5 block text-sm font-medium text-zinc-600">
         {translate(props.label)}
       </span>
@@ -1181,8 +1181,9 @@ export function BookingDialog(props: {
                   </div>
                 )}
 
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <Field label={t("Guest name")}>
+                {/* Phone gets ~60%: the calling code and the number share it. */}
+                <div className="grid gap-4 sm:grid-cols-5">
+                  <Field label={t("Guest name")} className="sm:col-span-2">
                     <div className="relative">
                       <input
                         className={inputCls}
@@ -1247,7 +1248,7 @@ export function BookingDialog(props: {
                       </span>
                     )}
                   </Field>
-                  <Field label={t("Phone")}>
+                  <Field label={t("Phone")} className="sm:col-span-3">
                     <PhoneInput
                       value={form.phone}
                       country={options?.property?.country}

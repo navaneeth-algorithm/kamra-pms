@@ -23,6 +23,7 @@ export default function PhoneInput(props: {
   const { min, max } = phoneLengthForDial(dial)
   const invalid = !!props.value.trim() && !isPhoneComplete(props.value, props.country)
   const outsideRange = local.length < min || local.length > max
+  const dialLabel = dial ? `+${dial}` : t("Select")
 
   function changeNumber(raw: string) {
     if (/^\s*(\+|00)/.test(raw)) {
@@ -47,26 +48,38 @@ export default function PhoneInput(props: {
             : "border-zinc-300 focus-within:outline-brand-600")
         }
       >
-        <select
-          aria-label={t("Country calling code")}
-          aria-invalid={invalid && !dial}
-          title={t("Country calling code")}
-          autoComplete="tel-country-code"
-          // Content width only ("+91 ⌄", up to "+1868 ⌄"), so the number keeps
-          // the room; a thin divider separates the two.
-          className="w-[4.75rem] shrink-0 border-r border-zinc-200 bg-transparent py-2.5 pl-2.5 pr-1 text-base text-zinc-600 focus:outline-none"
-          value={dial}
-          onChange={(e) => {
-            const nextDial = e.target.value
-            setSelection({ country: props.country, dial: nextDial })
-            props.onChange(joinPhone(nextDial, local))
-          }}
-        >
-          <option value="" disabled>{t("Select")}</option>
-          {PHONE_DIAL_CODES.map((code) => (
-            <option key={code} value={code}>+{code}</option>
-          ))}
-        </select>
+        {/* Sized by an invisible copy of the selected label, so the whole code
+            always shows ("+1" up to "+1868") with no truncation; the native
+            select sits on top of it and the number takes the remaining room.
+            pr-7 = the select's 1.5rem chevron room plus a little slack. */}
+        <div className="relative shrink-0 border-r border-zinc-200">
+          <span aria-hidden className="invisible block whitespace-nowrap py-2.5 pl-2.5 pr-7 text-base">
+            {dialLabel}
+          </span>
+          <select
+            aria-label={t("Country calling code")}
+            aria-invalid={invalid && !dial}
+            title={t("Country calling code")}
+            autoComplete="tel-country-code"
+            className="absolute inset-0 w-full cursor-pointer bg-transparent py-2.5 pl-2.5 text-base text-zinc-600 focus:outline-none"
+            // The global select rule (index.css) reserves 2.25rem for its
+            // chevron and ellipsizes; here the chevron sits tighter and the
+            // code never truncates. Inline style outranks that rule, also
+            // its [dir=rtl] variant (this control is always LTR).
+            style={{ paddingInlineEnd: "1.5rem", backgroundPosition: "right 0.375rem center", textOverflow: "clip" }}
+            value={dial}
+            onChange={(e) => {
+              const nextDial = e.target.value
+              setSelection({ country: props.country, dial: nextDial })
+              props.onChange(joinPhone(nextDial, local))
+            }}
+          >
+            <option value="" disabled>{t("Select")}</option>
+            {PHONE_DIAL_CODES.map((code) => (
+              <option key={code} value={code}>+{code}</option>
+            ))}
+          </select>
+        </div>
         <input
           type="tel"
           inputMode="numeric"

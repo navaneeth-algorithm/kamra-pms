@@ -491,6 +491,19 @@ def _till(property: str) -> dict:
 	return till_state(property)
 
 
+def main_guest_age(res, guest) -> int | None:
+	"""The main guest's age on this stay: what the desk typed for the stay,
+	else worked out from the profile's date of birth on the arrival day."""
+	if cint(res.get("guest_age")):
+		return cint(res.guest_age)
+	dob = guest.get("date_of_birth") if guest else None
+	if not dob:
+		return None
+	from frappe.utils import getdate
+	born, on = getdate(dob), getdate(res.check_in_date)
+	return max(0, on.year - born.year - ((on.month, on.day) < (born.month, born.day)))
+
+
 def _flow_payload(res, steps, ctx, guest) -> dict:
 	from kamra.localization import front_desk_vocabulary, pack_for
 	return {
@@ -526,6 +539,7 @@ def _flow_payload(res, steps, ctx, guest) -> dict:
 			"has_photo": bool(guest and guest.get("photo")),
 			"gender": guest.get("gender") if guest else None,
 			"date_of_birth": str(guest.get("date_of_birth") or "") or None if guest else None,
+			"age": main_guest_age(res, guest),
 			"address": ", ".join(x for x in [guest.get("address_line"), guest.get("city")]
 			                     if x) if guest else "",
 		},
@@ -618,10 +632,13 @@ def save_guest_details(reservation: str, phone: str | None = None,
                        gender: str | None = None,
                        id_expiry_date: str | None = None,
                        address_line: str | None = None,
-                       city: str | None = None):
+                       city: str | None = None,
+                       age: str | int | None = None):
 	"""Correct the primary guest's contact and ID details at the desk, or
 	keep what an ID scan read. Only what is passed changes; an ID type must
-	be one the country recognises."""
+	be one the country recognises. An age is the guest's age on this stay:
+	it is kept on the booking, never turned into a made-up birthday on the
+	profile (an empty age clears it)."""
 	res = _res(reservation)
 	_open(res)
 	if not res.guest:
@@ -660,10 +677,19 @@ def save_guest_details(reservation: str, phone: str | None = None,
 	current = frappe.db.get_value("Guest", res.guest, list(changes), as_dict=True) \
 		if changes else {}
 	changes = {k: v for k, v in changes.items() if (current or {}).get(k) != v}
-	if changes:
+	stay_age = None
+	if age is not None:
+		# as on the other guests' rows: a blank age is 0, meaning not given
+		stay_age = max(0, cint(str(age).strip() or 0))
+		if stay_age == cint(res.get("guest_age")):
+			stay_age = None
+	if changes or stay_age is not None:
 		# field names only: the activity log never holds the ID number itself
-		changed = ", ".join(sorted(changes))
-		frappe.db.set_value("Guest", res.guest, changes)
+		changed = ", ".join(sorted([*changes, *(["age"] if stay_age is not None else [])]))
+		if changes:
+			frappe.db.set_value("Guest", res.guest, changes)
+		if stay_age is not None:
+			frappe.db.set_value("Reservation", res.name, "guest_age", stay_age)
 		from kamra.savings import log_action
 		log_action("guest_details", "Reservation", res.name, res.property,
 		           rationale=f"Desk updated {changed}")

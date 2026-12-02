@@ -125,6 +125,7 @@
   "sb_instructions",
   "instructions",
   "sb_occupants",
+  "guest_age",
   "occupants",
   "addons",
   "sb_cancellation",
@@ -711,6 +712,13 @@
    "label": "Occupants"
   },
   {
+   "description": "The main guest's age on this stay, as told at the desk, for when their profile has no date of birth. 0 means not given.",
+   "fieldname": "guest_age",
+   "fieldtype": "Int",
+   "label": "Main Guest Age",
+   "non_negative": 1
+  },
+  {
    "description": "Everyone staying in the room — the legal hotel register. Printed on the GRC.",
    "fieldname": "occupants",
    "fieldtype": "Table",
@@ -967,7 +975,7 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-11-23 13:00:00.000000",
+ "modified": "2026-12-02 08:00:00.000000",
  "modified_by": "Administrator",
  "module": "Kamra",
  "name": "Reservation",

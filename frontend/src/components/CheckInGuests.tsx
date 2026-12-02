@@ -67,11 +67,15 @@ const inputCls =
 type Shot = { who: "main" } | { who: number; kind: "id" | "photo" }
 
 export default function CheckInGuests({ reservation, guest, guestName, guestHasPhoto,
-  adults, children, occupants, idTypes, onChanged, onMainRead: fillMain }: {
+  mainAge, mainGender, onMainChange, adults, children, occupants, idTypes, onChanged, onMainRead: fillMain }: {
   reservation: string
   guest: string | null
   guestName: string
   guestHasPhoto: boolean
+  /** the main guest's age and gender; they save with the details form */
+  mainAge: string
+  mainGender: string
+  onMainChange: (patch: { age?: string; gender?: string }) => void
   adults: number
   children: number
   occupants: GuestOccupant[]
@@ -279,7 +283,8 @@ export default function CheckInGuests({ reservation, guest, guestName, guestHasP
         </span>
       </div>
 
-      {/* main guest: the details form above edits them; here the photo and scan */}
+      {/* main guest: the details form above edits them; here the photo, scan,
+          age and gender (saved with that form) */}
       <div className="rounded-xl border border-zinc-200 bg-white p-3">
         <div className="flex flex-wrap items-center gap-2">
           <UserRound className="size-4 text-zinc-400" aria-hidden />
@@ -288,6 +293,12 @@ export default function CheckInGuests({ reservation, guest, guestName, guestHasP
           <Button type="button" variant="outline" disabled={busy} onClick={() => setScanning("main")}>
             <ScanLine className="size-4" />{t("Scan ID")}
           </Button>
+        </div>
+        <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <input className={inputCls} placeholder={t("Age")} aria-label={t("Age")} inputMode="numeric"
+            value={mainAge}
+            onChange={(e) => onMainChange({ age: e.target.value.replace(/\D/g, "").slice(0, 3) })} />
+          <GenderSelect value={mainGender} onChange={(gender) => onMainChange({ gender })} />
         </div>
         {scanning === "main" && (
           <div className="mt-2"><IdScan onRead={onMainRead} onClose={() => setScanning(null)} /></div>
@@ -339,11 +350,7 @@ export default function CheckInGuests({ reservation, guest, guestName, guestHasP
               onChange={(e) => set(i, { full_name: e.target.value })} />
             <input className={inputCls} placeholder={t("Age")} inputMode="numeric" value={d.age}
               onChange={(e) => set(i, { age: e.target.value.replace(/\D/g, "").slice(0, 3) })} />
-            <select className={inputCls} value={d.gender} onChange={(e) => set(i, { gender: e.target.value })}
-              aria-label={t("Gender")}>
-              <option value="">{t("Gender")}</option>
-              {["Male", "Female", "Other"].map((g) => <option key={g} value={g}>{translate(g)}</option>)}
-            </select>
+            <GenderSelect value={d.gender} onChange={(gender) => set(i, { gender })} />
             {noId(d) ? (
               <p className="col-span-2 self-center text-xs text-zinc-500 sm:col-span-4">
                 {t("Child: name and age are enough, no ID needed.")}
@@ -393,6 +400,21 @@ export default function CheckInGuests({ reservation, guest, guestName, guestHasP
         />
       )}
     </section>
+  )
+}
+
+const GENDERS = ["Male", "Female", "Other"]
+
+function GenderSelect({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  const { t } = useT()
+  // a profile may hold a value the desk does not offer; keep showing it
+  const options = value && !GENDERS.includes(value) ? [...GENDERS, value] : GENDERS
+  return (
+    <select className={inputCls} value={value} onChange={(e) => onChange(e.target.value)}
+      aria-label={t("Gender")}>
+      <option value="">{t("Gender")}</option>
+      {options.map((g) => <option key={g} value={g}>{translate(g)}</option>)}
+    </select>
   )
 }
 

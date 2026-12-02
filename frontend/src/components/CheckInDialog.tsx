@@ -94,6 +94,10 @@ interface Flow {
     id_used_count: number
     address: string
     has_photo: boolean
+    gender: string | null
+    date_of_birth: string | null
+    /** age on this stay: typed at the desk, else from the date of birth */
+    age: number | null
   }
   vocabulary: { id_types: string[] }
   steps: Step[]
@@ -314,7 +318,9 @@ export default function CheckInDialog(props: {
   } | null>(null)
 
   // per-step drafts
-  const [details, setDetails] = useState({ phone: "", email: "", nationality: "", id_type: "", id_number: "" })
+  const [details, setDetails] = useState({
+    phone: "", email: "", nationality: "", id_type: "", id_number: "", age: "", gender: "",
+  })
   const [detailsDirty, setDetailsDirty] = useState(false)
   // what an ID scan read beyond the form's fields; saved with the details
   const [scanned, setScanned] = useState<IdRead | null>(null)
@@ -352,6 +358,8 @@ export default function CheckInDialog(props: {
         nationality: f.guest.nationality ?? "",
         id_type: f.guest.id_type ?? "",
         id_number: "",
+        age: f.guest.age != null ? String(f.guest.age) : "",
+        gender: f.guest.gender ?? "",
       })
       setPayer((f.records.billing_check as { payer?: string } | undefined)?.payer ?? f.billing.payer)
       setKeyCount(f.keys.count || Math.max(1, Math.min(f.reservation.adults || 1, 4)))
@@ -443,6 +451,11 @@ export default function CheckInDialog(props: {
 
   async function saveDetails() {
     if (!detailsDirty) return true
+    // an age is sent only when the desk changed it; one that just follows a
+    // scanned date of birth stays with the birthday on the profile
+    const shownAge = flow?.guest.age != null ? String(flow.guest.age) : ""
+    const ageChanged = details.age !== shownAge &&
+      !(scanned?.date_of_birth && scanned.age != null && String(scanned.age) === details.age)
     const f = await run<Flow>("kamra.checkin.save_guest_details", {
       phone: details.phone,
       email: details.email,
@@ -450,7 +463,8 @@ export default function CheckInDialog(props: {
       id_type: details.id_type || undefined,
       id_number: details.id_number || undefined,
       date_of_birth: scanned?.date_of_birth ?? undefined,
-      gender: scanned?.gender ?? undefined,
+      gender: details.gender || undefined,
+      age: ageChanged ? details.age : undefined,
       id_expiry_date: scanned?.id_expiry_date ?? undefined,
       address_line: scanned?.address || undefined,
       city: scanned?.city || undefined,
@@ -834,6 +848,12 @@ export default function CheckInDialog(props: {
                 guest={flow.guest.name}
                 guestName={flow.guest.full_name}
                 guestHasPhoto={flow.guest.has_photo}
+                mainAge={details.age}
+                mainGender={details.gender}
+                onMainChange={(patch) => {
+                  setDetails((d) => ({ ...d, ...patch }))
+                  setDetailsDirty(true)
+                }}
                 adults={flow.reservation.adults}
                 children={flow.reservation.children}
                 occupants={flow.ids.occupants}
@@ -845,6 +865,8 @@ export default function CheckInDialog(props: {
                     id_type: read.id_type || d.id_type,
                     id_number: read.id_number || d.id_number,
                     nationality: read.nationality ?? d.nationality,
+                    age: read.age != null ? String(read.age) : d.age,
+                    gender: read.gender || d.gender,
                   }))
                   setScanned(read)
                   setDetailsDirty(true)

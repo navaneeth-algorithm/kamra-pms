@@ -40,7 +40,7 @@ export default function PhoneInput(props: {
       <div
         dir="ltr"
         className={
-          "flex items-center gap-1.5 rounded-lg border bg-white pl-3.5 " +
+          "flex min-w-0 items-center rounded-lg border bg-white " +
           "focus-within:outline-2 focus-within:outline-offset-1 " +
           (invalid
             ? "border-rose-300 focus-within:outline-rose-500"
@@ -52,7 +52,9 @@ export default function PhoneInput(props: {
           aria-invalid={invalid && !dial}
           title={t("Country calling code")}
           autoComplete="tel-country-code"
-          className="w-24 shrink-0 bg-transparent py-2.5 text-base text-zinc-600 focus:outline-none"
+          // Content width only ("+91 ⌄", up to "+1868 ⌄"), so the number keeps
+          // the room; a thin divider separates the two.
+          className="w-[4.75rem] shrink-0 border-r border-zinc-200 bg-transparent py-2.5 pl-2.5 pr-1 text-base text-zinc-600 focus:outline-none"
           value={dial}
           onChange={(e) => {
             const nextDial = e.target.value
@@ -71,16 +73,13 @@ export default function PhoneInput(props: {
           autoComplete="tel-national"
           aria-label={t("Phone")}
           aria-invalid={invalid}
-          className="w-full min-w-0 bg-transparent py-2.5 pr-3.5 text-base focus:outline-none"
+          className="min-w-0 flex-1 bg-transparent py-2.5 pl-3 pr-3.5 text-base focus:outline-none"
           value={local}
           // Full international paste/autofill can change the selected code.
           // Keep all digits so an oversized number can be corrected, not truncated.
           onChange={(e) => changeNumber(e.target.value)}
           placeholder={props.placeholder ? t(props.placeholder) : dial === "91" ? "91488 69914" : t("Mobile number")}
         />
-        <span className="shrink-0 pr-3.5 text-xs tabular-nums text-zinc-400">
-          {local.length}/{max}
-        </span>
       </div>
       {invalid && (
         <p className="mt-1.5 text-xs text-rose-600">

@@ -1511,7 +1511,10 @@ export function BookingDialog(props: {
                   ))}
                 </div>
 
-                <div className={"grid grid-cols-2 gap-3 " + (dayUse ? "sm:grid-cols-4" : "sm:grid-cols-5")}>
+                {/* Six tracks: the dates take half the row each so "12/03/2026"
+                    stays readable, and the counts share the row below. */}
+                <div className="grid grid-cols-6 gap-3">
+                  <div className={"min-w-0 " + (dayUse ? "col-span-6 sm:col-span-2" : "col-span-3")}>
                   <Field label={t("Check-in")}>
                     <input
                       type="date"
@@ -1531,10 +1534,11 @@ export function BookingDialog(props: {
                       </p>
                     )}
                   </Field>
+                  </div>
                   {dayUse ? (
                     /* Two time inputs need two columns - a single cell overflows
                        into Adults and looks like a double text box. */
-                    <div className="col-span-2 min-w-0 sm:col-span-3">
+                    <div className="col-span-6 min-w-0 sm:col-span-4">
                       <Field label={t("Time slot")}>
                         <div className="flex min-w-0 items-center gap-1">
                           <input
@@ -1564,6 +1568,7 @@ export function BookingDialog(props: {
                     </div>
                   ) : (
                     <>
+                      <div className="col-span-3 min-w-0">
                       <Field label={t("Check-out")}>
                         <input
                           type="date"
@@ -1588,6 +1593,8 @@ export function BookingDialog(props: {
                           </p>
                         )}
                       </Field>
+                      </div>
+                      <div className="col-span-2 min-w-0">
                       <Field label={t("Nights")}>
                         <input
                           type="number"
@@ -1600,8 +1607,10 @@ export function BookingDialog(props: {
                           }}
                         />
                       </Field>
+                      </div>
                     </>
                   )}
+                  <div className={"min-w-0 " + (dayUse ? "col-span-3" : "col-span-2")}>
                   <Field label={t("Adults")}>
                     <input
                       type="number"
@@ -1617,6 +1626,8 @@ export function BookingDialog(props: {
                       }
                     />
                   </Field>
+                  </div>
+                  <div className={"min-w-0 " + (dayUse ? "col-span-3" : "col-span-2")}>
                   <Field label={t("Children")}>
                     <input
                       type="number"
@@ -1632,6 +1643,7 @@ export function BookingDialog(props: {
                       }
                     />
                   </Field>
+                  </div>
                 </div>
 
                 {!dayUse && !walkIn && (

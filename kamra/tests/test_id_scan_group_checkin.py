@@ -188,6 +188,23 @@ class IdScanTestCase(AuditTestCase):
 		self.assertEqual((g.id_number, g.gender, str(g.date_of_birth)),
 		                 ("L898902C3", "Female", "1974-08-12"))
 
+	def test_main_guest_age_is_kept_on_the_stay_not_as_a_birthday(self):
+		res = make_reservation(PROP_A, self.rt, TODAY, d(2))
+		frappe.db.set_value("Guest", res.guest, {"date_of_birth": None, "gender": ""})
+		self.assertIsNone(checkin.checkin_flow(res.name)["guest"]["age"])
+		flow = checkin.save_guest_details(res.name, age="34", gender="Male")
+		self.assertEqual((flow["guest"]["age"], flow["guest"]["gender"]), (34, "Male"))
+		self.assertEqual(frappe.db.get_value("Reservation", res.name, "guest_age"), 34)
+		self.assertIsNone(frappe.db.get_value("Guest", res.guest, "date_of_birth"))
+		# an empty age clears it
+		self.assertIsNone(checkin.save_guest_details(res.name, age="")["guest"]["age"])
+
+	def test_main_guest_age_comes_from_the_date_of_birth(self):
+		from frappe.utils import add_years, getdate
+		res = make_reservation(PROP_A, self.rt, TODAY, d(2))
+		frappe.db.set_value("Guest", res.guest, "date_of_birth", add_years(getdate(TODAY), -40))
+		self.assertEqual(checkin.checkin_flow(res.name)["guest"]["age"], 40)
+
 
 class GroupCheckInTestCase(AuditTestCase):
 	properties = (PROP_A,)

@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, Columns3, Download } fro
 import { Button } from "./button"
 import { t as translate, useUILanguage } from "../../lib/i18n"
 import { downloadCsv } from "../../lib/csv"
+import { SelectBox, SelectionActions, exportSelectedAction, useRowSelection, type BulkAction } from "./row-selection"
 
 export type Column<R> = {
   key: string
@@ -30,6 +31,10 @@ type Props<R> = {
   exportName?: string
   empty?: ReactNode
   pageSize?: number
+  /** Tick boxes on the rows, and "N selected · Actions" by the export. */
+  selectable?: boolean
+  /** More Actions entries after "Export selected"; read-only ones only. */
+  bulkActions?: BulkAction<R>[]
 }
 
 const PAGE_SIZES = [10, 25, 50, 100]
@@ -60,7 +65,8 @@ function raw<R>(c: Column<R>, row: R): string | number | null | undefined {
 /** A table every list in Kamra can share: centred headers, click a header
  *  to sort, choose the columns, export what is shown to CSV, and page
  *  through long lists. */
-export function DataTable<R>({ id, columns, rows, rowKey, onRowClick, exportName, empty, pageSize = 25 }: Props<R>) {
+export function DataTable<R>({ id, columns, rows, rowKey, onRowClick, exportName, empty, pageSize = 25,
+  selectable = false, bulkActions = [] }: Props<R>) {
   useUILanguage()
   const [hidden, setHidden] = useState<string[]>(
     () => load(id) ?? columns.filter((c) => c.hidden).map((c) => c.key))
@@ -87,16 +93,20 @@ export function DataTable<R>({ id, columns, rows, rowKey, onRowClick, exportName
   const pages = Math.max(1, Math.ceil(sorted.length / size))
   useEffect(() => { if (page > pages - 1) setPage(0) }, [page, pages])
   const view = sorted.slice(page * size, page * size + size)
+  // ticks follow the rows through sorting; a new list (another filter) keeps
+  // only the ticks of rows still in it, and changing page or page size clears them
+  const selection = useRowSelection<R>(sorted, rowKey, [id, page, size])
+  const headState = selection.state(view)
 
   const toggle = (key: string) => {
     const next = hidden.includes(key) ? hidden.filter((k) => k !== key) : [...hidden, key]
     setHidden(next)
     save(id, next)
   }
-  const exportCsv = () => {
+  const exportCsv = (list: R[] = sorted) => {
     // a column with no header (a checkbox, the row's buttons) is not data
     const cols = shown.filter((c) => c.label)
-    downloadCsv(exportName || id, cols.map((c) => c.label), sorted.map((r) => cols.map((c) => raw(c, r))))
+    downloadCsv(exportName || id, cols.map((c) => c.label), list.map((r) => cols.map((c) => raw(c, r))))
   }
   const alignCls = (c: Column<R>) =>
     c.align === "right" ? "text-right tabular-nums" : c.align === "center" ? "text-center" : "text-left"
@@ -104,6 +114,10 @@ export function DataTable<R>({ id, columns, rows, rowKey, onRowClick, exportName
   return (
     <div className="space-y-2">
       <div className="flex flex-wrap items-center justify-end gap-2">
+        {selectable ? (
+          <SelectionActions selected={selection.selected} onClear={selection.clear}
+            actions={[exportSelectedAction<R>(exportCsv), ...bulkActions]} />
+        ) : null}
         <div className="relative">
           <Button variant="outline" onClick={() => setPicking((v) => !v)} aria-expanded={picking}>
             <Columns3 className="size-4" />{translate("Columns")}
@@ -119,7 +133,7 @@ export function DataTable<R>({ id, columns, rows, rowKey, onRowClick, exportName
             </div>
           ) : null}
         </div>
-        <Button variant="outline" onClick={exportCsv} disabled={!rows.length}>
+        <Button variant="outline" onClick={() => exportCsv()} disabled={!rows.length}>
           <Download className="size-4" />{translate("Export CSV")}
         </Button>
       </div>
@@ -127,6 +141,12 @@ export function DataTable<R>({ id, columns, rows, rowKey, onRowClick, exportName
         <table className="w-full text-sm">
           <thead className="text-xs uppercase text-zinc-400">
             <tr>
+              {selectable ? (
+                <th className="w-9 px-2 py-2">
+                  <SelectBox checked={headState === "all"} indeterminate={headState === "some"}
+                    onChange={() => selection.toggleAll(view)} label={translate("Select all")} />
+                </th>
+              ) : null}
               {shown.map((c) => (
                 <th key={c.key} className="px-2 py-2 text-center font-medium">
                   {c.noSort || !c.label ? c.label : (
@@ -147,6 +167,12 @@ export function DataTable<R>({ id, columns, rows, rowKey, onRowClick, exportName
               <tr key={rowKey(r)}
                 className={`border-t border-zinc-100 align-top ${onRowClick ? "cursor-pointer hover:bg-zinc-50" : ""}`}
                 onClick={onRowClick ? () => onRowClick(r) : undefined}>
+                {selectable ? (
+                  <td className="px-2 py-2" onClick={(e) => e.stopPropagation()}>
+                    <SelectBox checked={selection.isSelected(r)} onChange={() => selection.toggle(r)}
+                      label={translate("Select {name}", { name: rowKey(r) })} />
+                  </td>
+                ) : null}
                 {shown.map((c) => (
                   <td key={c.key} className={`px-2 py-2 ${alignCls(c)}`}>
                     {c.render ? c.render(r) : String(raw(c, r) ?? "")}
@@ -155,7 +181,7 @@ export function DataTable<R>({ id, columns, rows, rowKey, onRowClick, exportName
               </tr>
             ))}
             {!rows.length ? (
-              <tr><td colSpan={shown.length || 1} className="py-8 text-center text-zinc-400">
+              <tr><td colSpan={shown.length + (selectable ? 1 : 0) || 1} className="py-8 text-center text-zinc-400">
                 {empty ?? translate("Nothing to show.")}</td></tr>
             ) : null}
           </tbody>

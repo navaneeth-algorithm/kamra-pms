@@ -32,6 +32,13 @@ import { useT, t as translate, useUILanguage } from "../lib/i18n"
 import { useAuth } from "../lib/auth"
 import { downloadCsv } from "../lib/csv"
 import { HK_BADGE } from "../lib/hkTone"
+import {
+  SelectBox,
+  SelectionActions,
+  exportSelectedAction,
+  useRowSelection,
+  type BulkAction,
+} from "./ui/row-selection"
 
 const BACKDATE_ROLES = ["Finance", "Hotel Admin", "System Manager", "Administrator"]
 
@@ -172,6 +179,9 @@ export interface ScreenConfig {
     reload: () => void
     onClose: () => void
   }>
+  /** Tick boxes on the rows, with "N selected" and an Actions menu in the
+   *  header (default on; false turns them off). */
+  selectable?: boolean
 }
 
 const inputCls =
@@ -444,6 +454,8 @@ const BADGE_TONES: Record<string, "green" | "sky" | "amber" | "rose" | "zinc"> =
   "In Progress": "sky", Done: "green",
 }
 
+const rowKeyOf = (r: Row) => String(r.name)
+
 const cellValue = (v: unknown, t: (s: string) => string = translate) =>
   typeof v === "number"
     ? fmtAmount(v)
@@ -456,10 +468,14 @@ const cellValue = (v: unknown, t: (s: string) => string = translate) =>
 export function ResourceScreen({
   config,
   headerAction,
+  bulkActions = [],
 }: {
   config: ScreenConfig
   /** Extra control rendered in the header next to New (e.g. a bulk import). */
   headerAction?: ReactNode
+  /** More entries for the Actions menu, after "Export selected". Read-only
+   *  ones only for now (see BulkAction). */
+  bulkActions?: BulkAction<Row>[]
 }) {
   const { t, lang } = useT()
   const { roles } = useAuth()
@@ -559,6 +575,12 @@ export function ResourceScreen({
 
   useEffect(load, [load])
 
+  const selectable = config.selectable !== false
+  const selection = useRowSelection<Row>(rows, rowKeyOf, [
+    config.doctype, debounced, filterVals, dateFrom, dateTo, page,
+  ])
+  const headState = selection.state(rows)
+
   // ?open=<name> - a link from another record opens that row's panel
   const [searchParams, setSearchParams] = useSearchParams()
   const openParam = searchParams.get("open")
@@ -596,6 +618,10 @@ export function ResourceScreen({
       orderBy: config.orderBy,
       limit: 2000,
     })
+    writeCsv(all)
+  }
+
+  function writeCsv(all: Row[]) {
     const cols = visibleCols
     downloadCsv(
       `${config.doctype.toLowerCase().replace(/ /g, "-")}-${new Date().toISOString().slice(0, 10)}`,
@@ -715,7 +741,59 @@ export function ResourceScreen({
           )}
         </div>
         <div className="flex max-w-full flex-none flex-wrap items-center gap-2">
+          {selectable && (
+            <SelectionActions
+              selected={selection.selected}
+              onClear={selection.clear}
+              actions={[exportSelectedAction<Row>(writeCsv), ...bulkActions]}
+            />
+          )}
           {headerAction}
+          <button
+            onClick={exportCsv}
+            title={t("Download the current view as CSV (Excel-ready)")}
+            aria-label={t("Export as CSV")}
+            className="flex items-center gap-1.5 rounded-lg border border-zinc-200 px-2.5 py-1.5 text-sm text-zinc-500 hover:bg-zinc-50 hover:text-zinc-700"
+          >
+            <Download className="size-4" aria-hidden />
+            {t("Export")}
+          </button>
+          <div className="relative">
+            <button
+              onClick={() => setColsOpen((o) => !o)}
+              title={t("Choose which columns this table shows")}
+              aria-label={t("Configure table columns")}
+              aria-expanded={colsOpen}
+              className="flex items-center gap-1.5 rounded-lg border border-zinc-200 px-2.5 py-1.5 text-sm text-zinc-500 hover:bg-zinc-50 hover:text-zinc-700"
+            >
+              <Columns3 className="size-4" aria-hidden />
+              {t("Columns")}
+            </button>
+            {colsOpen && (
+              <div className="absolute end-0 z-30 mt-1 w-56 rounded-xl border border-zinc-200 bg-white p-2 shadow-xl">
+                {config.columns.map((c) => (
+                  <label
+                    key={c.field}
+                    className="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-zinc-50"
+                  >
+                    <input
+                      type="checkbox"
+                      className="size-4 accent-brand-600"
+                      checked={!hiddenCols.has(c.field)}
+                      onChange={() => toggleCol(c.field)}
+                    />
+                    {t(c.label)}
+                  </label>
+                ))}
+                <button
+                  className="mt-1 w-full rounded-lg px-2 py-1 text-left text-xs text-zinc-400 hover:text-zinc-600"
+                  onClick={() => setColsOpen(false)}
+                >
+                  {t("Done")}
+                </button>
+              </div>
+            )}
+          </div>
           {config.allowCreate !== false && (
             <Button onClick={() => openEdit("new")}>
               <Plus className="size-4" aria-hidden />
@@ -730,7 +808,7 @@ export function ResourceScreen({
             {translate(error)}
           </div>
         )}
-        <div className="mb-4 flex flex-wrap items-center gap-2">
+        <div className="mb-4 flex flex-wrap items-center gap-2 empty:hidden">
             {config.searchFields?.length ? (
               <div className="relative">
                 <Search className="pointer-events-none absolute left-2.5 top-2 size-4 text-zinc-400" />
@@ -798,55 +876,21 @@ export function ResourceScreen({
                 )}
               </div>
             )}
-            <div className="relative ml-auto flex items-center gap-2">
-              <button
-                onClick={exportCsv}
-                title={t("Download the current view as CSV (Excel-ready)")}
-                aria-label={t("Export as CSV")}
-                className="flex items-center gap-1.5 rounded-lg border border-zinc-200 px-2.5 py-1.5 text-sm text-zinc-500 hover:bg-zinc-50 hover:text-zinc-700"
-              >
-                <Download className="size-4" aria-hidden />
-                {t("Export")}
-              </button>
-              <button
-                onClick={() => setColsOpen((o) => !o)}
-                title={t("Choose which columns this table shows")}
-                aria-label={t("Configure table columns")}
-                className="flex items-center gap-1.5 rounded-lg border border-zinc-200 px-2.5 py-1.5 text-sm text-zinc-500 hover:bg-zinc-50 hover:text-zinc-700"
-              >
-                <Columns3 className="size-4" aria-hidden />
-                {t("Columns")}
-              </button>
-              {colsOpen && (
-                <div className="absolute right-0 z-30 mt-1 w-56 rounded-xl border border-zinc-200 bg-white p-2 shadow-xl">
-                  {config.columns.map((c) => (
-                    <label
-                      key={c.field}
-                      className="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-zinc-50"
-                    >
-                      <input
-                        type="checkbox"
-                        className="size-4 accent-brand-600"
-                        checked={!hiddenCols.has(c.field)}
-                        onChange={() => toggleCol(c.field)}
-                      />
-                      {t(c.label)}
-                    </label>
-                  ))}
-                  <button
-                    className="mt-1 w-full rounded-lg px-2 py-1 text-left text-xs text-zinc-400 hover:text-zinc-600"
-                    onClick={() => setColsOpen(false)}
-                  >
-                    {t("Done")}
-                  </button>
-                </div>
-              )}
-            </div>
           </div>
         <div className="overflow-x-auto">
           <table className="w-full table-fixed text-sm">
             <thead>
               <tr className="border-b border-zinc-200 text-left text-xs font-medium uppercase tracking-wider text-zinc-500">
+                {selectable && (
+                  <th className="w-9 py-2 pr-2">
+                    <SelectBox
+                      checked={headState === "all"}
+                      indeterminate={headState === "some"}
+                      onChange={() => selection.toggleAll(rows)}
+                      label={t("Select all")}
+                    />
+                  </th>
+                )}
                 {visibleCols.map((c, i) => (
                   <th
                     key={c.field}
@@ -866,6 +910,17 @@ export function ResourceScreen({
                   className="cursor-pointer hover:bg-zinc-50"
                   onClick={() => openEdit(row)}
                 >
+                  {selectable && (
+                    <td className="py-2.5 pr-2" onClick={(e) => e.stopPropagation()}>
+                      <SelectBox
+                        checked={selection.isSelected(row)}
+                        onChange={() => selection.toggle(row)}
+                        label={t("Select {name}", {
+                          name: String(row[config.columns[0]?.field] ?? row.name),
+                        })}
+                      />
+                    </td>
+                  )}
                   {visibleCols.map((c) => (
                     <td
                       key={c.field}
@@ -896,7 +951,7 @@ export function ResourceScreen({
               {rows.length === 0 && (
                 <tr>
                   <td
-                    colSpan={config.columns.length}
+                    colSpan={visibleCols.length + (selectable ? 1 : 0)}
                     className="py-6 text-center text-sm text-zinc-400"
                   >
                     {t("Nothing here yet.")}

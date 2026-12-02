@@ -330,7 +330,7 @@ function AccountList() {
         ) : null}
         <CardContent>
           {!rows ? <p className="py-8 text-center text-sm text-zinc-400">{translate("Loading…")}</p> : (
-          <DataTable<AccountRow>
+          <DataTable<AccountRow> selectable
             id="receivables.accounts.v2" exportName="receivables" rows={shown} rowKey={(r) => r.name}
             onRowClick={(r) => navigate(`/receivables/${encodeURIComponent(r.name)}`)}
             empty={rows.length ? translate("No account matches.") : translate("No company accounts yet. Open one, or check out a stay billed to a company on credit.")}
@@ -542,7 +542,7 @@ function AccountPage({ account }: { account: string }) {
       {tab === "open" || tab === "bills" ? (
       <Card>
         <CardContent className="pt-4">
-          <DataTable<OpenItem>
+          <DataTable<OpenItem> selectable
             id="receivables.invoices" exportName={`${tab === "open" ? "open-bills" : "bills"}-${acc.company}`}
             rows={(tab === "open" ? acc.open_items : (acc.bills ?? acc.open_items)).slice().reverse()} rowKey={(it) => it.folio}
             onRowClick={(it) => setSheet({ view: it.folio })}
@@ -655,7 +655,7 @@ function AccountPage({ account }: { account: string }) {
       {tab === "history" ? (
         <Card>
           <CardContent className="pt-4">
-            <DataTable<HistoryRow>
+            <DataTable<HistoryRow> selectable
               id="receivables.history" exportName={`account-history-${acc.company}`}
               rows={history.slice().reverse()} rowKey={(h) => h.name}
               empty={translate("Nothing on the account yet.")}

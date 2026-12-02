@@ -6,6 +6,12 @@ import { Badge } from "../components/ui/badge"
 import { cur, fmtAmount } from "../lib/money"
 import { useT } from "../lib/i18n"
 import {
+  SelectBox,
+  SelectionActions,
+  exportSelectedAction,
+  useRowSelection,
+} from "../components/ui/row-selection"
+import {
   Card,
   CardContent,
   CardHeader,
@@ -40,6 +46,8 @@ const COLUMNS = [
   { id: "last_stay", label: "Last stay", csv: (g: GuestRow) => g.last_stay ?? "" },
 ] as const
 type ColId = (typeof COLUMNS)[number]["id"]
+
+const guestKey = (g: GuestRow) => g.name
 
 // ponytail: per browser, like ResourceScreen's columns; move to Frappe user settings if desks share PCs
 const COLS_KEY = "kamra:cols:Guest"
@@ -87,12 +95,14 @@ export default function Guests() {
   }, [search])
 
   const visible = rows.slice(page * PAGE, page * PAGE + PAGE)
+  const selection = useRowSelection<GuestRow>(rows, guestKey, [search, page])
+  const headState = selection.state(visible)
 
-  function exportCsv() {
+  function exportCsv(list: GuestRow[]) {
     const esc = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`
     const csv = [
       shown.map((c) => esc(t(c.label))).join(","),
-      ...rows.map((g) => shown.map((c) => esc(c.csv(g))).join(",")),
+      ...list.map((g) => shown.map((c) => esc(c.csv(g))).join(",")),
     ].join("\n")
     const a = document.createElement("a")
     a.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" }))
@@ -110,9 +120,14 @@ export default function Guests() {
             {t("Every guest, their stays and lifetime value. Click for the full journey.")}
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-end gap-2">
+        <SelectionActions
+          selected={selection.selected}
+          onClear={selection.clear}
+          actions={[exportSelectedAction<GuestRow>(exportCsv)]}
+        />
         <button
-          onClick={exportCsv}
+          onClick={() => exportCsv(rows)}
           disabled={rows.length === 0}
           title={t("Download the current view as CSV (Excel-ready)")}
           className="flex items-center gap-1.5 rounded-lg border border-zinc-200 px-2.5 py-1.5 text-sm text-zinc-500 hover:bg-zinc-50 hover:text-zinc-700 disabled:opacity-50"
@@ -174,6 +189,14 @@ export default function Guests() {
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-zinc-200 text-left text-xs font-medium uppercase tracking-wider text-zinc-500">
+                <th className="w-9 py-2 pr-2">
+                  <SelectBox
+                    checked={headState === "all"}
+                    indeterminate={headState === "some"}
+                    onChange={() => selection.toggleAll(visible)}
+                    label={t("Select all")}
+                  />
+                </th>
                 {shown.map((c) => (
                   <th key={c.id} className="py-2 pr-4">
                     {c.id === "lifetime_value" ? t("Lifetime {cur}", { cur: cur() }) : t(c.label)}
@@ -188,6 +211,13 @@ export default function Guests() {
                   className="cursor-pointer hover:bg-zinc-50"
                   onClick={() => navigate(`/guests/${encodeURIComponent(g.name)}`)}
                 >
+                  <td className="py-2.5 pr-2" onClick={(e) => e.stopPropagation()}>
+                    <SelectBox
+                      checked={selection.isSelected(g)}
+                      onChange={() => selection.toggle(g)}
+                      label={t("Select {name}", { name: g.full_name })}
+                    />
+                  </td>
                   {on("full_name") && <td className="py-2.5 pr-4">
                     <span className="font-medium">{g.full_name}</span>
                     {Boolean(g.vip) && (
@@ -219,7 +249,7 @@ export default function Guests() {
               {rows.length === 0 && (
                 <tr>
                   <td
-                    colSpan={shown.length}
+                    colSpan={shown.length + 1}
                     className="py-6 text-center text-sm text-zinc-400"
                   >
                     {t("No guests found.")}

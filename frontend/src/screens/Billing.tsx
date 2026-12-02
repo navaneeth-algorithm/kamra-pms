@@ -156,7 +156,7 @@ export default function Billing() {
             </div>
           </CardHeader>
           <CardContent>
-            <DataTable<GuestOwing>
+            <DataTable<GuestOwing> selectable
               id="billing.guests_owing" exportName="guests-left-owing" rows={owing} rowKey={(g) => g.folio}
               onRowClick={(g) => navigate(`/billing/${encodeURIComponent(g.folio)}`)}
               columns={[

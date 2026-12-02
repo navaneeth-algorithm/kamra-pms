@@ -264,7 +264,7 @@ export default function Ledgers() {
                   {translate("Showing the {n} biggest balances. The ledger total above includes every folio.", { n: detail.length })}
                 </p>
               ) : null}
-              <DataTable<DetailRow>
+              <DataTable<DetailRow> selectable
                 id={`ledgers.detail.${open}`} exportName={`${open.toLowerCase()}-ledger-${date}`}
                 rows={detail} rowKey={(r) => r.folio} empty={translate("Nothing on this ledger.")}
                 columns={[
@@ -295,7 +295,7 @@ export default function Ledgers() {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <DataTable<JournalRow>
+          <DataTable<JournalRow> selectable
             id="ledgers.journal" exportName={`journal-${from}-to-${date}`}
             rows={journal} rowKey={(r) => r.transaction_code}
             empty={translate("No postings in these dates.")}

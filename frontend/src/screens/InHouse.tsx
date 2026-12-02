@@ -14,6 +14,13 @@ import { shiftDate } from "../lib/stay"
 import { cur, fmtAmount } from "../lib/money"
 import { serverError } from "../lib/resource"
 import { useT, t as translate, uiDateLocale } from "../lib/i18n"
+import { downloadCsv } from "../lib/csv"
+import {
+  SelectBox,
+  SelectionActions,
+  exportSelectedAction,
+  useRowSelection,
+} from "../components/ui/row-selection"
 
 /** Everyone at the property on a day, in one place: who is due in, who is
  *  in house and who is due out, each with the desk's actions. */
@@ -24,6 +31,8 @@ const TABS: { id: Tab; label: string; icon: typeof LogIn }[] = [
   { id: "in-house", label: "In house", icon: Users },
   { id: "departures", label: "Departures", icon: LogOut },
 ]
+
+const resKey = (r: ReservationRow) => r.name
 
 const iso = (d: Date) => {
   const z = new Date(d.getTime() - d.getTimezoneOffset() * 60000)
@@ -108,6 +117,22 @@ export default function InHouse() {
     departures: snap?.departures ?? [],
   }
   const shown = rows[tab]
+  const selection = useRowSelection<ReservationRow>(shown, resKey, [tab, date, until])
+  const headState = selection.state(shown)
+
+  // the ticked guests as CSV: what the list shows, one column per fact
+  function exportRows(list: ReservationRow[]) {
+    downloadCsv(
+      `${tab}-${date}`,
+      [t("Reservation"), t("Guest"), t("Room"), t("Check-in"), t("Check-out"), t("Nights"),
+        t("Adults"), t("Children"), t("Source"), t("Due")],
+      list.map((r) => [
+        r.name, r.guest_name, r.room ? r.room.split("-").pop() : "", r.check_in_date, r.check_out_date,
+        r.nights, r.adults, r.children ?? 0, r.source === "OTA" ? r.channel || "OTA" : r.source,
+        Number(r.balance_due ?? 0),
+      ]),
+    )
+  }
 
   async function openFolio(name: string) {
     try {
@@ -164,6 +189,12 @@ export default function InHouse() {
           <h1 className="text-xl font-semibold text-zinc-900">{t("In House")}</h1>
           <p className="text-xs text-zinc-500">{t("Arrivals, guests in house and departures, in one list.")}</p>
         </div>
+        <div className="flex flex-wrap items-center justify-end gap-2">
+        <SelectionActions
+          selected={selection.selected}
+          onClear={selection.clear}
+          actions={[exportSelectedAction<ReservationRow>(exportRows)]}
+        />
         <div className="flex items-center gap-1 rounded-lg border border-zinc-200 bg-white p-0.5 text-sm">
           <button
             aria-label={t("Previous day")}
@@ -194,6 +225,7 @@ export default function InHouse() {
                 onChange={(e) => setQuery({ until: e.target.value })} />
             </label>
           )}
+        </div>
         </div>
       </div>
 
@@ -245,6 +277,13 @@ export default function InHouse() {
                 className="flex cursor-pointer items-center gap-3 px-4 py-3 hover:bg-zinc-50"
                 onClick={() => navigate(`/grc/${encodeURIComponent(row.name)}`)}
               >
+                <span className="-m-2 flex p-2" onClick={(e) => e.stopPropagation()}>
+                  <SelectBox
+                    checked={selection.isSelected(row)}
+                    onChange={() => selection.toggle(row)}
+                    label={t("Select {name}", { name: row.guest_name })}
+                  />
+                </span>
                 <Avatar name={row.guest_name} />
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-sm font-medium text-zinc-900">{row.guest_name}</div>
@@ -269,6 +308,14 @@ export default function InHouse() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-zinc-100 text-start text-xs font-medium uppercase tracking-wider text-zinc-400">
+                  <th className="w-9 py-2.5 ps-4">
+                    <SelectBox
+                      checked={headState === "all"}
+                      indeterminate={headState === "some"}
+                      onChange={() => selection.toggleAll(shown)}
+                      label={t("Select all")}
+                    />
+                  </th>
                   <th className="px-4 py-2.5">{t("Guest")}</th>
                   <th className="px-3 py-2.5">{t("Room")}</th>
                   <th className="hidden px-3 py-2.5 sm:table-cell">{t("Stay")}</th>
@@ -284,6 +331,13 @@ export default function InHouse() {
                     className="cursor-pointer hover:bg-zinc-50"
                     onClick={() => navigate(`/grc/${encodeURIComponent(row.name)}`)}
                   >
+                    <td className="py-2.5 ps-4" onClick={(e) => e.stopPropagation()}>
+                      <SelectBox
+                        checked={selection.isSelected(row)}
+                        onChange={() => selection.toggle(row)}
+                        label={t("Select {name}", { name: row.guest_name })}
+                      />
+                    </td>
                     <td className="px-4 py-2.5">
                       <div className="flex items-center gap-2.5">
                         <Avatar name={row.guest_name} />

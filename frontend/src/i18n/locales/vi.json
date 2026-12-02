@@ -7157,5 +7157,12 @@
   "AI access (MCP)": "Quyền truy cập AI (MCP)",
   "Properties in India keep their accounts in INR.": "Cơ sở lưu trú tại Ấn Độ ghi sổ sách bằng INR.",
   "Focus mode": "Chế độ tập trung",
-  "Show only the pages used every day": "Chỉ hiện các trang dùng hằng ngày"
+  "Show only the pages used every day": "Chỉ hiện các trang dùng hằng ngày",
+  "this guest": "khách này",
+  "Remove {name}": "Xóa {name}",
+  "Remove {name}?": "Xóa {name}?",
+  "Remove {name}? The booking goes from {from} to {to}. Charges for extra guests are recalculated.": "Xóa {name}? Đặt phòng đổi từ {from} thành {to}. Phí khách thêm sẽ được tính lại.",
+  "Remove {name}? Is this guest an adult or a child? Charges for extra guests are recalculated.": "Xóa {name}? Khách này là người lớn hay trẻ em? Phí khách thêm sẽ được tính lại.",
+  "Adult": "Người lớn",
+  "Child": "Trẻ em"
 }

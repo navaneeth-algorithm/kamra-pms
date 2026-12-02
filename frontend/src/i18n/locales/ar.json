@@ -7157,5 +7157,12 @@
   "AI access (MCP)": "وصول الذكاء الاصطناعي (MCP)",
   "Properties in India keep their accounts in INR.": "تحتفظ المنشآت في الهند بحساباتها بالروبية الهندية (INR).",
   "Focus mode": "وضع التركيز",
-  "Show only the pages used every day": "عرض الصفحات المستخدمة يوميًا فقط"
+  "Show only the pages used every day": "عرض الصفحات المستخدمة يوميًا فقط",
+  "this guest": "هذا الضيف",
+  "Remove {name}": "إزالة {name}",
+  "Remove {name}?": "إزالة {name}؟",
+  "Remove {name}? The booking goes from {from} to {to}. Charges for extra guests are recalculated.": "إزالة {name}؟ يتغير الحجز من {from} إلى {to}. تُعاد حساب رسوم الضيوف الإضافيين.",
+  "Remove {name}? Is this guest an adult or a child? Charges for extra guests are recalculated.": "إزالة {name}؟ هل هذا الضيف بالغ أم طفل؟ تُعاد حساب رسوم الضيوف الإضافيين.",
+  "Adult": "بالغ",
+  "Child": "طفل"
 }

@@ -7157,5 +7157,12 @@
   "AI access (MCP)": "AI 访问（MCP）",
   "Properties in India keep their accounts in INR.": "印度的物业以 INR（印度卢比）记账。",
   "Focus mode": "专注模式",
-  "Show only the pages used every day": "只显示每天使用的页面"
+  "Show only the pages used every day": "只显示每天使用的页面",
+  "this guest": "这位客人",
+  "Remove {name}": "移除 {name}",
+  "Remove {name}?": "移除 {name}？",
+  "Remove {name}? The booking goes from {from} to {to}. Charges for extra guests are recalculated.": "移除 {name}？预订将从 {from} 改为 {to}。加人费用将重新计算。",
+  "Remove {name}? Is this guest an adult or a child? Charges for extra guests are recalculated.": "移除 {name}？这位客人是成人还是儿童？加人费用将重新计算。",
+  "Adult": "成人",
+  "Child": "儿童"
 }

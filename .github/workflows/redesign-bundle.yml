@@ -1,0 +1,88 @@
+name: Redesign frontend bundle
+
+# On the inbenne/redesign line, feature branches do NOT commit the built
+# frontend (kamra/public/frontend). Its file names change on every build, so
+# committing it on each branch made every open pull request conflict as soon
+# as another one merged.
+#
+# Instead:
+#   - pull requests into inbenne/redesign must leave kamra/public/frontend
+#     alone (the "bundle-untouched" job below fails otherwise); CI still
+#     builds the frontend on every PR, so a broken build is still caught;
+#   - after each merge, the "rebuild" job builds the frontend once and commits
+#     the result to inbenne/redesign, so the branch always carries a bundle
+#     that matches its source (plain `bench get-app` installs keep working).
+#
+# Frappe Cloud is unaffected either way: it runs `yarn build` (package.json at
+# the repo root) on every deploy and serves that fresh build.
+
+on:
+  pull_request:
+    branches: [inbenne/redesign]
+  push:
+    branches: [inbenne/redesign]
+  workflow_dispatch:
+
+concurrency:
+  group: redesign-bundle-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  bundle-untouched:
+    name: PR leaves the built frontend alone
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fail if kamra/public/frontend changed
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          changed=$(git diff --name-only "$BASE...$HEAD" -- kamra/public/frontend)
+          if [ -n "$changed" ]; then
+            echo "::error::This PR changes the built frontend (kamra/public/frontend)."
+            echo "It is rebuilt automatically after merge. Undo it with:"
+            echo "  git checkout origin/inbenne/redesign -- kamra/public/frontend && git commit -m 'chore: drop built frontend'"
+            echo "$changed" | head -20
+            exit 1
+          fi
+
+  rebuild:
+    name: Rebuild and commit the frontend bundle
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      - name: Build
+        run: |
+          rm -rf kamra/public/frontend
+          npm run build
+        working-directory: frontend
+      - name: Verify production serve base
+        run: grep -q "/assets/kamra/frontend/assets/" kamra/public/frontend/index.html
+      - name: Commit if the bundle changed
+        run: |
+          git add -A kamra/public/frontend
+          if git diff --cached --quiet; then
+            echo "Bundle already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(frontend): rebuild bundle for ${GITHUB_SHA::8}"
+          git push origin HEAD:inbenne/redesign

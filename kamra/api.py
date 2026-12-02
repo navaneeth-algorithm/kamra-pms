@@ -2433,6 +2433,71 @@ def update_occupants(reservation: str, occupants):
 	            for o in doc.occupants]}
 
 
+@frappe.whitelist(methods=["POST"])
+@require_perm("Reservation", "handle_stays")
+def remove_occupant(reservation: str, row: str | None = None,
+                    as_child: int | None = None, lower_count: int = 1):
+	"""Take a guest off the stay at the desk: their register row (with its ID
+	scan and photo) goes, and the booking counts one guest fewer, so the
+	stay is priced again by the usual save (extra-guest charges included).
+
+	The guest's age says adult or child, by the country's adult age; with no
+	age on the row (or no row: a card the desk never filled), `as_child`
+	says. Adults never go below 1: the main guest stays. The count falls
+	where the guest was counted, else the other way (a child booked as an
+	adult). lower_count=0 removes a guest the booking never counted (one
+	added beyond its party) without touching the count."""
+	doc = frappe.get_doc("Reservation", reservation)
+	from kamra.crs import assert_property_access
+	assert_property_access(doc.property)
+	if doc.status not in ("Confirmed", "Checked In"):
+		frappe.throw(_("Only active reservations can be amended."))
+	from kamra.localization import is_minor, pack_for
+	occ = None
+	if row:
+		occ = next((o for o in doc.get("occupants") or [] if o.name == row), None)
+		if not occ:
+			frappe.throw(_("The guest list changed since you opened it. Reload and save again."))
+	age = occ.age if occ and cint(occ.age) else None
+	if age is not None:
+		child = is_minor(pack_for(doc.property), age)
+	elif as_child is not None and str(as_child) != "":
+		child = bool(cint(as_child))
+	elif cint(lower_count):
+		frappe.throw(_("Say whether this guest is an adult or a child."))
+	else:
+		child = False
+	before = (cint(doc.adults), cint(doc.children))
+	if cint(lower_count):
+		adults, children = before
+		if child and children > 0:
+			children -= 1
+		elif adults > 1:
+			adults -= 1
+		elif children > 0:
+			children -= 1
+		doc.adults, doc.children = adults, children
+		if cint(doc.get("infants")) > children:
+			doc.infants = children
+	files = [occ.get("id_file"), occ.get("photo")] if occ else []
+	if occ:
+		doc.set("occupants", [o for o in doc.occupants if o.name != occ.name])
+	doc.save()
+	kept = {o.get("id_file") for o in doc.occupants} | {o.get("photo") for o in doc.occupants}
+	stale = {url for url in files if url and url not in kept}
+	if stale:
+		from kamra.privacy import _delete_files
+		for url in stale:
+			_delete_files("Reservation", reservation, url=url)
+	from kamra.savings import log_action
+	log_action("remove_occupant", "Reservation", doc.name, doc.property,
+	           rationale=f"Removed {'a child' if child else 'an adult'}; guests "
+	                     f"{before[0]}+{before[1]} → {cint(doc.adults)}+{cint(doc.children)}")
+	return {"reservation": doc.name, "adults": cint(doc.adults),
+	        "children": cint(doc.children),
+	        "amount_after_tax": doc.amount_after_tax}
+
+
 def _dt(v) -> str | None:
 	return str(v)[:19] if v else None
 

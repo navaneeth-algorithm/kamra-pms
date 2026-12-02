@@ -175,6 +175,41 @@ class IdScanTestCase(AuditTestCase):
 		with self.assertRaisesRegex(frappe.ValidationError, "photo"):
 			api.upload_occupant_id(res.name, row["row"], _png(), kind="photo")
 
+	def test_removing_a_guest_lowers_the_count_and_the_price(self):
+		rt = make_room_type(PROP_A, "XTR", base_price=1000, base_occupancy=2,
+		                    adults_capacity=3, children_capacity=1, extra_adult_price=500)
+		res = make_reservation(PROP_A, rt, TODAY, d(2), adults=3, children=1, auto_price=1)
+		rows = api.update_occupants(res.name, [
+			{"full_name": "UT Ramya", "age": 30},
+			{"full_name": "UT Kid", "age": 8},
+			{"full_name": "UT Nobody"}])["rows"]
+		before = float(frappe.db.get_value("Reservation", res.name, "amount_after_tax"))
+		out = api.remove_occupant(res.name, rows[0]["row"])
+		self.assertEqual((out["adults"], out["children"]), (2, 1))
+		self.assertLess(float(out["amount_after_tax"]), before)
+		names = [o.full_name for o in frappe.get_doc("Reservation", res.name).occupants]
+		self.assertEqual(names, ["UT Kid", "UT Nobody"])
+		# the age says child
+		out = api.remove_occupant(res.name, rows[1]["row"])
+		self.assertEqual((out["adults"], out["children"]), (2, 0))
+		# no age: the desk has to say which
+		with self.assertRaises(frappe.ValidationError):
+			api.remove_occupant(res.name, rows[2]["row"])
+		out = api.remove_occupant(res.name, rows[2]["row"], as_child=0)
+		self.assertEqual((out["adults"], out["children"]), (1, 0))
+		# the main guest always stays: adults never go below 1
+		out = api.remove_occupant(res.name, None, as_child=0)
+		self.assertEqual((out["adults"], out["children"]), (1, 0))
+
+	def test_removing_an_extra_guest_keeps_the_count(self):
+		res = make_reservation(PROP_A, self.rt, TODAY, d(2))
+		row = api.update_occupants(res.name, [
+			{"full_name": "UT Second", "age": 30},
+			{"full_name": "UT Extra"}])["rows"][1]
+		out = api.remove_occupant(res.name, row["row"], lower_count=0)
+		self.assertEqual((out["adults"], out["children"]), (2, 0))
+		self.assertEqual(len(frappe.get_doc("Reservation", res.name).occupants), 1)
+
 	def test_scan_fills_the_main_guest(self):
 		res = make_reservation(PROP_A, self.rt, TODAY, d(2))
 		read = id_scan.read(PROP_A, TD3)
@@ -187,6 +222,23 @@ class IdScanTestCase(AuditTestCase):
 		                        ["id_number", "gender", "date_of_birth"], as_dict=True)
 		self.assertEqual((g.id_number, g.gender, str(g.date_of_birth)),
 		                 ("L898902C3", "Female", "1974-08-12"))
+
+	def test_main_guest_age_is_kept_on_the_stay_not_as_a_birthday(self):
+		res = make_reservation(PROP_A, self.rt, TODAY, d(2))
+		frappe.db.set_value("Guest", res.guest, {"date_of_birth": None, "gender": ""})
+		self.assertIsNone(checkin.checkin_flow(res.name)["guest"]["age"])
+		flow = checkin.save_guest_details(res.name, age="34", gender="Male")
+		self.assertEqual((flow["guest"]["age"], flow["guest"]["gender"]), (34, "Male"))
+		self.assertEqual(frappe.db.get_value("Reservation", res.name, "guest_age"), 34)
+		self.assertIsNone(frappe.db.get_value("Guest", res.guest, "date_of_birth"))
+		# an empty age clears it
+		self.assertIsNone(checkin.save_guest_details(res.name, age="")["guest"]["age"])
+
+	def test_main_guest_age_comes_from_the_date_of_birth(self):
+		from frappe.utils import add_years, getdate
+		res = make_reservation(PROP_A, self.rt, TODAY, d(2))
+		frappe.db.set_value("Guest", res.guest, "date_of_birth", add_years(getdate(TODAY), -40))
+		self.assertEqual(checkin.checkin_flow(res.name)["guest"]["age"], 40)
 
 
 class GroupCheckInTestCase(AuditTestCase):

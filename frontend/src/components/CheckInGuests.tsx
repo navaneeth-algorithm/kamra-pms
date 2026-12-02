@@ -7,7 +7,7 @@
     and age only, unless the country's register needs their ID. */
 
 import { useState } from "react"
-import { Camera, Check, IdCard, Loader2, ScanLine, UserRound } from "lucide-react"
+import { Camera, Check, IdCard, Loader2, ScanLine, Trash2, UserRound } from "lucide-react"
 import { call } from "../lib/api"
 import { serverError } from "../lib/resource"
 import { useLocale } from "../lib/money"
@@ -43,6 +43,8 @@ interface Draft {
   has_id: boolean
   has_photo: boolean
   stated: number | null
+  /** a card the desk added with "Add a guest", beyond the booking's party */
+  added?: boolean
 }
 
 const draft = (o?: GuestOccupant): Draft => ({
@@ -65,11 +67,15 @@ const inputCls =
 type Shot = { who: "main" } | { who: number; kind: "id" | "photo" }
 
 export default function CheckInGuests({ reservation, guest, guestName, guestHasPhoto,
-  adults, children, occupants, idTypes, onChanged, onMainRead: fillMain }: {
+  mainAge, mainGender, onMainChange, adults, children, occupants, idTypes, onChanged, onMainRead: fillMain }: {
   reservation: string
   guest: string | null
   guestName: string
   guestHasPhoto: boolean
+  /** the main guest's age and gender; they save with the details form */
+  mainAge: string
+  mainGender: string
+  onMainChange: (patch: { age?: string; gender?: string }) => void
   adults: number
   children: number
   occupants: GuestOccupant[]
@@ -78,7 +84,7 @@ export default function CheckInGuests({ reservation, guest, guestName, guestHasP
   /** a scan of the main guest's ID fills the details form; it saves with it */
   onMainRead: (r: IdRead) => void
 }) {
-  const { t } = useT()
+  const { t, tn } = useT()
   const loc = useLocale()
   const others = Math.max(occupants.length, (adults || 1) + (children || 0) - 1)
   const [rows, setRows] = useState<Draft[]>(() =>
@@ -89,6 +95,10 @@ export default function CheckInGuests({ reservation, guest, guestName, guestHasP
   const [scanning, setScanning] = useState<"main" | number | null>(null)
   const [mainRead, setMainRead] = useState<IdRead | null>(null)
   const [shot, setShot] = useState<Shot | null>(null)
+  // the card whose removal the desk is confirming
+  const [removing, setRemoving] = useState<number | null>(null)
+  // cards the booking counts (everyone but the main guest); later ones are extras
+  const counted = Math.max(0, (adults || 1) + (children || 0) - 1)
 
   const minor = (d: Draft) => d.age !== "" && Number(d.age) < loc.adult_age
   const noId = (d: Draft) => minor(d) && loc.minor_ids !== "all" &&
@@ -146,6 +156,99 @@ export default function CheckInGuests({ reservation, guest, guestName, guestHasP
     })
   }
 
+  const party = (a: number, c: number) =>
+    c ? `${tn(a, "{n} adult", "{n} adults")} + ${tn(c, "{n} child", "{n} children")}`
+      : tn(a, "{n} adult", "{n} adults")
+
+  /** The booking's count after taking off one guest, as the server does it:
+   *  where they were counted, else the other way; never below 1 adult. */
+  function lowered(child: boolean): [number, number] {
+    let a = adults || 1, c = children || 0
+    if (child && c > 0) c -= 1
+    else if (a > 1) a -= 1
+    else if (c > 0) c -= 1
+    return [a, c]
+  }
+
+  const blank = (d: Draft) => !d.full_name.trim() && !d.age && !d.gender && !d.nationality &&
+    !d.id_type && !d.id_number && !d.has_id && !d.has_photo
+
+  function askRemove(i: number) {
+    const d = rows[i]
+    // an empty card the desk added and never saved just goes
+    if (d.added && !d.row && blank(d)) {
+      setRows((r) => r.filter((_, j) => j !== i))
+      if (scanning === i) setScanning(null)
+      return
+    }
+    setRemoving(i)
+  }
+
+  async function remove(i: number, child: boolean | null, lower: boolean) {
+    await busyDo(async () => {
+      let row = rows[i].row
+      // keep what was typed on the other cards: the reload after this
+      // rebuilds them from the server
+      if (dirty) row = (await save())[i] ?? row
+      if (row || lower) {
+        await call("kamra.api.remove_occupant", {
+          reservation, row: row ?? undefined,
+          as_child: child == null ? undefined : child ? 1 : 0,
+          lower_count: lower ? 1 : 0,
+        })
+      }
+      setRows((r) => r.filter((_, j) => j !== i))
+      setRemoving(null)
+      setScanning(null)
+      onChanged()
+    })
+  }
+
+  function confirmRemove(i: number, d: Draft) {
+    const name = d.full_name.trim() || t("this guest")
+    const extra = i >= counted
+    const kind = d.age === "" ? null : minor(d)
+    const next = kind == null ? null : lowered(kind)
+    const changes = !extra && next != null &&
+      (next[0] !== (adults || 1) || next[1] !== (children || 0))
+    const cancel = (
+      <Button type="button" variant="outline" disabled={busy} onClick={() => setRemoving(null)}>
+        {t("Cancel")}
+      </Button>
+    )
+    return (
+      <div role="alertdialog" aria-label={t("Remove {name}", { name })}
+        className="mb-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+        <p>
+          {extra || (next != null && !changes)
+            ? t("Remove {name}?", { name })
+            : next
+              ? t("Remove {name}? The booking goes from {from} to {to}. Charges for extra guests are recalculated.", {
+                name, from: party(adults || 1, children || 0), to: party(next[0], next[1]),
+              })
+              : t("Remove {name}? Is this guest an adult or a child? Charges for extra guests are recalculated.", { name })}
+        </p>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {extra || next ? (
+            <Button type="button" disabled={busy} onClick={() => void remove(i, kind, !extra && changes)}>
+              <Trash2 className="size-4" />{t("Remove")}
+            </Button>
+          ) : (
+            <>
+              <Button type="button" disabled={busy} onClick={() => void remove(i, false, true)}>
+                {t("Adult")}
+              </Button>
+              <Button type="button" disabled={busy} onClick={() => void remove(i, true, true)}>
+                {t("Child")}
+              </Button>
+            </>
+          )}
+          {cancel}
+        </div>
+      </div>
+    )
+  }
+
   async function takeShot(data: string) {
     const s = shot
     setShot(null)
@@ -180,7 +283,8 @@ export default function CheckInGuests({ reservation, guest, guestName, guestHasP
         </span>
       </div>
 
-      {/* main guest: the details form above edits them; here the photo and scan */}
+      {/* main guest: the details form above edits them; here the photo, scan,
+          age and gender (saved with that form) */}
       <div className="rounded-xl border border-zinc-200 bg-white p-3">
         <div className="flex flex-wrap items-center gap-2">
           <UserRound className="size-4 text-zinc-400" aria-hidden />
@@ -189,6 +293,12 @@ export default function CheckInGuests({ reservation, guest, guestName, guestHasP
           <Button type="button" variant="outline" disabled={busy} onClick={() => setScanning("main")}>
             <ScanLine className="size-4" />{t("Scan ID")}
           </Button>
+        </div>
+        <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <input className={inputCls} placeholder={t("Age")} aria-label={t("Age")} inputMode="numeric"
+            value={mainAge}
+            onChange={(e) => onMainChange({ age: e.target.value.replace(/\D/g, "").slice(0, 3) })} />
+          <GenderSelect value={mainGender} onChange={(gender) => onMainChange({ gender })} />
         </div>
         {scanning === "main" && (
           <div className="mt-2"><IdScan onRead={onMainRead} onClose={() => setScanning(null)} /></div>
@@ -224,7 +334,14 @@ export default function CheckInGuests({ reservation, guest, guestName, guestHasP
                 </Button>
               </>
             )}
+            <Button type="button" variant="ghost" disabled={busy} className="px-2"
+              onClick={() => askRemove(i)}
+              title={t("Remove {name}", { name: d.full_name.trim() || t("this guest") })}
+              aria-label={t("Remove {name}", { name: d.full_name.trim() || t("this guest") })}>
+              <Trash2 className="size-4 text-rose-600" aria-hidden />
+            </Button>
           </div>
+          {removing === i && confirmRemove(i, d)}
           {scanning === i && (
             <div className="mb-2"><IdScan onRead={(r) => onOtherRead(i, r)} onClose={() => setScanning(null)} /></div>
           )}
@@ -233,11 +350,7 @@ export default function CheckInGuests({ reservation, guest, guestName, guestHasP
               onChange={(e) => set(i, { full_name: e.target.value })} />
             <input className={inputCls} placeholder={t("Age")} inputMode="numeric" value={d.age}
               onChange={(e) => set(i, { age: e.target.value.replace(/\D/g, "").slice(0, 3) })} />
-            <select className={inputCls} value={d.gender} onChange={(e) => set(i, { gender: e.target.value })}
-              aria-label={t("Gender")}>
-              <option value="">{t("Gender")}</option>
-              {["Male", "Female", "Other"].map((g) => <option key={g} value={g}>{translate(g)}</option>)}
-            </select>
+            <GenderSelect value={d.gender} onChange={(gender) => set(i, { gender })} />
             {noId(d) ? (
               <p className="col-span-2 self-center text-xs text-zinc-500 sm:col-span-4">
                 {t("Child: name and age are enough, no ID needed.")}
@@ -266,7 +379,7 @@ export default function CheckInGuests({ reservation, guest, guestName, guestHasP
 
       <div className="flex flex-wrap items-center gap-2">
         <Button type="button" variant="outline" disabled={busy}
-          onClick={() => { setRows((r) => [...r, draft()]); setDirty(true) }}>
+          onClick={() => setRows((r) => [...r, { ...draft(), added: true }])}>
           {t("Add a guest")}
         </Button>
         {rows.length > 0 && (
@@ -287,6 +400,21 @@ export default function CheckInGuests({ reservation, guest, guestName, guestHasP
         />
       )}
     </section>
+  )
+}
+
+const GENDERS = ["Male", "Female", "Other"]
+
+function GenderSelect({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  const { t } = useT()
+  // a profile may hold a value the desk does not offer; keep showing it
+  const options = value && !GENDERS.includes(value) ? [...GENDERS, value] : GENDERS
+  return (
+    <select className={inputCls} value={value} onChange={(e) => onChange(e.target.value)}
+      aria-label={t("Gender")}>
+      <option value="">{t("Gender")}</option>
+      {options.map((g) => <option key={g} value={g}>{translate(g)}</option>)}
+    </select>
   )
 }
 

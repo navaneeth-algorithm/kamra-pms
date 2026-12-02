@@ -85,4 +85,12 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore(frontend): rebuild bundle for ${GITHUB_SHA::8}"
+          # Two merges close together: if redesign moved on while we built,
+          # the run for the newer merge rebuilds from the newer code, so this
+          # older build is simply dropped instead of failing the push.
+          git fetch -q origin inbenne/redesign
+          if [ "$(git rev-parse FETCH_HEAD)" != "$GITHUB_SHA" ]; then
+            echo "inbenne/redesign moved past ${GITHUB_SHA::8}; the newer run will rebuild."
+            exit 0
+          fi
           git push origin HEAD:inbenne/redesign

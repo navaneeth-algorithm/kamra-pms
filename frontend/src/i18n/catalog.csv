@@ -2159,6 +2159,7 @@ Default payment terms,Default payment terms,شروط الدفع الافتراض
 Default plan,Default plan,الخطة الافتراضية,Plan predeterminado,Plano padrão,默认方案,,,translated
 Default tax %,Default tax %,الضريبة الافتراضية %,Impuesto predeterminado (%),Imposto padrão %,默认税率 %,,,translated
 Delete,Delete,حذف,Eliminar,Excluir,删除,components/ResourceScreen.tsx; screens/Laundry.tsx; screens/settings/WebhooksPage.tsx; screens/settings/cards.tsx,,translated
+Delete {n} selected? Only records nothing else uses are deleted; the others stay and are listed.,Delete {n} selected? Only records nothing else uses are deleted; the others stay and are listed.,حذف {n} من العناصر المحددة؟ تُحذف فقط السجلات غير المستخدمة في أي مكان آخر، وتبقى البقية وتُعرض.,¿Eliminar {n} seleccionados? Solo se eliminan los registros que nada más usa; los demás se conservan y se listan.,Excluir {n} selecionados? Só são excluídos os registros que nada mais usa; os outros ficam e são listados.,删除所选的 {n} 项？只会删除未被其他记录使用的项，其余保留并列出。,components/ResourceScreen.tsx,n,translated
 Delete {name}?,Delete {name}?,حذف {name}؟,¿Eliminar {name}?,Excluir {name}?,删除 {name}？,screens/ModifierManager.tsx,name,translated
 Delete {name}? {n} dish(es) will stop asking for it. Bills already written keep what was sold.,Delete {name}? {n} dish(es) will stop asking for it. Bills already written keep what was sold.,حذف {name}؟ سيتوقف {n} طبق عن طلبه. الفواتير المحررة سابقًا تحتفظ بما بيع.,¿Eliminar {name}? {n} plato(s) dejarán de pedirlo. Las cuentas ya emitidas conservan lo vendido.,Excluir {name}? {n} prato(s) deixarão de pedir isso. Faturas já emitidas mantêm o que foi vendido.,删除 {name}？将有 {n} 道菜不再询问此项。已开出的账单保留原销售内容。,screens/ModifierManager.tsx,name n,translated
 Delete {v0},Delete {v0},حذف {v0},Eliminar {v0},Excluir {v0},删除 {v0},screens/BanquetCatalogue.tsx,v0,translated
@@ -2256,6 +2257,8 @@ Direct IP,Direct IP,IP مباشر,IP directa,IP direto,直连 IP,screens/setting
 Direct IP (Kamra on the hotel network),Direct IP (Kamra on the hotel network),IP مباشر (Kamra على شبكة الفندق),IP directa (Kamra en la red del hotel),IP direto (Kamra na rede do hotel),直连 IP（Kamra 在酒店内网）,screens/KitchenPrinters.tsx,,translated
 Dirty,Dirty,متسخة,Sucia,Sujo,脏房,screens/Dashboard.tsx; screens/Rooms.tsx; screens/Today.tsx,,translated
 Dirty rooms,Dirty rooms,الغرف غير النظيفة,Habitaciones sucias,Quartos sujos,脏房,,,translated
+Disable,Disable,تعطيل,Desactivar,Desativar,停用,components/ResourceScreen.tsx,,translated
+Disable {n} selected? They stay on the list and can be enabled again.,Disable {n} selected? They stay on the list and can be enabled again.,تعطيل {n} من العناصر المحددة؟ ستبقى في القائمة ويمكن تفعيلها مرة أخرى.,¿Desactivar {n} seleccionados? Siguen en la lista y pueden volver a activarse.,Desativar {n} selecionados? Eles continuam na lista e podem ser ativados de novo.,停用所选的 {n} 项？它们仍留在列表中，可再次启用。,components/ResourceScreen.tsx,n,translated
 Disabled,Disabled,معطّل,Deshabilitado,Desativado,已禁用,screens/CashierBoard.tsx; screens/KitchenPrinters.tsx; screens/Payables.tsx; screens/settings/cards.tsx,,translated
 Disabled (no new bills),Disabled (no new bills),معطّل (لا فواتير جديدة),Desactivado (sin facturas nuevas),Desativado (sem novas faturas),已停用（不可新建账单）,screens/Payables.tsx,,translated
 Disabled (unpublished),Disabled (unpublished),معطّل (غير منشور),Desactivado (sin publicar),Desativado (não publicado),已停用（未发布）,,,translated
@@ -2394,7 +2397,8 @@ Early Departure,Early Departure,مغادرة مبكرة,Salida anticipada,Saída
 Early departure charge,Early departure charge,رسوم المغادرة المبكرة,Cargo por salida anticipada,Cobrança por saída antecipada,提前离店费,,,translated
 Early departures,Early departures,مغادرات مبكرة,Salidas anticipadas,Saídas antecipadas,提前离店,,,translated
 edit,edit,تعديل,editar,editar,编辑,components/EditableNationality.tsx; screens/RegistrationCard.tsx,,translated
-Edit,Edit,تعديل,Editar,Editar,编辑,screens/BanquetCatalogue.tsx; screens/CashierBoard.tsx; screens/KitchenPrinters.tsx; screens/Laundry.tsx; screens/UnitOwners.tsx; screens/settings/WebhooksPage.tsx; screens/settings/cards.tsx,,translated
+Edit,Edit,تعديل,Editar,Editar,编辑,components/ResourceScreen.tsx; screens/BanquetCatalogue.tsx; screens/CashierBoard.tsx; screens/KitchenPrinters.tsx; screens/Laundry.tsx; screens/UnitOwners.tsx; screens/settings/WebhooksPage.tsx; screens/settings/cards.tsx,,translated
+Edit {n} selected,Edit {n} selected,تعديل {n} من العناصر المحددة,Editar {n} seleccionados,Editar {n} selecionados,编辑所选的 {n} 项,components/ResourceScreen.tsx,n,translated
 Edit {v0},Edit {v0},تعديل {v0},Editar {v0},Editar {v0},编辑 {v0},screens/BanquetCatalogue.tsx,v0,translated
 Edit menu package,Edit menu package,تعديل باقة القائمة,Editar paquete de menú,Editar pacote de menu,编辑菜单套餐,screens/BanquetCatalogue.tsx,,translated
 Edit report,Edit report,تعديل التقرير,Editar informe,Editar relatório,编辑报表,screens/Reports.tsx,,translated
@@ -2428,6 +2432,8 @@ Emerald,Emerald,زمردي,Esmeralda,Esmeralda,祖母绿,,,translated
 Emergency number,Emergency number,رقم الطوارئ,Número de emergencia,Número de emergência,紧急联系电话,components/CheckInDialog.tsx,,translated
 Emirates ID,Emirates ID,الهوية الإماراتية,Emirates ID,ID dos Emirados,阿联酋身份证,,,translated
 Empty = name later,Empty = name later,فارغ = الاسم لاحقاً,Vacío = nombre más adelante,Vazio = identificar depois,留空 = 稍后命名,components/GroupBookingDialog.tsx,,translated
+Enable,Enable,تفعيل,Activar,Ativar,启用,components/ResourceScreen.tsx,,translated
+Enable {n} selected?,Enable {n} selected?,تفعيل {n} من العناصر المحددة؟,¿Activar {n} seleccionados?,Ativar {n} selecionados?,启用所选的 {n} 项？,components/ResourceScreen.tsx,n,translated
 "Enable the connector in your AI chat and say things like ""occupancy this week"" or ""book a Deluxe for Friday"".","Enable the connector in your AI chat and say things like ""occupancy this week"" or ""book a Deluxe for Friday"".",فعّل الموصّل في محادثة الذكاء الاصطناعي وجرّب عبارات مثل «نسبة الإشغال هذا الأسبوع» أو «احجز غرفة ديلوكس ليوم الجمعة».,Active el conector en su chat de IA y pruebe con «ocupación de esta semana» o «reserve una habitación Deluxe para el viernes».,Ative o conector no chat de IA e experimente frases como «ocupação desta semana» ou «reserve um quarto Deluxe para sexta-feira».,在 AI 对话中启用连接器，即可问「本周入住率」或「订周五的豪华房」。,screens/Agents.tsx,,translated
 Enabled,Enabled,مفعّل,Habilitado,Habilitado,已启用,screens/settings/cards.tsx,,translated
 Encode {v0} key card(s) for room {v1} at the encoder.,Encode {v0} key card(s) for room {v1} at the encoder.,برمج {v0} بطاقة مفتاح للغرفة {v1} على جهاز الترميز.,Programe {v0} tarjetas para la habitación {v1} en el codificador.,Codifique cartões-chave {v0} para a quarto {v1} no codificador.,在制卡机为 {v1} 号客房写入 {v0} 张房卡。,,v0 v1,translated
@@ -2648,7 +2654,7 @@ Fetch today's rates,Fetch today's rates,جلب أسعار اليوم,Obtener los
 Fetching...,Fetching...,جارٍ الجلب...,Obteniendo...,Buscando...,获取中…,screens/CurrencyDesk.tsx,,translated
 Fewer keys,Fewer keys,مفاتيح أقل,Menos llaves,Menos chaves,减少房卡,components/CheckInDialog.tsx,,translated
 Fewer options,Fewer options,خيارات أقل,Menos opciones,Menos opções,更少选项,components/GroupBookingDialog.tsx,,translated
-Field,Field,الحقل,Campo,Campo,字段,screens/Reports.tsx,,translated
+Field,Field,الحقل,Campo,Campo,字段,components/ResourceScreen.tsx; screens/Reports.tsx,,translated
 File,File,الملف,Archivo,Arquivo,文件,screens/GoLiveImport.tsx,,translated
 File rows,File rows,صفوف الملف,Filas del archivo,Linhas do arquivo,文件行数,screens/GoLiveImport.tsx,,translated
 File total,File total,إجمالي الملف,Total del archivo,Total de arquivos,文件合计,screens/GoLiveImport.tsx,,translated
@@ -3915,6 +3921,7 @@ New service ticket {name},New service ticket {name},تذكرة خدمة جديد
 New ticket,New ticket,تذكرة جديدة,Nueva solicitud de servicio,Novo chamado,新建工单,screens/Tickets.tsx,,translated
 "New total {to}, was {from}, {diff}","New total {to}, was {from}, {diff}",الإجمالي الجديد {to}، كان {from}، {diff},"Nuevo total {to}, antes {from}, {diff}","Novo total {to}, antes {from}, {diff}",新总额 {to}，原为 {from}，{diff},components/StayRates.tsx,to from diff,translated
 New trip,New trip,رحلة جديدة,Nuevo viaje,Nova viagem,新建行程,screens/CRS.tsx,,translated
+New value,New value,القيمة الجديدة,Nuevo valor,Novo valor,新值,components/ResourceScreen.tsx,,translated
 New vendor,New vendor,مورد جديد,Nuevo proveedor,Novo fornecedor,新建供应商,screens/Payables.tsx,,translated
 New voucher,New voucher,قسيمة جديدة,Nuevo vale,Novo comprovante,新建优惠券,screens/PettyCash.tsx,,translated
 Next,Next,التالي,Siguiente,Próximo,下一步,components/GroupBookingDialog.tsx; components/ResourceScreen.tsx; screens/Agents.tsx; screens/TapeChart.tsx,,translated
@@ -5872,6 +5879,7 @@ Set up printers,Set up printers,إعداد الطابعات,Configurar impresora
 Set your cashier PIN,Set your cashier PIN,اضبط PIN أمين الصندوق,Configure su PIN de caja,Defina seu PIN de caixa,设置收银 PIN,lib/cashierAuth.tsx,,translated
 Set your cashier PIN to post payments and settle folios.,Set your cashier PIN to post payments and settle folios.,عيّن رمز أمين الصندوق لترحيل المدفوعات وتسوية الفواتير.,Configure su PIN de cajero para registrar pagos y liquidar folios.,Defina seu PIN de caixa para lançar pagamentos e liquidar extratos.,设置收银 PIN 以入账收款与结清客账。,screens/FolioView.tsx,,translated
 "Sets {currency}, {tax} invoices, local ID types and payment methods.","Sets {currency}, {tax} invoices, local ID types and payment methods.",يضبط {currency} وفواتير {tax} وأنواع الهوية المحلية وطرق الدفع.,"Configura la moneda {currency}, las facturas con {tax}, los documentos de identidad locales y los medios de pago.","Define faturas {currency}, {tax}, tipos de ID locais e métodos de pagamento.",决定 {currency}、{tax} 发票、本地证件类型与支付方式。,screens/Setup.tsx,currency tax,translated
+Sets one field to the same value on every ticked row.,Sets one field to the same value on every ticked row.,يضبط حقلاً واحداً على القيمة نفسها في كل صف محدد.,Pone un campo con el mismo valor en cada fila marcada.,Define um campo com o mesmo valor em cada linha marcada.,将每个勾选行的一个字段设为同一个值。,components/ResourceScreen.tsx,,translated
 Setting,Setting,الإعداد,Configuración,Configuração,设置项,components/CommandPalette.tsx,,translated
 Settings,Settings,الإعدادات,Configuración,Configurações,设置,AppShell.tsx; components/CommandPalette.tsx; screens/settings/SettingsHub.tsx,,translated
 Settings · AI,Settings · AI,الإعدادات · الذكاء الاصطناعي,Configuración · IA,Configurações · IA,设置 · AI,,,translated
@@ -6756,6 +6764,7 @@ upcoming,upcoming,قادمة,próxima estancia,por vir,即将开始,screens/Gues
 Upcoming,Upcoming,القادمة,Próximas,Próximos,即将开始,screens/GuestJourney.tsx,,translated
 update,update,تحديث,actualizar,atualizar,更新,screens/MenuImport.tsx; screens/RoomsSetup.tsx,,translated
 Update,Update,تحديث,Actualizar,Atualizar,更新,screens/CashForecast.tsx; screens/POS.tsx,,translated
+Update {n},Update {n},تحديث {n},Actualizar {n},Atualizar {n},更新 {n} 项,components/ResourceScreen.tsx,n,translated
 Update dates & re-price,Update dates & re-price,تحديث التواريخ وإعادة التسعير,Actualizar fechas y recalcular precio,Atualizar datas e reavaliar preços,更新日期并重新计算房价,screens/ReservationDetail.tsx,,translated
 Update registration,Update registration,تحديث التسجيل,Actualizar registro,Atualizar registro,更新注册,screens/settings/UsageReportingPage.tsx,,translated
 Update stay,Update stay,تحديث الإقامة,Actualizar estancia,Atualizar estadia,更新住宿,,,translated

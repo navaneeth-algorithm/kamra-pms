@@ -373,5 +373,14 @@
   "Add {thing}": "{thing} hinzufügen",
   "Copy to clipboard": "In die Zwischenablage kopieren",
   "{done} done, {failed} not done:": "{done} erledigt, {failed} nicht erledigt:",
-  "Mapping": "Zuordnung"
+  "Mapping": "Zuordnung",
+  "Enable": "Aktivieren",
+  "Disable": "Deaktivieren",
+  "New value": "Neuer Wert",
+  "Enable {n} selected?": "{n} ausgewählte aktivieren?",
+  "Disable {n} selected? They stay on the list and can be enabled again.": "{n} ausgewählte deaktivieren? Sie bleiben in der Liste und können wieder aktiviert werden.",
+  "Delete {n} selected? Only records nothing else uses are deleted; the others stay and are listed.": "{n} ausgewählte löschen? Nur Datensätze, die nirgends verwendet werden, werden gelöscht; die übrigen bleiben und werden aufgelistet.",
+  "Edit {n} selected": "{n} ausgewählte bearbeiten",
+  "Sets one field to the same value on every ticked row.": "Setzt ein Feld in jeder angehakten Zeile auf denselben Wert.",
+  "Update {n}": "{n} aktualisieren"
 }

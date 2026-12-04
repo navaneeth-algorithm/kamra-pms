@@ -7168,5 +7168,14 @@
   "Add {thing}": "添加{thing}",
   "Copy to clipboard": "复制到剪贴板",
   "{done} done, {failed} not done:": "已完成 {done} 项，{failed} 项未完成：",
-  "Mapping": "映射"
+  "Mapping": "映射",
+  "Enable": "启用",
+  "Disable": "停用",
+  "New value": "新值",
+  "Enable {n} selected?": "启用所选的 {n} 项？",
+  "Disable {n} selected? They stay on the list and can be enabled again.": "停用所选的 {n} 项？它们仍留在列表中，可再次启用。",
+  "Delete {n} selected? Only records nothing else uses are deleted; the others stay and are listed.": "删除所选的 {n} 项？只会删除未被其他记录使用的项，其余保留并列出。",
+  "Edit {n} selected": "编辑所选的 {n} 项",
+  "Sets one field to the same value on every ticked row.": "将每个勾选行的一个字段设为同一个值。",
+  "Update {n}": "更新 {n} 项"
 }

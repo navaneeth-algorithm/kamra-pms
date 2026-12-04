@@ -7168,5 +7168,14 @@
   "Add {thing}": "{thing} சேர்",
   "Copy to clipboard": "கிளிப்போர்டுக்கு நகலெடு",
   "{done} done, {failed} not done:": "{done} முடிந்தது, {failed} முடியவில்லை:",
-  "Mapping": "இணைப்பு"
+  "Mapping": "இணைப்பு",
+  "Enable": "இயக்கு",
+  "Disable": "முடக்கு",
+  "New value": "புதிய மதிப்பு",
+  "Enable {n} selected?": "தேர்ந்தெடுத்த {n} ஐ இயக்கவா?",
+  "Disable {n} selected? They stay on the list and can be enabled again.": "தேர்ந்தெடுத்த {n} ஐ முடக்கவா? அவை பட்டியலிலேயே இருக்கும், மீண்டும் இயக்கலாம்.",
+  "Delete {n} selected? Only records nothing else uses are deleted; the others stay and are listed.": "தேர்ந்தெடுத்த {n} ஐ நீக்கவா? வேறு எதிலும் பயன்படாத பதிவுகள் மட்டுமே நீக்கப்படும்; மற்றவை அப்படியே இருந்து பட்டியலிடப்படும்.",
+  "Edit {n} selected": "தேர்ந்தெடுத்த {n} ஐத் திருத்து",
+  "Sets one field to the same value on every ticked row.": "தேர்ந்தெடுத்த ஒவ்வொரு வரிசையிலும் ஒரு புலத்தை ஒரே மதிப்பிற்கு அமைக்கிறது.",
+  "Update {n}": "{n} ஐப் புதுப்பி"
 }

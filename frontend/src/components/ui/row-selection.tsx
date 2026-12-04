@@ -23,8 +23,9 @@ export type BulkAction<R> = {
    *  change and danger actions should always ask. */
   confirm?: (rows: R[]) => string
   /** Per-record outcomes, when it acts on each record: the failed ones are
-   *  listed afterwards and the rest still count as done. */
-  run: (rows: R[]) => void | BulkOutcome[] | Promise<void | BulkOutcome[]>
+   *  listed afterwards and the rest still count as done. null = the user
+   *  backed out (of a form the action opened): the ticks stay. */
+  run: (rows: R[]) => void | null | BulkOutcome[] | Promise<void | null | BulkOutcome[]>
 }
 
 /** Ticked rows of a list, kept by row key. Sorting and client-side filters
@@ -265,6 +266,7 @@ function ActionsMenu<R>({ rows, actions, onDone }: {
     setFailed(null)
     try {
       const out = await a.run(rows)
+      if (out === null) return
       const changed = (a.kind ?? "read") !== "read"
       // the ticks clear once the list has changed; with failures to show,
       // only when that report is closed (clearing unmounts this menu)
@@ -373,7 +375,8 @@ function Dialog({ title, onClose, children }: { title: string; onClose: () => vo
     document.addEventListener("keydown", onKey)
     return () => document.removeEventListener("keydown", onKey)
   }, [onClose])
-  return (
+  // on the page body: the top bar the button sits in would clip a fixed overlay
+  return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4" onMouseDown={onClose}>
       <div role="alertdialog" aria-modal="true" aria-label={title}
         className="w-full max-w-md rounded-xl bg-white p-5 shadow-2xl"
@@ -381,6 +384,7 @@ function Dialog({ title, onClose, children }: { title: string; onClose: () => vo
         <h2 className="mb-2 text-base font-semibold text-zinc-900">{title}</h2>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }

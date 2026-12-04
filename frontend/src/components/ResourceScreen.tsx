@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from "react"
 import { useSearchParams } from "react-router-dom"
-import { Columns3, Download, Search, Trash2 } from "lucide-react"
+import { Columns3, Download, Eye, EyeOff, PencilLine, Search, Trash2 } from "lucide-react"
 import { Sheet } from "./ui/sheet"
 import { call, getCurrentProperty } from "../lib/api"
 import {
@@ -37,11 +37,20 @@ import {
   SelectBox,
   copySelectedAction,
   exportSelectedAction,
+  runEach,
   useRowSelection,
   type BulkAction,
+  type BulkOutcome,
 } from "./ui/row-selection"
 
 const BACKDATE_ROLES = ["Finance", "Hotel Admin", "System Manager", "Administrator"]
+/** Who may bulk-change a setup list on a server that sends no permissions. */
+const ADMIN_ROLES = ["Hotel Admin", "System Manager", "Administrator"]
+/** Form fields that "Edit a field" can set on many rows at once: a choice,
+ *  a number, a date or an on/off - never a name, a secret or an image. */
+const BULK_EDIT_TYPES = new Set<FieldSpec["type"]>([
+  "select", "link", "check", "switch", "int", "float", "currency", "date",
+])
 
 function isoToday() {
   const d = new Date()
@@ -186,6 +195,18 @@ export interface ScreenConfig {
   /** Tick boxes on the rows, with "N selected" and an Actions menu in the
    *  header (default on; false turns them off). */
   selectable?: boolean
+  /** Actions on the ticked rows beyond Export and Copy. Each goes through
+   *  the same server check as one record at a time, asks first, and lists
+   *  the records that failed. */
+  bulk?: {
+    /** A 0/1 field that switches a record off (usually "disabled"): Enable and Disable. */
+    toggle?: string
+    /** Edit a field: set one choice, number, date or on/off form field on every ticked row. */
+    edit?: boolean
+    /** Delete, last and in red. Frappe refuses a record others point to, so
+     *  only unused ones go; the rest are listed. Also needs allowDelete. */
+    delete?: boolean
+  }
 }
 
 const inputCls =
@@ -485,7 +506,7 @@ export function ResourceScreen({
   add?: { label: string; onClick: () => void }
 }) {
   const { t, lang } = useT()
-  const { roles } = useAuth()
+  const { roles, allowed } = useAuth()
   const canBackdate = roles.some((r) => BACKDATE_ROLES.includes(r))
   const [rows, setRows] = useState<Row[]>([])
   const [editing, setEditing] = useState<Row | "new" | null>(null)
@@ -642,6 +663,85 @@ export function ResourceScreen({
     header: visibleCols.map((c) => t(c.label)),
     rows: list.map((r) => visibleCols.map((c) => cellValue(r[c.field], t))),
   })
+
+  // -- bulk actions on the ticked rows (config.bulk) ----------------------
+  const [bulkEdit, setBulkEdit] = useState<{
+    rows: Row[]
+    done: (out: BulkOutcome[] | null) => void
+  } | null>(null)
+  const editable = config.form.filter((f) => BULK_EDIT_TYPES.has(f.type) && !f.dependsOn)
+  const [editField, setEditField] = useState("")
+  const [editValue, setEditValue] = useState<unknown>(null)
+  const canWrite = allowed(config.doctype, "write", ADMIN_ROLES)
+  const canDelete = allowed(config.doctype, "delete", ADMIN_ROLES)
+  const describe = (r: Row) => ({
+    key: String(r.name),
+    label: String(r[config.columns[0]?.field] ?? r.name),
+  })
+  const eachRow = async (list: Row[], act: (r: Row) => Promise<unknown>) => {
+    const out = await runEach(list, describe, act, serverError)
+    load()
+    return out
+  }
+  const toggleField = config.bulk?.toggle
+  const builtIn: BulkAction<Row>[] = []
+  if (toggleField) {
+    for (const on of [true, false]) {
+      builtIn.push({
+        key: on ? "enable" : "disable",
+        label: on ? t("Enable") : t("Disable"),
+        icon: on ? <Eye className="size-4" aria-hidden /> : <EyeOff className="size-4" aria-hidden />,
+        kind: "change",
+        hidden: !canWrite,
+        confirm: (list) => on
+          ? t("Enable {n} selected?", { n: list.length })
+          : t("Disable {n} selected? They stay on the list and can be enabled again.", { n: list.length }),
+        run: (list) => eachRow(list, (r) => updateResource(config.doctype, r.name, { [toggleField]: on ? 0 : 1 })),
+      })
+    }
+  }
+  if (config.bulk?.edit && editable.length) {
+    builtIn.push({
+      key: "edit",
+      label: t("Edit"),
+      icon: <PencilLine className="size-4" aria-hidden />,
+      kind: "change",
+      hidden: !canWrite,
+      // the form asks first: its Save names the count
+      run: (list) => new Promise<BulkOutcome[] | null>((done) => {
+        setEditField(editable[0].field)
+        setEditValue(null)
+        setBulkEdit({ rows: list, done })
+      }),
+    })
+  }
+  if (config.bulk?.delete && config.allowDelete !== false) {
+    builtIn.push({
+      key: "delete",
+      label: t("Delete"),
+      icon: <Trash2 className="size-4" aria-hidden />,
+      kind: "danger",
+      hidden: !canDelete,
+      confirm: (list) => t("Delete {n} selected? Only records nothing else uses are deleted; the others stay and are listed.", { n: list.length }),
+      run: (list) => eachRow(list, (r) => deleteResource(config.doctype, r.name)),
+    })
+  }
+  const closeBulkEdit = (out: BulkOutcome[] | null) => {
+    bulkEdit?.done(out)
+    setBulkEdit(null)
+  }
+  async function saveBulkEdit() {
+    if (!bulkEdit) return
+    setBusy(true)
+    try {
+      const out = await eachRow(bulkEdit.rows, (r) =>
+        updateResource(config.doctype, r.name, { [editField]: editValue ?? null }))
+      closeBulkEdit(out)
+    } finally {
+      setBusy(false)
+    }
+  }
+  const editSpec = editable.find((f) => f.field === editField)
 
   const addButton = add ?? (config.allowCreate !== false
     ? {
@@ -810,7 +910,7 @@ export function ResourceScreen({
           <PrimaryAction
             selected={selectable ? selection.selected : []}
             onClear={selection.clear}
-            actions={[exportSelectedAction<Row>(writeCsv), copySelectedAction<Row>(asTable), ...bulkActions]}
+            actions={[exportSelectedAction<Row>(writeCsv), copySelectedAction<Row>(asTable), ...builtIn, ...bulkActions]}
             add={addButton}
             topBar
           />
@@ -1140,6 +1240,55 @@ export function ResourceScreen({
         </Sheet>
         )
       })()}
+
+      {bulkEdit && editSpec && (
+        <Sheet
+          title={t("Edit {n} selected", { n: bulkEdit.rows.length })}
+          description={t("Sets one field to the same value on every ticked row.")}
+          onClose={() => closeBulkEdit(null)}
+          footer={
+            <div className="flex justify-end gap-2">
+              <Button variant="outline" onClick={() => closeBulkEdit(null)}>
+                {t("Cancel")}
+              </Button>
+              <Button disabled={busy} onClick={() => void saveBulkEdit()}>
+                {busy ? t("Saving…") : t("Update {n}", { n: bulkEdit.rows.length })}
+              </Button>
+            </div>
+          }
+        >
+          <div className="space-y-4">
+            <label className="block text-sm">
+              <span className="mb-1 block font-medium text-zinc-700">{t("Field")}</span>
+              <select
+                className={inputCls}
+                value={editField}
+                onChange={(e) => {
+                  setEditField(e.target.value)
+                  setEditValue(null)
+                }}
+              >
+                {editable.map((f) => (
+                  <option key={f.field} value={f.field}>{t(f.label)}</option>
+                ))}
+              </select>
+            </label>
+            <div className="text-sm">
+              <span className="mb-1 block font-medium text-zinc-700">{t("New value")}</span>
+              <FieldInput
+                key={editSpec.field}
+                spec={editSpec}
+                value={editValue}
+                onChange={setEditValue}
+                linkOptions={linkOptions}
+                masterOptions={masterOptions}
+                t={t}
+                canBackdate={canBackdate}
+              />
+            </div>
+          </div>
+        </Sheet>
+      )}
     </Card>
   )
 }

@@ -7168,5 +7168,14 @@
   "Add {thing}": "{thing} जोड़ें",
   "Copy to clipboard": "क्लिपबोर्ड पर कॉपी करें",
   "{done} done, {failed} not done:": "{done} पूरे, {failed} नहीं हुए:",
-  "Mapping": "मैपिंग"
+  "Mapping": "मैपिंग",
+  "Enable": "सक्षम करें",
+  "Disable": "अक्षम करें",
+  "New value": "नया मान",
+  "Enable {n} selected?": "{n} चयनित सक्षम करें?",
+  "Disable {n} selected? They stay on the list and can be enabled again.": "{n} चयनित अक्षम करें? वे सूची में रहेंगे और फिर से सक्षम किए जा सकते हैं।",
+  "Delete {n} selected? Only records nothing else uses are deleted; the others stay and are listed.": "{n} चयनित हटाएं? केवल वे रिकॉर्ड हटेंगे जिनका कहीं और उपयोग नहीं है; बाकी रहेंगे और सूचीबद्ध होंगे।",
+  "Edit {n} selected": "{n} चयनित संपादित करें",
+  "Sets one field to the same value on every ticked row.": "हर चुनी गई पंक्ति में एक फ़ील्ड को एक ही मान पर सेट करता है।",
+  "Update {n}": "{n} अपडेट करें"
 }

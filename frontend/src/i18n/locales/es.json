@@ -7168,5 +7168,14 @@
   "Add {thing}": "Agregar {thing}",
   "Copy to clipboard": "Copiar al portapapeles",
   "{done} done, {failed} not done:": "{done} hechos, {failed} sin hacer:",
-  "Mapping": "Asignación"
+  "Mapping": "Asignación",
+  "Enable": "Activar",
+  "Disable": "Desactivar",
+  "New value": "Nuevo valor",
+  "Enable {n} selected?": "¿Activar {n} seleccionados?",
+  "Disable {n} selected? They stay on the list and can be enabled again.": "¿Desactivar {n} seleccionados? Siguen en la lista y pueden volver a activarse.",
+  "Delete {n} selected? Only records nothing else uses are deleted; the others stay and are listed.": "¿Eliminar {n} seleccionados? Solo se eliminan los registros que nada más usa; los demás se conservan y se listan.",
+  "Edit {n} selected": "Editar {n} seleccionados",
+  "Sets one field to the same value on every ticked row.": "Pone un campo con el mismo valor en cada fila marcada.",
+  "Update {n}": "Actualizar {n}"
 }

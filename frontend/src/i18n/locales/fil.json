@@ -1084,5 +1084,14 @@
   "Add {thing}": "Magdagdag ng {thing}",
   "Copy to clipboard": "Kopyahin sa clipboard",
   "{done} done, {failed} not done:": "{done} tapos, {failed} hindi natapos:",
-  "Mapping": "Mapping"
+  "Mapping": "Mapping",
+  "Enable": "I-enable",
+  "Disable": "I-disable",
+  "New value": "Bagong halaga",
+  "Enable {n} selected?": "I-enable ang {n} na napili?",
+  "Disable {n} selected? They stay on the list and can be enabled again.": "I-disable ang {n} na napili? Mananatili sila sa listahan at puwedeng i-enable muli.",
+  "Delete {n} selected? Only records nothing else uses are deleted; the others stay and are listed.": "Burahin ang {n} na napili? Ang mga rekord lang na hindi ginagamit ng iba ang mabubura; mananatili at ililista ang iba.",
+  "Edit {n} selected": "I-edit ang {n} na napili",
+  "Sets one field to the same value on every ticked row.": "Itinatakda ang isang field sa parehong halaga sa bawat napiling hilera.",
+  "Update {n}": "I-update ang {n}"
 }

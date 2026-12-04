@@ -7397,5 +7397,19 @@
   "It is {status}, not awaiting approval.": "Está {status}, no espera aprobación.",
   "Batch print": "Impresión en lote",
   "Record a reprint for {n} folios?": "¿Registrar una reimpresión de {n} folios?",
-  "Closed on": "Cerrado el"
+  "Closed on": "Cerrado el",
+  "End date": "Fecha de fin",
+  "Follow up": "Seguimiento",
+  "Sales owner": "Responsable de ventas",
+  "Trip": "Viaje",
+  "Check out {n} people?": "¿Registrar la salida de {n} personas?",
+  "It is {status}, not {from}.": "Está {status}, no {from}.",
+  "Send {n} orders to the laundry? Only collected orders move; the others are listed.": "¿Enviar {n} pedidos a la lavandería? Solo se mueven los recogidos; los demás se listan.",
+  "Mark {n} orders ready? Only orders in process move; the others are listed.": "¿Marcar {n} pedidos como listos? Solo se mueven los que están en proceso; los demás se listan.",
+  "Units": "Unidades",
+  "Unit types": "Tipos de unidad",
+  "Logins": "Accesos",
+  "Show guest contact": "Mostrar contacto del huésped",
+  "Test pages sent to {n} printers.": "Páginas de prueba enviadas a {n} impresoras.",
+  "Remove {n} printers? Their KOTs go back to each till.": "¿Quitar {n} impresoras? Sus comandas vuelven a cada caja."
 }

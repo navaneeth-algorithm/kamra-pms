@@ -1132,5 +1132,19 @@
   "It is {status}, not awaiting approval.": "Ito ay {status}, hindi naghihintay ng pag-apruba.",
   "Batch print": "Maramihang pag-print",
   "Record a reprint for {n} folios?": "Itala ang muling pag-print ng {n} folio?",
-  "Closed on": "Isinara noong"
+  "Closed on": "Isinara noong",
+  "End date": "Petsa ng pagtatapos",
+  "Follow up": "Follow-up",
+  "Sales owner": "May-ari ng benta",
+  "Trip": "Biyahe",
+  "Check out {n} people?": "I-check out ang {n} tao?",
+  "It is {status}, not {from}.": "Ito ay {status}, hindi {from}.",
+  "Send {n} orders to the laundry? Only collected orders move; the others are listed.": "Ipadala ang {n} order sa labahan? Ang mga nakolekta lang ang lilipat; ililista ang iba.",
+  "Mark {n} orders ready? Only orders in process move; the others are listed.": "Markahan ang {n} order na handa? Ang mga nasa proseso lang ang lilipat; ililista ang iba.",
+  "Units": "Mga unit",
+  "Unit types": "Mga uri ng unit",
+  "Logins": "Mga login",
+  "Show guest contact": "Ipakita ang contact ng bisita",
+  "Test pages sent to {n} printers.": "Naipadala ang test page sa {n} printer.",
+  "Remove {n} printers? Their KOTs go back to each till.": "Alisin ang {n} printer? Babalik sa bawat till ang kanilang mga KOT."
 }

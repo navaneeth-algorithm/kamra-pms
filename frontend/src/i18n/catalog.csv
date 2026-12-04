@@ -668,7 +668,7 @@ Accent colour,Accent colour,لون التمييز,Color destacado,Cor de destaqu
 Accept,Accept,قبول,Aceptar,Aceitar,接受,components/BookingRequests.tsx; screens/HkApp.tsx; screens/ReservationDetail.tsx,,translated
 Accepted,Accepted,مقبول,Aceptado,Aceito,已接受,,,translated
 Accepted {name}.,Accepted {name}.,تم قبول {name}.,Aceptado {name}.,Aceito {name}.,已接受 {name}。,components/BookingRequests.tsx,name,translated
-Access,Access,الوصول,Acceso,Acesso,访问权限,,,translated
+Access,Access,الوصول,Acceso,Acesso,访问权限,screens/UnitOwners.tsx,,translated
 Access instructions,Access instructions,تعليمات الوصول,Instrucciones de acceso,Instruções de acesso,入住指引,,,translated
 Access token,Access token,رمز الوصول,Token de acceso,Token de acesso,访问令牌,,,translated
 Accommodation,Accommodation,الإقامة,Alojamiento,Alojamento,住宿,,,translated
@@ -969,7 +969,7 @@ Amenities,Amenities,المرافق,Comodidades,Comodidades,设施,components/Roo
 Amenities (one per line),Amenities (one per line),المرافق (واحد في كل سطر),Servicios e instalaciones (uno por línea),Amenidades (uma por linha),设施（每行一项）,components/RoomTypeMedia.tsx,,translated
 American,American,أمريكي,Estadounidense,Americano,美式,,,translated
 American Plan,American Plan,الخطة الأمريكية (إقامة كاملة),Pensión Completa,Pensão Completa,美式计划（含三餐）,,,translated
-Amount,Amount,المبلغ,Importe,Montante,金额,components/AgentGuide.tsx; components/CheckOutDialog.tsx; components/DepositPanel.tsx; components/GroupBookingDialog.tsx; components/RoomStayPanels.tsx; components/SecurityDepositPanel.tsx; lib/thermal.ts; screens/BanquetDocument.tsx; screens/BanquetFunction.tsx; screens/BanquetRegisters.tsx; screens/CRS.tsx; screens/CashierTill.tsx; screens/GroupQuotation.tsx; screens/PettyCash.tsx; screens/Receivables.tsx; screens/UnitOwners.tsx; screens/pos/OrderHistory.tsx; screens/pos/PosSidePanel.tsx; screens/pos/RefundDialog.tsx,,translated
+Amount,Amount,المبلغ,Importe,Montante,金额,components/AgentGuide.tsx; components/CheckOutDialog.tsx; components/DepositPanel.tsx; components/GroupBookingDialog.tsx; components/RoomStayPanels.tsx; components/SecurityDepositPanel.tsx; lib/thermal.ts; screens/BanquetDocument.tsx; screens/BanquetFunction.tsx; screens/BanquetRegisters.tsx; screens/CRS.tsx; screens/CashierTill.tsx; screens/GroupQuotation.tsx; screens/PettyCash.tsx; screens/Receivables.tsx; screens/Recreation.tsx; screens/UnitOwners.tsx; screens/pos/OrderHistory.tsx; screens/pos/PosSidePanel.tsx; screens/pos/RefundDialog.tsx,,translated
 Amount ({cur}),Amount ({cur}),مبلغ ({cur}),Importe ({cur}),Valor ({cur}),金额（{cur}）,components/FolioDiscount.tsx,cur,translated
 Amount (before tax),Amount (before tax),المبلغ (قبل الضريبة),Importe (antes de impuestos),Montante (antes de impostos),金额（税前）,components/RoomStayPanels.tsx,,translated
 Amount (held {amt}),Amount (held {amt}),المبلغ (المحتجز {amt}),Importe (retenido: {amt}),Montante (detido {amt}),金额（已收 {amt}）,components/SecurityDepositPanel.tsx,amt,translated
@@ -1054,7 +1054,7 @@ Area (sq ft),Area (sq ft),المساحة (قدم مربع),Superficie (pies cuad
 Arr,Arr,وصول,Lleg.,Arr,到店,screens/Dashboard.tsx; screens/Rooms.tsx,,translated
 Arr = arriving today,Arr = arriving today,وصول = يصل اليوم,Lleg. = llegada prevista para hoy,Arr = chegando hoje,Arr = 今日到店,screens/Rooms.tsx,,translated
 arrival,arrival,الوصول,llegada,chegada,到店,,,translated
-Arrival,Arrival,الوصول,Llegada,Chegada,到店,components/GroupBookingDialog.tsx,,translated
+Arrival,Arrival,الوصول,Llegada,Chegada,到店,components/GroupBookingDialog.tsx; screens/CRS.tsx,,translated
 arrival {eta},arrival {eta},وصول {eta},llegada {eta},chegada {eta},到店 {eta},screens/HkApp.tsx,eta,translated
 Arrival / departure times (ETA · ETD),Arrival / departure times (ETA · ETD),أوقات الوصول / المغادرة (ETA · ETD),Horarios de llegada/salida (ETA · ETD),Horários de chegada/saída (ETA · ETD),到店 / 离店时间（ETA · ETD）,screens/TapeChart.tsx,,translated
 "Arrival date, e.g. 12 Nov","Arrival date, e.g. 12 Nov",تاريخ الوصول، مثل 12 نوفمبر,"Fecha de llegada, p. ej., 12 nov","Data de chegada, ex.: 12 nov",到店日期，例如 11月12日,components/AgentGuide.tsx,,translated
@@ -1387,7 +1387,7 @@ Booking requests,Booking requests,طلبات الحجز,Solicitudes de reserva,P
 Booking total,Booking total,إجمالي الحجز,Total de la reserva,Total de reservas,预订总额,,,translated
 Booking total; deposits sit on the guest folio and count at check-in.,Booking total; deposits sit on the guest folio and count at check-in.,إجمالي الحجز؛ العربون مسجل في فاتورة الضيف ويُحتسب عند تسجيل الوصول.,Total de la reserva; los anticipos figuran en el folio del huésped y se aplican al registrar la llegada.,Total de reservas; os depósitos ficam na conta do hóspede e são contabilizados no check-in.,预订总额；预付款记入宾客客账，并在入住时抵扣。,screens/ReservationDetail.tsx,,translated
 Booking…,Booking…,جارٍ الحجز…,Reservando…,Reserva…,预订…,components/BookingDialog.tsx; screens/PublicBooking.tsx; screens/PublicListing.tsx,,translated
-Bookings,Bookings,الحجوزات,Reservas,Reservas,预订,components/BookingLinks.tsx; screens/RevenueReports.tsx,,translated
+Bookings,Bookings,الحجوزات,Reservas,Reservas,预订,components/BookingLinks.tsx; screens/CRS.tsx; screens/RevenueReports.tsx,,translated
 "Bookings by source tag, last 90 days","Bookings by source tag, last 90 days",الحجوزات حسب وسم المصدر، آخر 90 يوماً,"Reservas por etiqueta de origen, últimos 90 días","Reservas por tag de origem, últimos 90 dias",按来源标签统计的预订（近 90 天）,components/BookingLinks.tsx,,translated
 "Bookings from an OTA or channel are still marked No Show, but no fee is posted - the OTA charges the guest under its own policy.","Bookings from an OTA or channel are still marked No Show, but no fee is posted - the OTA charges the guest under its own policy.",تُعلَّم حجوزات OTA أو القنوات بأنها لم يحضر، لكن لا تُرحَّل رسوم، إذ تحصّل OTA من الضيف وفق سياستها.,"Las reservas de agencias o canales en línea se marcan como no presentadas, pero no se registra un cargo: la agencia cobra al huésped según su política.","As reservas de uma OTA ou canal ainda são marcadas como No Show, mas nenhuma taxa é cobrada - a OTA cobra do hóspede de acordo com sua própria política.",来自 OTA 或渠道的预订仍标记为未到店，但不入账费用 - 由 OTA 按其政策向宾客收费。,,,translated
 Bookings in this period,Bookings in this period,الحجوزات في هذه الفترة,Reservas en este periodo,Reservas neste período,本期预订,components/RoomDrawer.tsx,,translated
@@ -1676,6 +1676,7 @@ Check out,Check out,تسجيل المغادرة,Registrar salida,Check-out,退�
 Check out ({v0}),Check out ({v0}),تسجيل المغادرة ({v0}),Registrar salida ({v0}),Check-out ({v0}),退房（{v0}）,components/GroupControl.tsx,v0,translated
 Check out {guest},Check out {guest},تسجيل مغادرة {guest},Registrar la salida de {guest},Fazer check-out de {guest},为 {guest} 办理退房,components/CommandPalette.tsx,guest,translated
 "Check out {n} guests? A stay the rules hold back (a balance still due, leaving early) is not checked out and is listed.","Check out {n} guests? A stay the rules hold back (a balance still due, leaving early) is not checked out and is listed.",تسجيل مغادرة {n} من النزلاء؟ الإقامة التي تمنعها القواعد (رصيد مستحق أو مغادرة مبكرة) لا يُسجَّل خروجها وتُعرض في القائمة.,"¿Registrar la salida de {n} huéspedes? Una estancia que las reglas retienen (saldo pendiente, salida anticipada) no se cierra y se lista.","Fazer check-out de {n} hóspedes? Uma estadia que as regras retêm (saldo em aberto, saída antecipada) não é encerrada e é listada.",为 {n} 位客人办理退房？被规则拦下的住宿（仍有欠款、提前离店）不会退房，并会列出。,screens/InHouse.tsx,n,translated
+Check out {n} people?,Check out {n} people?,تسجيل خروج {n} من الأشخاص؟,¿Registrar la salida de {n} personas?,Registrar a saída de {n} pessoas?,为 {n} 人办理离场？,screens/Recreation.tsx,n,translated
 Check out {name},Check out {name},تسجيل مغادرة {name},Registrar la salida de {name},Fazer check-out de {name},为 {name} 办理退房,components/CheckOutDialog.tsx,name,translated
 Check out {v0} room(s)? Each guest must have paid their own bill first.,Check out {v0} room(s)? Each guest must have paid their own bill first.,تسجيل مغادرة {v0} غرفة؟ يجب أن يكون كل ضيف قد دفع فاتورته أولاً.,¿Registrar la salida de {v0} habitación(es)? Cada huésped debe haber pagado antes su propia cuenta.,Fazer check-out de {v0} quarto(s)? Cada hóspede deve quitar sua própria fatura antes.,为 {v0} 间办理退房？每位宾客须先付清各自账单。,components/GroupControl.tsx,v0,translated
 Check out a guest,Check out a guest,تسجيل مغادرة ضيف,Registrar la salida de un huésped,Fazer check-out de hóspede,为宾客办理退房,components/CommandPalette.tsx,,translated
@@ -2265,7 +2266,7 @@ Department,Department,القسم,Departamento,Departamento,部门,,,translated
 Department checklist,Department checklist,قائمة مهام القسم,Lista de tareas por departamento,Lista de verificação do departamento,部门检查清单,screens/BanquetFunction.tsx,,translated
 Department packs,Department packs,حزم الأقسام,Paquetes por departamento,Pacotes de departamento,部门报表包,screens/Reports.tsx,,translated
 departure,departure,المغادرة,salida,saída,离店,,,translated
-Departure,Departure,المغادرة,Salida,Saída,离店,components/GroupBookingDialog.tsx,,translated
+Departure,Departure,المغادرة,Salida,Saída,离店,components/GroupBookingDialog.tsx; screens/CRS.tsx,,translated
 Departure for room {n},Departure for room {n},المغادرة للغرفة {n},Salida de la habitación {n},Saída para o quarto {n},客房 {n} 离店,components/GroupBookingDialog.tsx,n,translated
 Departure time,Departure time,وقت المغادرة,Hora de salida,Horário de saída,离店时间,components/BookingDialog.tsx,,translated
 Departure today,Departure today,مغادرة اليوم,Salida hoy,Saída hoje,今日离店,screens/HkApp.tsx,,translated
@@ -2512,6 +2513,7 @@ Enable {n} selected?,Enable {n} selected?,تفعيل {n} من العناصر ا�
 "Enable the connector in your AI chat and say things like ""occupancy this week"" or ""book a Deluxe for Friday"".","Enable the connector in your AI chat and say things like ""occupancy this week"" or ""book a Deluxe for Friday"".",فعّل الموصّل في محادثة الذكاء الاصطناعي وجرّب عبارات مثل «نسبة الإشغال هذا الأسبوع» أو «احجز غرفة ديلوكس ليوم الجمعة».,Active el conector en su chat de IA y pruebe con «ocupación de esta semana» o «reserve una habitación Deluxe para el viernes».,Ative o conector no chat de IA e experimente frases como «ocupação desta semana» ou «reserve um quarto Deluxe para sexta-feira».,在 AI 对话中启用连接器，即可问「本周入住率」或「订周五的豪华房」。,screens/Agents.tsx,,translated
 Enabled,Enabled,مفعّل,Habilitado,Habilitado,已启用,screens/settings/cards.tsx,,translated
 Encode {v0} key card(s) for room {v1} at the encoder.,Encode {v0} key card(s) for room {v1} at the encoder.,برمج {v0} بطاقة مفتاح للغرفة {v1} على جهاز الترميز.,Programe {v0} tarjetas para la habitación {v1} en el codificador.,Codifique cartões-chave {v0} para a quarto {v1} no codificador.,在制卡机为 {v1} 号客房写入 {v0} 张房卡。,,v0 v1,translated
+End date,End date,تاريخ الانتهاء,Fecha de fin,Data de término,结束日期,screens/Banquet.tsx,,translated
 End date (inclusive),End date (inclusive),تاريخ الانتهاء (شامل),Fecha final (inclusive),Data final (inclusive),结束日期（含）,,,translated
 End of day,End of day,نهاية اليوم,Cierre del día,Fim do dia,日结,,,translated
 End of Day,End of Day,نهاية اليوم,Cierre del día,Fim do Dia,日结,,,translated
@@ -2837,6 +2839,7 @@ Folio View shows what is posted today. Check-out uses the full stay once remaini
 Folios,Folios,الفواتير,Folios,Contas / Fólios,客账,components/RoomStayPanels.tsx; screens/Billing.tsx; screens/CashierTill.tsx,,translated
 Folios and ledgers agree.,Folios and ledgers agree.,الفواتير والدفاتر متطابقة.,Los folios y los libros contables cuadran.,Fólios e razões conferem.,客账与分类账核对一致。,screens/Ledgers.tsx,,translated
 Folios for a stay,Folios for a stay,فواتير الإقامة,Folios de una estancia,Fólios para uma estadia,住宿的客账,,,translated
+Follow up,Follow up,متابعة,Seguimiento,Acompanhamento,跟进,screens/Banquet.tsx,,translated
 Follow up an enquiry after,Follow up an enquiry after,متابعة الاستفسار بعد,Hacer seguimiento de una consulta después de,Acompanhe uma consulta após,询价跟进时限,,,translated
 Food,Food,الطعام,Alimentos,Alimentação,餐食,screens/banquet/Economics.tsx,,translated
 Food & Beverage,Food & Beverage,الطعام والمشروبات,Alimentos y bebidas,Alimentos e Bebidas,餐饮,,,translated
@@ -3049,7 +3052,7 @@ Guaranteed {v0}. The bill uses whichever is higher.,Guaranteed {v0}. The bill us
 Guaranteed pax,Guaranteed pax,عدد الضيوف المضمون,Mínimo de asistentes garantizado,Pax garantido,保底人数,screens/BanquetFunction.tsx,,translated
 Guardrails,Guardrails,حدود الأسعار,Límites de tarifas,Limites Tarifários,房价限制,,,translated
 guest,guest,ضيف,huésped,hóspede,宾客,,,translated
-Guest,Guest,ضيف,Huésped,Hóspede,宾客,components/BookingDialog.tsx; components/CheckOutDialog.tsx; components/CommandPalette.tsx; components/GroupBookingDialog.tsx; components/GroupControl.tsx; components/LinkedRecords.tsx; screens/AllowanceVoucher.tsx; screens/Billing.tsx; screens/CityLedgerPayment.tsx; screens/FolioHistory.tsx; screens/FolioView.tsx; screens/InHouse.tsx; screens/Laundry.tsx; screens/Ledgers.tsx; screens/RegistrationCard.tsx; screens/ReservationDetail.tsx; screens/Today.tsx; screens/pos/PosSidePanel.tsx,,translated
+Guest,Guest,ضيف,Huésped,Hóspede,宾客,components/BookingDialog.tsx; components/CheckOutDialog.tsx; components/CommandPalette.tsx; components/GroupBookingDialog.tsx; components/GroupControl.tsx; components/LinkedRecords.tsx; screens/AllowanceVoucher.tsx; screens/Billing.tsx; screens/CRS.tsx; screens/CityLedgerPayment.tsx; screens/FolioHistory.tsx; screens/FolioView.tsx; screens/InHouse.tsx; screens/Laundry.tsx; screens/Ledgers.tsx; screens/RegistrationCard.tsx; screens/ReservationDetail.tsx; screens/Today.tsx; screens/pos/PosSidePanel.tsx,,translated
 Guest · Deposit · AR · Package trial balance,Guest · Deposit · AR · Package trial balance,الضيف · العربون · الذمم المدينة · ميزان مراجعة الباقات,"Balance de comprobación: huéspedes, depósitos, cuentas por cobrar y paquetes",Hóspede · Depósito · AR · Balancete do pacote,宾客 · 押金 · 应收 · 套餐试算平衡,,,translated
 Guest (if known),Guest (if known),الضيف (إن كان معروفا),Huésped (si se conoce),Hóspede (se conhecido),宾客（如已知）,,,translated
 Guest {n},Guest {n},الضيف {n},Huésped {n},Hóspede {n},宾客 {n},components/CheckInGuests.tsx,n,translated
@@ -3463,6 +3466,7 @@ IT,IT,تقنية المعلومات,TI,TI,IT,,,translated
 It asks to,It asks to,يطلب,Solicita,Ele solicita,请求执行以下操作,components/ConnectApp.tsx,,translated
 "It can look things up and act - quote and book stays, check guests in and out, post charges and payments, work the waitlist, and read the day's numbers.","It can look things up and act - quote and book stays, check guests in and out, post charges and payments, work the waitlist, and read the day's numbers.",يمكنه البحث والتنفيذ: تسعير الإقامات وحجزها، وتسجيل وصول الضيوف ومغادرتهم، وترحيل الرسوم والمدفوعات، وإدارة قائمة الانتظار، وقراءة أرقام اليوم.,"Puede consultar información y ejecutar acciones: cotizar y reservar estancias, registrar llegadas y salidas, agregar cargos y pagos, gestionar la lista de espera y consultar los resultados del día.","Ele pode pesquisar coisas e agir - cotar e reservar estadias, fazer check-in e check-out de hóspedes, lançar cobranças e pagamentos, trabalhar na lista de espera e ler os números do dia.",它可以查询并执行：报价与预订、办理入住退房、入账费用与收款、处理候补，以及读取当日数据。,,,translated
 "It goes back to Confirmed so the sheet can be corrected. Receipts, refunds and damages already recorded stay as they are; closing it again only re-counts the covers. The reason goes on the activity log.","It goes back to Confirmed so the sheet can be corrected. Receipts, refunds and damages already recorded stay as they are; closing it again only re-counts the covers. The reason goes on the activity log.",تعود إلى مؤكد لتصحيح الورقة. الإيصالات والمبالغ المستردة والأضرار المسجلة تبقى كما هي، وإغلاقها مجددا يعيد عدّ الأغطية فقط. يُسجل السبب في سجل النشاط.,"Vuelve al estado Confirmado para corregir la ficha. Los recibos, reembolsos y daños ya registrados se conservan; al cerrarlo nuevamente, solo se recalculan los comensales. El motivo queda en el registro de actividad.","Volta para Confirmado para que a planilha possa ser corrigida. Os recibos, reembolsos e danos já registados permanecem como estão; fechá-lo novamente apenas reconta as tampas. O motivo está no registro de atividades.",将退回「已确认」以便修正执行单。已记录的收款、退款与损坏保持不变；再次关闭只会重新统计用餐人数。原因会记入活动日志。,screens/BanquetFunction.tsx,,translated
+"It is {status}, not {from}.","It is {status}, not {from}.",حالتها {status}، وليست {from}.,"Está {status}, no {from}.","Está {status}, não {from}.",状态为 {status}，不是 {from}。,screens/Laundry.tsx,status from,translated
 "It is {status}, not awaiting approval.","It is {status}, not awaiting approval.",حالتها {status}، وليست بانتظار الموافقة.,"Está {status}, no espera aprobación.","Está {status}, não aguarda aprovação.",状态为 {status}，不在待审批中。,screens/Payables.tsx,status,translated
 It opens the agent with this check described. You approve what it changes.,It opens the agent with this check described. You approve what it changes.,يفتح الوكيل مع وصف هذا الفحص. أنت توافق على ما يغيّره.,Abre el agente con la descripción de esta comprobación. Usted aprueba los cambios que realice.,Abre o agente com esta verificação descrita. Você aprova o que isso muda.,将带着该检查项说明打开助手，其改动需你批准。,screens/EndOfDayWizard.tsx,,translated
 It speeds up arrival. Bring the original card either way.,It speeds up arrival. Bring the original card either way.,تُسرّع الوصول. أحضر البطاقة الأصلية في كل الأحوال.,"Así ahorrarás tiempo al llegar. De cualquier forma, trae el documento original.",Acelera a chegada. Traga o cartão original de qualquer maneira.,可加快入住办理。无论是否提前提交，仍请携带证件原件。,screens/PublicCheckin.tsx,,translated
@@ -3724,6 +3728,7 @@ Logged by,Logged by,سجله,Registrado por,Registrado por,记录人,,,translate
 Logged on,Logged on,تاريخ التسجيل,Fecha de registro,Conectado,记录于,,,translated
 Login,Login,تسجيل الدخول,Inicio de sesión,Entrar,登录,,,translated
 "Login emails, one per line","Login emails, one per line",عناوين تسجيل الدخول، واحد في كل سطر,"Correos de acceso, uno por línea","E-mails de login, um por linha",登录邮箱，每行一个,screens/UnitOwners.tsx,,translated
+Logins,Logins,تسجيلات الدخول,Accesos,Logins,登录账号,screens/UnitOwners.tsx,,translated
 Logo,Logo,الشعار,Logotipo,Logotipo,标志,screens/BookingEngine.tsx,,translated
 Logout,Logout,تسجيل الخروج,Cierre de sesión,Sair,退出登录,,,translated
 Long Stay,Long Stay,إقامة طويلة,Estancia larga,Estadia longa,长住,,,translated
@@ -3796,6 +3801,7 @@ Maps to Folio Charge.charge_type for display on older lines.,Maps to Folio Charg
 Margin,Margin,الهامش,Margen,Margem,毛利率,screens/BanquetFunction.tsx; screens/RecipeManager.tsx; screens/banquet/Economics.tsx,,translated
 Margin on the market rate,Margin on the market rate,الهامش على سعر السوق,Margen sobre el tipo de mercado,Margem sobre a cotação de mercado,相对市场价的毛利,,,translated
 Mark {n} guests as VIP?,Mark {n} guests as VIP?,تعيين {n} من النزلاء كـ VIP؟,¿Marcar a {n} huéspedes como VIP?,Marcar {n} hóspedes como VIP?,将 {n} 位客人标记为 VIP？,screens/Guests.tsx,n,translated
+Mark {n} orders ready? Only orders in process move; the others are listed.,Mark {n} orders ready? Only orders in process move; the others are listed.,تحديد {n} من الطلبات كجاهزة؟ تنتقل الطلبات قيد المعالجة فقط، وتُدرج الأخرى.,¿Marcar {n} pedidos como listos? Solo se mueven los que están en proceso; los demás se listan.,Marcar {n} pedidos como prontos? Só os em processo avançam; os outros são listados.,将 {n} 个订单标记为已完成？只移动处理中的订单，其余的会列出。,screens/Laundry.tsx,n,translated
 Mark {status},Mark {status},تعليم كـ {status},Marcar como {status},Marcar {status},标记为{status},screens/HousekeepingBoard.tsx,status,translated
 Mark all read,Mark all read,تعليم الكل كمقروء,Marcar todo como leído,Marcar tudo como lido,全部标为已读,components/NotificationBell.tsx,,translated
 Mark as VIP,Mark as VIP,تعيين كـ VIP,Marcar como VIP,Marcar como VIP,标记为 VIP,screens/Guests.tsx,,translated
@@ -4099,7 +4105,7 @@ Nights out of service,Nights out of service,ليالٍ خارج الخدمة,Noc
 Nights short,Nights short,ليالٍ ناقصة,Noches de menos,Diárias a menos,缺少间夜,,,translated
 Nights sold,Nights sold,الليالي المباعة,Noches vendidas,Noites vendidas,已售间夜,components/RoomInsights.tsx,,translated
 Nights you leave alone keep the price they were booked at.,Nights you leave alone keep the price they were booked at.,الليالي التي لا تغيّرها تحتفظ بالسعر الذي حُجزت به.,Las noches que no modifique conservan el precio con el que se reservaron.,As noites que você não alterar mantêm o preço da reserva.,未改动的夜晚保持预订时的价格。,components/StayRates.tsx,,translated
-No,No,لا,No,Não,否,components/RoomDrawer.tsx; screens/AuditPack.tsx; screens/BanquetFunction.tsx; screens/EndOfDayWizard.tsx; screens/Reports.tsx; screens/Today.tsx,,translated
+No,No,لا,No,Não,否,components/RoomDrawer.tsx; screens/AuditPack.tsx; screens/BanquetFunction.tsx; screens/EndOfDayWizard.tsx; screens/Reports.tsx; screens/Today.tsx; screens/UnitOwners.tsx,,translated
 No {gateway} account yet?,No {gateway} account yet?,لا تملك حساب {gateway} بعد؟,¿Aún no tiene cuenta {gateway}?,Ainda não tem conta {gateway}?,还没有 {gateway} 账户？,screens/settings/cards.tsx,gateway,translated
 No account matches.,No account matches.,لا يوجد حساب مطابق.,Ninguna cuenta coincide.,Nenhuma conta corresponde.,无匹配账户。,screens/Receivables.tsx,,translated
 No activity yet - their story starts with the first booking.,No activity yet - their story starts with the first booking.,لا نشاط بعد، تبدأ قصته مع أول حجز.,Aún no hay actividad. El historial comienza con la primera reserva.,Nenhuma atividade ainda - a história deles começa com a primeira reserva.,暂无活动 - 其记录从首次预订开始。,screens/GuestJourney.tsx,,translated
@@ -4728,7 +4734,7 @@ Or pick another room,Or pick another room,أو اختر غرفة أخرى,O sele
 Or set the amount to 0: the stay goes on the bill and the guest pays at check-out.,Or set the amount to 0: the stay goes on the bill and the guest pays at check-out.,أو اجعل المبلغ 0: تُضاف الإقامة إلى الفاتورة ويدفع النزيل عند المغادرة.,También puede establecer el importe en 0: la estancia se carga a la cuenta y el huésped paga al registrar la salida.,Ou defina o valor como 0: a diária entra na fatura e o hóspede quita no check-out.,或将金额设为 0：住宿费用计入账单，宾客退房时支付。,components/BookingDialog.tsx,,translated
 Or skip: every booked night stays on the bill.,Or skip: every booked night stays on the bill.,أو تخطَّ هذه الخطوة: تبقى كل الليالي المحجوزة في الفاتورة.,O sáltalo: todas las noches reservadas quedan en la cuenta.,Ou ignore: todas as diárias reservadas permanecem na fatura.,或跳过：所有已订间夜保留在账单上。,components/CheckOutDialog.tsx,,translated
 "Or whole unit types: every unit of the type, including ones added later.","Or whole unit types: every unit of the type, including ones added later.",أو أنواع وحدات كاملة: كل وحدة من النوع، بما فيها ما يُضاف لاحقاً.,"O tipos de unidad completos: todas las unidades del tipo, incluidas las que se agreguen después.","Ou tipos de unidade inteiros: todas as unidades do tipo, incluindo as adicionadas depois.",或整个单元类型：该类型的所有单元，包括以后添加的。,screens/UnitOwners.tsx,,translated
-Order,Order,الطلب,Pedido,Encomenda,订单,,,translated
+Order,Order,الطلب,Pedido,Encomenda,订单,screens/Laundry.tsx,,translated
 Order {amount},Order {amount},طلب {amount},Pedido: {amount},Pedido {amount},订单 {amount},screens/Kitchen.tsx,amount,translated
 Order history,Order history,سجل الطلبات,Historial de pedidos,Histórico de pedidos,订单历史,screens/POS.tsx; screens/pos/OrderHistory.tsx,,translated
 Order items,Order items,عناصر الطلب,Artículos del pedido,Encomendar itens,订单项目,screens/pos/OpenBillsPopup.tsx,,translated
@@ -4825,7 +4831,7 @@ Owes {amount} · terms {n} days,Owes {amount} · terms {n} days,مستحق عل�
 owes {cur}{amount},owes {cur}{amount},مستحق عليه {cur}{amount},debe {cur}{amount},deve {cur}{amount},欠 {cur}{amount},screens/FolioView.tsx,cur amount,translated
 own stock,own stock,مخزون خاص,stock propio,estoque próprio,独立库存,screens/RecipeManager.tsx,,translated
 Own vehicle,Own vehicle,مركبة خاصة,Vehículo propio,Viatura própria,自驾,components/BookingDialog.tsx,,translated
-Owner,Owner,المالك,Propietario,Proprietário,业主,components/HkQuality.tsx,,translated
+Owner,Owner,المالك,Propietario,Proprietário,业主,components/HkQuality.tsx; screens/UnitOwners.tsx,,translated
 Owner for new cases,Owner for new cases,المسؤول عن الحالات الجديدة,Responsable de los casos nuevos,Responsável por novos casos,新工单负责人,components/HkQuality.tsx,,translated
 Owner name,Owner name,اسم المالك,Nombre del propietario,Nome do proprietário,业主姓名,screens/UnitOwners.tsx,,translated
 Owner stay,Owner stay,إقامة المالك,Estancia del propietario,Proprietário fica,业主住宿,,,translated
@@ -4906,7 +4912,7 @@ Pay within (days),Pay within (days),الدفع خلال (أيام),Pagar en (dí
 Payables,Payables,الذمم الدائنة,Cuentas por pagar,Contas a pagar,应付,screens/Payables.tsx,,translated
 Payee,Payee,المستفيد,Beneficiario,Beneficiário,收款方,screens/PettyCash.tsx,,translated
 Payload,Payload,الحمولة,Carga útil,Carga útil,载荷,screens/settings/WebhooksPage.tsx,,translated
-Payment,Payment,الدفع,Pago,Pagamento,收款,components/BookingDialog.tsx; components/CheckOutDialog.tsx; screens/PublicBooking.tsx,,translated
+Payment,Payment,الدفع,Pago,Pagamento,收款,components/BookingDialog.tsx; components/CheckOutDialog.tsx; screens/PublicBooking.tsx; screens/Recreation.tsx,,translated
 "Payment codes only: a payment mode such as Cash, Card or Bank Transfer. Payments in that mode book to this code.","Payment codes only: a payment mode such as Cash, Card or Bank Transfer. Payments in that mode book to this code.",لرموز الدفع فقط: طريقة دفع مثل نقداً أو بطاقة أو تحويل بنكي. تُقيَّد المدفوعات بهذه الطريقة على هذا الرمز.,"Solo para códigos de pago: un medio de pago como Efectivo, Tarjeta o Transferencia bancaria. Los pagos con ese medio se registran en este código.","Somente códigos de pagamento: um modo de pagamento como Dinheiro, Cartão ou Transferência Bancária. Os pagamentos nesse modo são lançados neste código.",仅用于收款代码：如现金、银行卡或银行转账等支付方式。该方式的收款将记入此代码。,,,translated
 Payment confirmed and posted.,Payment confirmed and posted.,تم تأكيد الدفعة وترحيلها.,Pago confirmado y registrado.,Pagamento confirmado e lançado.,收款已确认并入账。,screens/Receivables.tsx,,translated
 Payment failed,Payment failed,فشل الدفع,Pago fallido,Falha no pagamento,收款失败,,,translated
@@ -5239,7 +5245,7 @@ Proforma,Proforma,فاتورة أولية,Proforma,Pró-forma,形式发票,scree
 Promo code,Promo code,رمز ترويجي,Código promocional,Código promocional,促销码,components/FolioDiscount.tsx; screens/PublicBooking.tsx,,translated
 Promoted from waitlist,Promoted from waitlist,تمت الترقية من قائمة الانتظار,Reserva trasladada desde la lista de espera,Promovido da lista de espera,已从候补转为预订,,,translated
 Promotional flyer or banner for the package,Promotional flyer or banner for the package,نشرة أو لافتة ترويجية للباقة,Folleto o banner promocional del paquete,Panfleto ou banner promocional do pacote,套餐的宣传单或横幅,,,translated
-Properties,Properties,العقارات,Alojamientos,Propriedades,酒店,AppShell.tsx; screens/Dashboard.tsx,,translated
+Properties,Properties,العقارات,Alojamientos,Propriedades,酒店,AppShell.tsx; screens/CRS.tsx; screens/Dashboard.tsx,,translated
 Properties in India keep their accounts in INR.,Properties in India keep their accounts in INR.,تحتفظ المنشآت في الهند بحساباتها بالروبية الهندية (INR).,Los establecimientos en India llevan sus cuentas en INR.,As propriedades na Índia mantêm as contas em INR.,印度的物业以 INR（印度卢比）记账。,screens/settings/SettingsHub.tsx,,translated
 Property,Property,العقار,Alojamiento,Propriedade,酒店,screens/Dashboard.tsx; screens/EndOfDay.tsx; screens/Owner.tsx,,translated
 Property {0} not found,Property {0} not found,,,,,../../kamra/onboarding.py,0,needs_translation
@@ -5509,6 +5515,7 @@ Remind me later,Remind me later,ذكّرني لاحقاً,Recordármelo más tar
 "Remote AI providers need a public HTTPS URL to reach this hotel. For a local site, use a local MCP client or the stdio sidecar.","Remote AI providers need a public HTTPS URL to reach this hotel. For a local site, use a local MCP client or the stdio sidecar.",يحتاج مزوّدو الذكاء الاصطناعي عن بُعد إلى عنوان HTTPS عام للوصول إلى هذا الفندق. للموقع المحلي، استخدم عميل MCP محلياً أو محوّل stdio.,"Los proveedores de IA remotos necesitan una URL HTTPS pública para acceder a este hotel. Para una instalación local, utilice un cliente MCP local o el adaptador stdio.","Provedores de IA remotos precisam de uma URL HTTPS pública para acessar este hotel. Para uma instalação local, use um cliente MCP local ou o adaptador stdio.",远程 AI 提供商需公网 HTTPS 地址才能访问本酒店。本地站点请使用本地 MCP 客户端或 stdio sidecar。,screens/Agents.tsx,,translated
 Remove,Remove,إزالة,Eliminar,Remover,移除,components/CheckInGuests.tsx; components/GuestDocuments.tsx; components/HkMedia.tsx; components/MadeRecipe.tsx; screens/HkApp.tsx; screens/KitchenPrinters.tsx; screens/POS.tsx; screens/PublicCheckin.tsx; screens/Setup.tsx,,translated
 Remove (not sent to the kitchen),Remove (not sent to the kitchen),إزالة (لم يُرسل إلى المطبخ),Quitar (no enviado a la cocina),Retirar (não enviar para a cozinha),移除（未发送至厨房）,screens/POS.tsx; screens/pos/OpenBillsPopup.tsx,,translated
+Remove {n} printers? Their KOTs go back to each till.,Remove {n} printers? Their KOTs go back to each till.,إزالة {n} من الطابعات؟ تعود طلبات المطبخ الخاصة بها إلى كل صندوق.,¿Quitar {n} impresoras? Sus comandas vuelven a cada caja.,Remover {n} impressoras? Os pedidos de cozinha voltam para cada caixa.,移除 {n} 台打印机？它们的厨房单会回到各收银台打印。,screens/KitchenPrinters.tsx,n,translated
 Remove {name},Remove {name},إزالة {name},Quitar a {name},Remover {name},移除 {name},components/CheckInGuests.tsx,name,translated
 Remove {name}?,Remove {name}?,إزالة {name}؟,¿Quitar a {name}?,Remover {name}?,移除 {name}？,components/CheckInGuests.tsx,name,translated
 Remove {name}? Is this guest an adult or a child? Charges for extra guests are recalculated.,Remove {name}? Is this guest an adult or a child? Charges for extra guests are recalculated.,إزالة {name}؟ هل هذا الضيف بالغ أم طفل؟ تُعاد حساب رسوم الضيوف الإضافيين.,¿Quitar a {name}? ¿Es adulto o niño? Los cargos por huéspedes adicionales se recalculan.,Remover {name}? Este hóspede é adulto ou criança? As cobranças por hóspedes extras são recalculadas.,移除 {name}？这位客人是成人还是儿童？加人费用将重新计算。,components/CheckInGuests.tsx,name,translated
@@ -5843,6 +5850,7 @@ Sales by outlet,Sales by outlet,المبيعات حسب المنفذ,Ventas por 
 Sales by tender,Sales by tender,المبيعات حسب وسيلة الدفع,Ventas por medio de pago,Vendas por concurso,按支付方式统计销售,screens/PosDashboard.tsx,,translated
 Sales follow-up,Sales follow-up,متابعة المبيعات,Seguimiento de ventas,Acompanhamento de vendas,销售跟进,,,translated
 Sales Ledger Amount,Sales Ledger Amount,مبلغ دفتر المبيعات,Importe de ventas en el libro contable,Valor do livro de vendas,销售分类账金额,,,translated
+Sales owner,Sales owner,مسؤول المبيعات,Responsable de ventas,Responsável de vendas,销售负责人,screens/Banquet.tsx,,translated
 Sales summary,Sales summary,ملخص المبيعات,Resumen de ventas,Resumo de vendas,销售汇总,,,translated
 Same as room 1,Same as room 1,مثل الغرفة 1,Igual que la habitación 1,Igual ao quarto 1,与 1 号房相同,components/RateOptions.tsx,,translated
 Same price every night,Same price every night,السعر نفسه كل ليلة,Mismo precio todas las noches,Mesmo preço todas as noites,每晚同价,components/StayRates.tsx,,translated
@@ -5965,12 +5973,12 @@ See prices,See prices,عرض الأسعار,Ver precios,Ver preços,查看价格
 See rooms and prices,See rooms and prices,عرض الغرف والأسعار,Ver habitaciones y precios,Ver quartos e preços,查看客房与房价,screens/PublicBooking.tsx,,translated
 See what is left,See what is left,عرض ما تبقى,Ver lo que queda,Veja o que sobrou,查看剩余,components/SetupNag.tsx,,translated
 Select,Select,اختر,Seleccionar,Selecione,选择,components/BookingDialog.tsx; components/PhoneInput.tsx; screens/FolioView.tsx; screens/PublicBooking.tsx; screens/Setup.tsx,,translated
-Select {name},Select {name},تحديد {name},Seleccionar {name},Selecionar {name},选择 {name},components/ResourceScreen.tsx; components/ui/data-table.tsx; screens/CashierSessions.tsx; screens/FolioHistory.tsx; screens/Guests.tsx; screens/InHouse.tsx; screens/Payables.tsx; screens/PettyCash.tsx; screens/Tickets.tsx; screens/Today.tsx; screens/VoidAllowanceReport.tsx,name,translated
+Select {name},Select {name},تحديد {name},Seleccionar {name},Selecionar {name},选择 {name},components/ResourceScreen.tsx; components/ui/data-table.tsx; screens/Banquet.tsx; screens/CRS.tsx; screens/CashierSessions.tsx; screens/FolioHistory.tsx; screens/Guests.tsx; screens/InHouse.tsx; screens/KitchenPrinters.tsx; screens/Laundry.tsx; screens/Payables.tsx; screens/PettyCash.tsx; screens/Recreation.tsx; screens/Tickets.tsx; screens/Today.tsx; screens/UnitOwners.tsx; screens/VoidAllowanceReport.tsx,name,translated
 Select {v0},Select {v0},تحديد {v0},Seleccionar {v0},Selecionar {v0},选择 {v0},screens/Receivables.tsx,v0,translated
 Select a bill on the left to see every line.,Select a bill on the left to see every line.,اختر فاتورة على اليسار لعرض كل البنود.,Seleccione una cuenta a la izquierda para ver cada línea.,Selecione uma fatura à esquerda para ver cada linha.,在左侧选择账单查看全部行项。,screens/pos/OpenBillsPopup.tsx,,translated
 Select a calling code.,Select a calling code.,اختر رمز الاتصال الدولي.,Seleccione un prefijo telefónico.,Selecione um código de chamada.,请选择呼叫代码。,components/PhoneInput.tsx,,translated
 Select a room and rate to see your total here.,Select a room and rate to see your total here.,اختر غرفة وسعرًا لترى المجموع هنا.,Seleccione una habitación y una tarifa para ver aquí el total.,Selecione um quarto e uma tarifa para ver aqui o total.,选择客房与房价后在此查看合计。,screens/PublicBooking.tsx,,translated
-Select all,Select all,تحديد الكل,Seleccionar todo,Selecionar tudo,全选,components/ResourceScreen.tsx; components/ui/data-table.tsx; screens/CashierSessions.tsx; screens/FolioHistory.tsx; screens/Guests.tsx; screens/InHouse.tsx; screens/Payables.tsx; screens/PettyCash.tsx; screens/Tickets.tsx; screens/Today.tsx; screens/VoidAllowanceReport.tsx,,translated
+Select all,Select all,تحديد الكل,Seleccionar todo,Selecionar tudo,全选,components/ResourceScreen.tsx; components/ui/data-table.tsx; screens/Banquet.tsx; screens/CRS.tsx; screens/CashierSessions.tsx; screens/FolioHistory.tsx; screens/Guests.tsx; screens/InHouse.tsx; screens/Payables.tsx; screens/PettyCash.tsx; screens/Recreation.tsx; screens/Tickets.tsx; screens/Today.tsx; screens/VoidAllowanceReport.tsx,,translated
 Select all {n},Select all {n},تحديد الكل ({n}),Seleccionar las {n},Selecionar todas as {n},全选 {n} 项,screens/Receivables.tsx,n,translated
 Select charge,Select charge,اختر الرسوم,Seleccionar cargo,Selecione a cobrança,选择费用,screens/FolioView.tsx,,translated
 Select items from the menu,Select items from the menu,اختر أصنافاً من القائمة,Seleccione artículos del menú,Selecione itens do menu,从菜单中选择项目,screens/POS.tsx,,translated
@@ -5987,6 +5995,7 @@ Sells alcohol,Sells alcohol,يبيع المشروبات الكحولية,Vende a
 Seminar,Seminar,ندوة,Seminario,Seminário,研讨会,,,translated
 Send,Send,إرسال,Enviar,Enviar,发送,components/HelpPanel.tsx; screens/Assistant.tsx; screens/WhatsAppChat.tsx,,translated
 Send {cur}{amount} to,Send {cur}{amount} to,أرسل {cur}{amount} إلى,Enviar {cur}{amount} a,Envie {cur}{amount} para,发送 {cur}{amount} 至,screens/FolioView.tsx,cur amount,translated
+Send {n} orders to the laundry? Only collected orders move; the others are listed.,Send {n} orders to the laundry? Only collected orders move; the others are listed.,إرسال {n} من الطلبات إلى المغسلة؟ تنتقل الطلبات المستلمة فقط، وتُدرج الأخرى.,¿Enviar {n} pedidos a la lavandería? Solo se mueven los recogidos; los demás se listan.,Enviar {n} pedidos para a lavanderia? Só os recolhidos avançam; os outros são listados.,将 {n} 个订单送去洗衣？只移动已收取的订单，其余的会列出。,screens/Laundry.tsx,n,translated
 Send & print,Send & print,إرسال وطباعة,Enviar e imprimir,Enviar e imprimir,发送并打印,screens/POS.tsx,,translated
 Send a reminder or log a payment promise.,Send a reminder or log a payment promise.,أرسل تذكيراً أو سجّل وعداً بالدفع.,Envíe un recordatorio o registre una promesa de pago.,Envie um lembrete ou registre uma promessa de pagamento.,发送提醒或记录付款承诺。,,,translated
 Send and print,Send and print,إرسال وطباعة,Enviar e imprimir,Enviar e imprimir,发送并打印,,,translated
@@ -6136,6 +6145,7 @@ Show {n} deactivated,Show {n} deactivated,عرض {n} معطّلين,Mostrar pers
 Show a reservation from,Show a reservation from,عرض حجز من,Mostrar una reserva desde,Mostrar uma reserva de,显示以下来源的预订,,,translated
 Show all pages,Show all pages,عرض كل الصفحات,Mostrar todas las páginas,Mostrar todas as páginas,显示所有页面,,,translated
 Show closed,Show closed,إظهار المغلق,Mostrar cerrados,Mostra encerrada,显示已关闭,,,translated
+Show guest contact,Show guest contact,إظهار بيانات اتصال الضيف,Mostrar contacto del huésped,Mostrar contato do hóspede,显示客人联系方式,screens/UnitOwners.tsx,,translated
 Show guest name and phone,Show guest name and phone,إظهار اسم النزيل وهاتفه,Mostrar nombre y teléfono del huésped,Mostrar nome e telefone do hóspede,显示客人姓名和电话,screens/UnitOwners.tsx,,translated
 Show in,Show in,عرض بـ,Mostrar en,Mostrar em,显示于,screens/FolioView.tsx,,translated
 Show labels,Show labels,,,,,AppShell.tsx,,needs_translation
@@ -6318,7 +6328,7 @@ statements,statements,كشوف الحساب,los estados de cuenta,os extratos,�
 Station,Station,المحطة,Estación,Estação,出品档口,screens/MenuImport.tsx,,translated
 Stationery,Stationery,القرطاسية,Papelería,Papelaria,文具,,,translated
 Statistics (month to date),Statistics (month to date),إحصاءات (من بداية الشهر),Estadísticas (acumulado del mes),Estatísticas (acumulado no mês),统计（本月至今）,screens/Dashboard.tsx,,translated
-Status,Status,الحالة,Estado,Estado,状态,components/GroupControl.tsx; components/RoomDrawer.tsx; screens/Agents.tsx; screens/Banquet.tsx; screens/BanquetDocument.tsx; screens/BanquetRegisters.tsx; screens/Billing.tsx; screens/CashierSessions.tsx; screens/CashierShiftReport.tsx; screens/EndOfDay.tsx; screens/FolioHistory.tsx; screens/GoLiveImport.tsx; screens/Inventory.tsx; screens/Laundry.tsx; screens/Ledgers.tsx; screens/Payables.tsx; screens/Tickets.tsx; screens/pos/OrderHistory.tsx,,translated
+Status,Status,الحالة,Estado,Estado,状态,components/GroupControl.tsx; components/RoomDrawer.tsx; screens/Agents.tsx; screens/Banquet.tsx; screens/BanquetDocument.tsx; screens/BanquetRegisters.tsx; screens/Billing.tsx; screens/CRS.tsx; screens/CashierSessions.tsx; screens/CashierShiftReport.tsx; screens/EndOfDay.tsx; screens/FolioHistory.tsx; screens/GoLiveImport.tsx; screens/Inventory.tsx; screens/Laundry.tsx; screens/Ledgers.tsx; screens/Payables.tsx; screens/Tickets.tsx; screens/pos/OrderHistory.tsx,,translated
 Status changes ({n}),Status changes ({n}),تغييرات الحالة ({n}),Cambios de estado ({n}),Mudanças de status ({n}),状态变更（{n}）,components/RoomDrawer.tsx,n,translated
 Status of each printer. Add or edit under F&B → Printers.,Status of each printer. Add or edit under F&B → Printers.,حالة كل طابعة. أضف أو عدّل من الأطعمة والمشروبات → الطابعات.,Estado de cada impresora. Agregue o edite impresoras en Alimentos y bebidas → Impresoras.,Status de cada impressora. Adicione ou edite em F&B → Impressoras.,各打印机状态。在餐饮 → 打印机中添加或编辑。,screens/settings/cards.tsx,,translated
 Stay,Stay,إقامة,Estancia,Estadia,住宿,screens/Billing.tsx; screens/FolioView.tsx; screens/GroupQuotation.tsx; screens/InHouse.tsx; screens/RegistrationCard.tsx; screens/ReservationDetail.tsx; screens/Today.tsx,,translated
@@ -6547,6 +6557,7 @@ Test mode,Test mode,وضع الاختبار,Modo de prueba,Modo de teste,测试�
 TEST PAGE,TEST PAGE,صفحة اختبار,PÁGINA DE PRUEBA,PÁGINA DE TESTE,测试页,lib/thermal.ts,,translated
 Test page sent to {ip}.,Test page sent to {ip}.,أُرسلت صفحة الاختبار إلى {ip}.,Página de prueba enviada a {ip}.,Página de teste enviada para {ip}.,测试页已发送至 {ip}。,screens/KitchenPrinters.tsx,ip,translated
 Test page sent. It prints on the kitchen screen set to print for {printer}.,Test page sent. It prints on the kitchen screen set to print for {printer}.,أُرسلت صفحة الاختبار. ستُطبع من شاشة المطبخ المعيّنة للطباعة إلى {printer}.,Página de prueba enviada. Se imprimirá desde la pantalla de cocina configurada para la impresora {printer}.,Página de teste enviada. Ele é impresso na tela da cozinha configurada para imprimir para {printer}.,测试页已发送，将在设置为 {printer} 打印的厨房屏上打印。,screens/KitchenPrinters.tsx,printer,translated
+Test pages sent to {n} printers.,Test pages sent to {n} printers.,أُرسلت صفحات اختبار إلى {n} من الطابعات.,Páginas de prueba enviadas a {n} impresoras.,Páginas de teste enviadas para {n} impressoras.,已向 {n} 台打印机发送测试页。,screens/KitchenPrinters.tsx,n,translated
 Test print,Test print,طباعة تجريبية,Impresión de prueba,Impressão de teste,测试打印,screens/KitchenPrinters.tsx,,translated
 Test sound,Test sound,جرّب الصوت,Probar sonido,Teste de som,测试提示音,components/AlertSettings.tsx,,translated
 Testing…,Testing…,جارٍ الاختبار…,Probando...,Testando…,测试中…,screens/settings/cards.tsx,,translated
@@ -6891,6 +6902,7 @@ Treatment name,Treatment name,اسم العلاج,Nombre del tratamiento,Nome do
 Treatments and therapists,Treatments and therapists,العلاجات والمعالجون,Tratamientos y terapeutas,Tratamentos e terapeutas,疗程与理疗师,screens/Recreation.tsx,,translated
 Trial balance,Trial balance,ميزان المراجعة,Balance de comprobación,Balancete,试算平衡表,,,translated
 Trigger,Trigger,المشغّل,Origen de la ejecución,Gatilho,触发条件,screens/EndOfDay.tsx,,translated
+Trip,Trip,رحلة,Viaje,Viagem,行程,screens/CRS.tsx,,translated
 Trip {ref},Trip {ref},الرحلة {ref},Viaje {ref},Viagem {ref},行程 {ref},screens/CRS.tsx,ref,translated
 Trip {ref} booked: {n} stays.,Trip {ref} booked: {n} stays.,تم حجز الرحلة {ref}: {n} إقامات.,Viaje {ref} reservado: {n} estancias.,Viagem {ref} reservada: {n} estadias.,行程 {ref} 已预订：{n} 段住宿。,screens/CRS.tsx,ref n,translated
 TRIP CONFIRMATION,TRIP CONFIRMATION,تأكيد الرحلة,CONFIRMACIÓN DEL VIAJE,CONFIRMAÇÃO DA VIAGEM,行程确认单,screens/TripConfirmation.tsx,,translated
@@ -6917,7 +6929,7 @@ Two functions can share a hall morning and evening - only a real overlap in hour
 "Two-way OTA sync through a channel manager. Bring your own Channex.io account (self-serve, covers Booking.com / Agoda / Expedia / Airbnb); STAAH and AioSell adapters activate with their partner credentials. Map your room types under OTA Room Mappings, then availability and rates push automatically every hour and after every booking - and their bookings land as reservations here.","Two-way OTA sync through a channel manager. Bring your own Channex.io account (self-serve, covers Booking.com / Agoda / Expedia / Airbnb); STAAH and AioSell adapters activate with their partner credentials. Map your room types under OTA Room Mappings, then availability and rates push automatically every hour and after every booking - and their bookings land as reservations here.",مزامنة ثنائية مع OTA عبر مدير القنوات. استخدم حسابك الخاص في Channex.io (خدمة ذاتية، تغطي Booking.com / Agoda / Expedia / Airbnb)؛ وتُفعَّل محوّلات STAAH وAioSell ببيانات اعتماد الشريك. اربط أنواع غرفك في ربط غرف OTA، ثم تُرسل الإتاحة والأسعار تلقائيًا كل ساعة وبعد كل حجز، وتصل حجوزاتها هنا كحجوزات.,"Sincronización con agencias en línea mediante un gestor de canales. Use su cuenta de Channex.io (Booking.com, Agoda, Expedia o Airbnb); STAAH y AioSell requieren credenciales de sus socios. Vincule los tipos de habitación en Correspondencias OTA. La disponibilidad y las tarifas se envían cada hora y después de cada reserva; las reservas externas llegan aquí automáticamente.","Sincronização OTA bidirecional por meio de um gerenciador de canais. Traga sua própria conta Channex.io (autoatendimento, abrange Booking.com / Agoda / Expedia / Airbnb); Os adaptadores STAAH e AioSell são ativados com suas credenciais de parceiro. Mapeie seus tipos de quartos em mapeamentos de quartos OTA e, em seguida, a disponibilidade e as tarifas são enviadas automaticamente a cada hora e após cada reserva - e suas reservas chegam como reservas aqui.",通过渠道管理器实现 OTA 双向同步。自带 Channex.io 账户（自助开通，覆盖 Booking.com / Agoda / Expedia / Airbnb）；STAAH 与 AioSell 适配器使用合作方凭证激活。在「OTA 房型映射」中映射房型后，可售房与房价每小时及每次预订后自动推送，OTA 预订也会同步为本系统的预订单。,,,translated
 Txn codes,Txn codes,رموز المعاملات,Códigos de transacción,Códigos Txn,交易代码,,,translated
 Txns,Txns,المعاملات,Movimientos,Txns,交易,screens/CashierShiftReport.tsx,,translated
-Type,Type,النوع,Tipo,Digite,类型,components/RoomInsights.tsx; components/RoomStayPanels.tsx; screens/Banquet.tsx; screens/BanquetFunction.tsx; screens/MenuImport.tsx; screens/pos/OrderHistory.tsx; screens/pos/PosSidePanel.tsx,,translated
+Type,Type,النوع,Tipo,Digite,类型,components/RoomInsights.tsx; components/RoomStayPanels.tsx; screens/Banquet.tsx; screens/BanquetFunction.tsx; screens/Laundry.tsx; screens/MenuImport.tsx; screens/pos/OrderHistory.tsx; screens/pos/PosSidePanel.tsx,,translated
 Type a price to set a night by hand. Up and down arrows move between nights; Alt+Backspace returns a night to BAR.,Type a price to set a night by hand. Up and down arrows move between nights; Alt+Backspace returns a night to BAR.,اكتب سعراً لتحديد ليلة يدوياً. أسهم الأعلى والأسفل تنقل بين الليالي؛ Alt+Backspace يعيد الليلة إلى BAR.,Escriba un precio para fijar una noche manualmente. Las flechas arriba y abajo se mueven entre noches; Alt+Retroceso devuelve una noche a BAR.,Digite um preço para definir uma noite manualmente. As setas para cima e para baixo navegam entre as noites; Alt+Backspace volta a noite para a BAR.,输入价格即可手动设定某晚房价。上下方向键在各晚之间移动；Alt+Backspace 将该晚恢复为最优可用房价。,components/RateOptions.tsx,,translated
 Type the guest's name first.,Type the guest's name first.,اكتب اسم الضيف أولًا.,Escribe primero el nombre del huésped.,Digite primeiro o nome do hóspede.,请先输入宾客姓名。,components/CheckInGuests.tsx,,translated
 Type the room number or the guest's name,Type the room number or the guest's name,اكتب رقم الغرفة أو اسم الضيف,Escriba el número de habitación o el nombre del huésped,Digite o número do quarto ou o nome do hóspede,输入房号或宾客姓名,components/CommandPalette.tsx,,translated
@@ -6942,7 +6954,9 @@ Unit kind,Unit kind,نوع الوحدة,Tipo de unidad,Tipo de unidade,单元类
 Unit owners,Unit owners,ملاك الوحدات,Propietarios de unidades,Proprietários de unidades,单元业主,screens/UnitOwners.tsx,,translated
 Unit type,Unit type,نوع الوحدة,Tipo de unidad,Tipo de unidade,单元类型,screens/UnitOwners.tsx,,translated
 unit types,unit types,أنواع الوحدات,tipos de unidad,tipos de unidade,单元类型,screens/UnitOwners.tsx,,translated
+Unit types,Unit types,أنواع الوحدات,Tipos de unidad,Tipos de unidade,单元类型,screens/UnitOwners.tsx,,translated
 units,units,وحدات,unidades,unidades,单元,screens/UnitOwners.tsx,,translated
+Units,Units,الوحدات,Unidades,Unidades,单元,screens/UnitOwners.tsx,,translated
 Units owned,Units owned,الوحدات المملوكة,Unidades en propiedad,Unidades próprias,拥有数量,screens/BanquetCatalogue.tsx,,translated
 Unknown,Unknown,غير معروف,Desconocido,Desconhecido,未知,,,translated
 Unknown check: {v0},Unknown check: {v0},فحص غير معروف: {v0},Comprobación desconocida: {v0},Verificação desconhecida: {v0},未知检查：{v0},,v0,translated
@@ -7297,7 +7311,7 @@ Which section cooks it,Which section cooks it,القسم الذي يطهوه,Sec
 Which system is this export from?,Which system is this export from?,من أي نظام هذا التصدير؟,¿Desde qué sistema se exporta?,De qual sistema é essa exportação?,此导出文件来自哪个系统？,screens/GoLiveImport.tsx,,translated
 Which table?,Which table?,أي طاولة؟,¿Qué mesa?,Qual mesa?,哪张桌台？,components/AgentGuide.tsx,,translated
 Which waitlisted guests can I now give a room?,Which waitlisted guests can I now give a room?,أي ضيوف قائمة الانتظار يمكنني الآن منحهم غرفة؟,¿A qué huéspedes en lista de espera puedo asignar ahora una habitación?,A quais hóspedes da lista de espera posso dar um quarto agora?,现在可以给哪些候补宾客分配客房？,,,translated
-Who,Who,من,Quién,Quem,谁,screens/Agents.tsx,,translated
+Who,Who,من,Quién,Quem,谁,screens/Agents.tsx; screens/Recreation.tsx,,translated
 "Who agreed it, and why (required)","Who agreed it, and why (required)",من وافق عليه، ولماذا (مطلوب),Quién lo acordó y por qué (obligatorio),Quem concordou e porquê (obrigatório),由谁同意及原因（必填）,components/BookingDialog.tsx,,translated
 "Who approves an allowance the desk asks for. Until approved it stays off the bill. A manager approves on the spot with their PIN, or later from Allowances to approve. AI agents can ask, never approve.","Who approves an allowance the desk asks for. Until approved it stays off the bill. A manager approves on the spot with their PIN, or later from Allowances to approve. AI agents can ask, never approve.",من يوافق على خصم يطلبه الاستقبال. لا يدخل الفاتورة حتى تتم الموافقة. يوافق المدير فورًا برمز PIN الخاص به، أو لاحقًا من خصومات بانتظار الموافقة. وكلاء الذكاء الاصطناعي يمكنهم الطلب، ولا يمكنهم الموافقة أبدًا.,"Quién aprueba un ajuste que pide la recepción. Hasta que se aprueba no entra en la cuenta. Un gerente lo aprueba en el momento con su PIN, o después desde Ajustes por aprobar. Los agentes de IA pueden pedirlo, nunca aprobarlo.","Quem aprova um abatimento solicitado pela recepção. Até a aprovação, o item fica fora da fatura. Um gerente aprova na hora com seu PIN, ou depois em Abatimentos a aprovar. Agentes de IA nunca podem aprovar.",前台申请的减免由谁批准。批准前不计入账单。经理可当场用 PIN 批准，或稍后在「待批准减免」中处理。AI 智能体可申请，但不能批准。,,,translated
 "Who are you looking for? Type the guest's name, room number or booking number.","Who are you looking for? Type the guest's name, room number or booking number.",عمّن تبحث؟ اكتب اسم الضيف أو رقم الغرفة أو رقم الحجز.,"¿A quién busca? Escriba el nombre del huésped, el número de habitación o el número de reserva.","Quem você está procurando? Digite o nome do hóspede, número do quarto ou número da reserva.",要查找谁？请输入宾客姓名、房号或预订号。,components/AgentGuide.tsx,,translated
@@ -7378,7 +7392,7 @@ wrong tries,wrong tries,محاولات خاطئة,intentos incorrectos,tentativa
 x regular,x regular,أضعاف السعر العادي,veces la normal,x normal,× 常规价,,,translated
 Year,Year,سنة,Año,Ano,年,screens/Recreation.tsx,,translated
 Year to date,Year to date,منذ بداية السنة,Acumulado del año,Acumulado do ano,本年至今,screens/Dashboard.tsx,,translated
-Yes,Yes,نعم,Sí,Sim,是,components/RoomDrawer.tsx; screens/AuditPack.tsx; screens/BanquetFunction.tsx; screens/EndOfDayWizard.tsx; screens/Reports.tsx; screens/Today.tsx,,translated
+Yes,Yes,نعم,Sí,Sim,是,components/RoomDrawer.tsx; screens/AuditPack.tsx; screens/BanquetFunction.tsx; screens/EndOfDayWizard.tsx; screens/Reports.tsx; screens/Today.tsx; screens/UnitOwners.tsx,,translated
 "Yes, refund {amount}","Yes, refund {amount}",نعم، رد {amount},"Sí, reembolsar {amount}","Sim, reembolsar {amount}",是，退款 {amount},screens/pos/RefundDialog.tsx,amount,translated
 yesterday,yesterday,أمس,ayer,ontem,昨天,screens/Inventory.tsx,,translated
 Yesterday,Yesterday,أمس,Ayer,Ontem,昨天,screens/Owner.tsx; screens/StockSummary.tsx; screens/pos/OrderHistory.tsx,,translated

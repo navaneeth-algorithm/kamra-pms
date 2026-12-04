@@ -7397,5 +7397,19 @@
   "It is {status}, not awaiting approval.": "यह {status} है, स्वीकृति की प्रतीक्षा में नहीं।",
   "Batch print": "बैच प्रिंट",
   "Record a reprint for {n} folios?": "{n} फोलियो का पुनर्मुद्रण दर्ज करें?",
-  "Closed on": "बंद होने की तिथि"
+  "Closed on": "बंद होने की तिथि",
+  "End date": "समाप्ति तिथि",
+  "Follow up": "फ़ॉलो-अप",
+  "Sales owner": "बिक्री प्रभारी",
+  "Trip": "यात्रा",
+  "Check out {n} people?": "{n} लोगों को चेक आउट करें?",
+  "It is {status}, not {from}.": "यह {status} है, {from} नहीं।",
+  "Send {n} orders to the laundry? Only collected orders move; the others are listed.": "{n} ऑर्डर लॉन्ड्री भेजें? केवल एकत्रित ऑर्डर आगे बढ़ेंगे; बाकी सूचीबद्ध होंगे।",
+  "Mark {n} orders ready? Only orders in process move; the others are listed.": "{n} ऑर्डर तैयार चिह्नित करें? केवल प्रक्रिया में चल रहे ऑर्डर आगे बढ़ेंगे; बाकी सूचीबद्ध होंगे।",
+  "Units": "यूनिट",
+  "Unit types": "यूनिट प्रकार",
+  "Logins": "लॉगिन",
+  "Show guest contact": "अतिथि संपर्क दिखाएँ",
+  "Test pages sent to {n} printers.": "{n} प्रिंटरों को टेस्ट पेज भेजे गए।",
+  "Remove {n} printers? Their KOTs go back to each till.": "{n} प्रिंटर हटाएँ? उनके KOT फिर से हर टिल पर छपेंगे।"
 }

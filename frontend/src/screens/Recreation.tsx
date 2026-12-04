@@ -12,6 +12,17 @@ import { call, getCurrentProperty, serverError } from "../lib/api"
 import { listResource } from "../lib/resource"
 import { useAuth } from "../lib/auth"
 import { useT } from "../lib/i18n"
+import { LogOut } from "lucide-react"
+import { downloadCsv } from "../lib/csv"
+import {
+  PrimaryAction,
+  SelectBox,
+  copySelectedAction,
+  exportSelectedAction,
+  runEach,
+  useRowSelection,
+  type BulkAction,
+} from "../components/ui/row-selection"
 
 const ADMIN = ["Hotel Admin", "System Manager", "Administrator"]
 
@@ -109,6 +120,35 @@ export default function Recreation() {
   }
 
   const guest = who.startsWith("res:")
+
+  // tick the people inside and see them out together at closing time
+  const inside = tab === "desk" ? desk?.visits ?? [] : []
+  const selection = useRowSelection<Visit>(inside, (v) => v.name, [tab, property])
+  const headState = selection.state(inside)
+  const visitTable = (list: Visit[]) => ({
+    header: [t("Who"), t("Facility"), t("Payment"), t("Amount")],
+    rows: list.map((v) => [v.who, v.facility_name, v.payment_mode, v.amount]),
+  })
+  const visitActions: BulkAction<Visit>[] = [
+    exportSelectedAction<Visit>((list) => {
+      const { header, rows } = visitTable(list)
+      downloadCsv(`recreation-inside-${todayPlus(0)}`, header, rows)
+    }),
+    copySelectedAction<Visit>(visitTable),
+    {
+      key: "check-out",
+      label: t("Check out"),
+      icon: <LogOut className="size-4" aria-hidden />,
+      kind: "change",
+      confirm: (list) => t("Check out {n} people?", { n: list.length }),
+      run: async (list) => {
+        const out = await runEach(list, (v) => ({ key: v.name, label: `${v.who} · ${v.facility_name}` }),
+          (v) => call("kamra.recreation.check_out", { visit: v.name }), serverError)
+        load()
+        return out
+      },
+    },
+  ]
   return (
     <div className="mx-auto max-w-4xl space-y-4 p-4">
       <h1 className="text-lg font-semibold text-zinc-900">{t("Recreation")}</h1>
@@ -191,10 +231,20 @@ export default function Recreation() {
             void act(() => call("kamra.recreation.check_in_by_pass", { facility, code }))
           }} />
       </div>
+      <PrimaryAction selected={selection.selected} onClear={selection.clear} actions={visitActions} topBar />
+      {inside.length > 1 && (
+        <label className="flex items-center gap-2 px-3 text-xs text-zinc-500">
+          <SelectBox checked={headState === "all"} indeterminate={headState === "some"}
+            onChange={() => selection.toggleAll(inside)} label={t("Select all")} />
+          {t("Select all")}
+        </label>
+      )}
       <ul className="space-y-2">
         {(desk?.visits ?? []).map((v) => (
-          <li key={v.name} className="flex items-center justify-between rounded-2xl border border-zinc-200 bg-white p-3 text-sm">
-            <div>
+          <li key={v.name} className="flex items-center justify-between gap-3 rounded-2xl border border-zinc-200 bg-white p-3 text-sm">
+            <SelectBox checked={selection.isSelected(v)} onChange={() => selection.toggle(v)}
+              label={t("Select {name}", { name: v.who })} />
+            <div className="min-w-0 flex-1">
               <div className="font-medium">{v.who}</div>
               <div className="text-zinc-500">{v.facility_name} · {v.payment_mode}{v.amount ? ` · ${v.amount}` : ""}</div>
             </div>

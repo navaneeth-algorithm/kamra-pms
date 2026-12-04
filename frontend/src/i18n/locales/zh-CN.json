@@ -7397,5 +7397,19 @@
   "It is {status}, not awaiting approval.": "状态为 {status}，不在待审批中。",
   "Batch print": "批量打印",
   "Record a reprint for {n} folios?": "为 {n} 个账夹记录重印？",
-  "Closed on": "关闭日期"
+  "Closed on": "关闭日期",
+  "End date": "结束日期",
+  "Follow up": "跟进",
+  "Sales owner": "销售负责人",
+  "Trip": "行程",
+  "Check out {n} people?": "为 {n} 人办理离场？",
+  "It is {status}, not {from}.": "状态为 {status}，不是 {from}。",
+  "Send {n} orders to the laundry? Only collected orders move; the others are listed.": "将 {n} 个订单送去洗衣？只移动已收取的订单，其余的会列出。",
+  "Mark {n} orders ready? Only orders in process move; the others are listed.": "将 {n} 个订单标记为已完成？只移动处理中的订单，其余的会列出。",
+  "Units": "单元",
+  "Unit types": "单元类型",
+  "Logins": "登录账号",
+  "Show guest contact": "显示客人联系方式",
+  "Test pages sent to {n} printers.": "已向 {n} 台打印机发送测试页。",
+  "Remove {n} printers? Their KOTs go back to each till.": "移除 {n} 台打印机？它们的厨房单会回到各收银台打印。"
 }

@@ -7397,5 +7397,19 @@
   "It is {status}, not awaiting approval.": "Đang ở trạng thái {status}, không chờ duyệt.",
   "Batch print": "In hàng loạt",
   "Record a reprint for {n} folios?": "Ghi nhận in lại {n} folio?",
-  "Closed on": "Đóng ngày"
+  "Closed on": "Đóng ngày",
+  "End date": "Ngày kết thúc",
+  "Follow up": "Theo dõi",
+  "Sales owner": "Người phụ trách bán hàng",
+  "Trip": "Chuyến đi",
+  "Check out {n} people?": "Trả {n} người?",
+  "It is {status}, not {from}.": "Đang ở {status}, không phải {from}.",
+  "Send {n} orders to the laundry? Only collected orders move; the others are listed.": "Gửi {n} đơn đến giặt là? Chỉ đơn đã nhận được chuyển; các đơn khác được liệt kê.",
+  "Mark {n} orders ready? Only orders in process move; the others are listed.": "Đánh dấu {n} đơn đã xong? Chỉ đơn đang xử lý được chuyển; các đơn khác được liệt kê.",
+  "Units": "Căn",
+  "Unit types": "Loại căn",
+  "Logins": "Tài khoản đăng nhập",
+  "Show guest contact": "Hiện liên hệ của khách",
+  "Test pages sent to {n} printers.": "Đã gửi trang in thử đến {n} máy in.",
+  "Remove {n} printers? Their KOTs go back to each till.": "Gỡ {n} máy in? Phiếu bếp sẽ quay về từng quầy."
 }

@@ -12,7 +12,6 @@ import {
   AlertTriangle,
   CalendarDays,
   PartyPopper,
-  Plus,
   Search,
   TrendingUp,
 } from "lucide-react"
@@ -47,6 +46,14 @@ import {
   today,
 } from "./banquet/shared"
 import { useT, t as translate } from "../lib/i18n"
+import { downloadCsv } from "../lib/csv"
+import {
+  PrimaryAction,
+  SelectBox,
+  copySelectedAction,
+  exportSelectedAction,
+  useRowSelection,
+} from "../components/ui/row-selection"
 
 
 type Tab = "today" | "pipeline" | "functions" | "equipment"
@@ -160,8 +167,34 @@ export default function Banquet() {
     f.alerts.some((a) => a.urgency === "high"),
   )
 
+  // tick functions on the list tab; the menu reads them, nothing changes a booking
+  const listed = tab === "functions" ? visible : []
+  const selection = useRowSelection<FunctionRow>(listed, (r) => r.name, [tab, query, statusFilter, fromDate, toDate])
+  const headState = selection.state(listed)
+  const tableOf = (list: FunctionRow[]) => ({
+    header: [translate("Date"), translate("End date"), translate("Customer"), translate("Company"), translate("Hall"),
+      translate("Type"), translate("Pax"), translate("Value"), translate("Due"), translate("Status"), translate("Follow up"),
+      translate("Sales owner")],
+    rows: list.map((r) => [r.event_date, r.end_date, r.customer_name, r.company, r.venue, r.event_type,
+      r.pax_guaranteed || r.attendees, r.grand_total, r.balance_due, r.status, r.follow_up_date, r.sales_owner]),
+  })
+  const listActions = [
+    exportSelectedAction<FunctionRow>((list) => {
+      const { header, rows: body } = tableOf(list)
+      downloadCsv(`banquet-functions-${today()}`, header, body)
+    }),
+    copySelectedAction<FunctionRow>(tableOf),
+  ]
+
   return (
     <div className="space-y-4">
+      <PrimaryAction
+        selected={selection.selected}
+        onClear={selection.clear}
+        actions={listActions}
+        add={{ label: t("New enquiry"), onClick: () => setEnquiry(true) }}
+        topBar
+      />
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="flex items-center gap-2 text-lg font-semibold">
@@ -176,10 +209,6 @@ export default function Banquet() {
           <Button variant="outline" onClick={() => navigate("/banquet-diary")}>
             <CalendarDays className="size-4" />
             {t("Diary")}
-          </Button>
-          <Button onClick={() => setEnquiry(true)}>
-            <Plus className="size-4" />
-            {t("New enquiry")}
           </Button>
         </div>
       </div>
@@ -313,6 +342,10 @@ export default function Banquet() {
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b border-zinc-200 text-left text-xs uppercase tracking-wider text-zinc-400">
+                      <th className="w-8 py-2 pr-2">
+                        <SelectBox checked={headState === "all"} indeterminate={headState === "some"}
+                          onChange={() => selection.toggleAll(listed)} label={t("Select all")} />
+                      </th>
                       <th className="py-2 pr-3 font-medium">{t("Date")}</th>
                       <th className="py-2 pr-3 font-medium">{t("Customer")}</th>
                       <th className="py-2 pr-3 font-medium">{t("Hall")}</th>
@@ -333,6 +366,10 @@ export default function Banquet() {
                         }
                         className="cursor-pointer border-b border-zinc-100 hover:bg-zinc-50"
                       >
+                        <td className="py-2 pr-2" onClick={(e) => e.stopPropagation()}>
+                          <SelectBox checked={selection.isSelected(r)} onChange={() => selection.toggle(r)}
+                            label={t("Select {name}", { name: r.customer_name })} />
+                        </td>
                         <td className="py-2 pr-3 whitespace-nowrap tabular-nums">
                           {r.event_date}
                           {r.end_date && r.end_date !== r.event_date && (

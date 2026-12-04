@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react"
-import { Shirt, Zap, Plus, Minus, X, Printer, Clock } from "lucide-react"
+import { Shirt, Zap, Plus, Minus, X, Printer, Clock, Send, CheckCircle2 } from "lucide-react"
 import { call, getCurrentProperty } from "../lib/api"
 import { laundryDocketHtml, printThermal } from "../lib/thermal"
 import { listResource, serverError } from "../lib/resource"
@@ -11,6 +11,16 @@ import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card"
 import { cn } from "../lib/utils"
 import { cur } from "../lib/money"
 import { useT, t as translate, useUILanguage } from "../lib/i18n"
+import { downloadCsv } from "../lib/csv"
+import {
+  PrimaryAction,
+  SelectBox,
+  copySelectedAction,
+  exportSelectedAction,
+  runEach,
+  useRowSelection,
+  type BulkAction,
+} from "../components/ui/row-selection"
 import {
   ExpressToggle,
   inr,
@@ -50,6 +60,9 @@ const inputCls =
   "focus:outline-2 focus:outline-offset-1 focus:outline-brand-600"
 
 type Tab = "board" | "menu" | "billing"
+
+/** A ticked order that is not at the step being moved, with the reason shown. */
+class SkipOrder extends Error {}
 
 export default function Laundry() {
   const { t, tn } = useT()
@@ -183,9 +196,52 @@ export default function Laundry() {
   const inHand = open.filter((o) => o.status !== "Requested")
   const recent = board?.recent ?? []
 
+  // tick orders on the board and move them a step together
+  const onBoard = tab === "board" ? [...requested, ...inHand, ...recent] : []
+  const selection = useRowSelection<LaundryOrder>(onBoard, (o) => o.name, [tab, property])
+  const orderTable = (list: LaundryOrder[]) => ({
+    header: [t("Order"), t("Room"), t("Guest"), t("Type"), t("Status"), t("Pieces"), t("Ready by"), t("Total")],
+    rows: list.map((o) => [o.name, o.room_no, o.order_type === "House" ? o.house_label : o.guest_name, o.order_type,
+      o.status, o.pieces, o.ready_by, o.total]),
+  })
+  const step = (from: string, to: string) => (list: LaundryOrder[]) =>
+    runEach(list, (o) => ({ key: o.name, label: o.order_type === "House" ? o.house_label || o.name : `${o.room_no} · ${o.name}` }),
+      (o) => o.status === from
+        ? laundryApi.setStatus(o.name, to)
+        : Promise.reject(new SkipOrder(t("It is {status}, not {from}.", { status: t(o.status), from: t(from) }))),
+      (e) => (e instanceof SkipOrder ? e.message : serverError(e)))
+      .then((out) => { reload(); return out })
+  const orderActions: BulkAction<LaundryOrder>[] = [
+    exportSelectedAction<LaundryOrder>((list) => {
+      const { header, rows } = orderTable(list)
+      downloadCsv(`laundry-${new Date().toISOString().slice(0, 10)}`, header, rows)
+    }),
+    copySelectedAction<LaundryOrder>(orderTable),
+    {
+      key: "send",
+      label: t("Send to laundry"),
+      icon: <Send className="size-4" aria-hidden />,
+      kind: "change",
+      hidden: !canOperate,
+      confirm: (list) => t("Send {n} orders to the laundry? Only collected orders move; the others are listed.", { n: list.length }),
+      run: step("Collected", "In Process"),
+    },
+    {
+      key: "ready",
+      label: t("Mark ready"),
+      icon: <CheckCircle2 className="size-4" aria-hidden />,
+      kind: "change",
+      hidden: !canOperate,
+      confirm: (list) => t("Mark {n} orders ready? Only orders in process move; the others are listed.", { n: list.length }),
+      run: step("In Process", "Ready"),
+    },
+  ]
+
   const OrderCard = ({ o }: { o: LaundryOrder }) => (
     <li className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm">
       <div className="flex items-center gap-3">
+        <SelectBox checked={selection.isSelected(o)} onChange={() => selection.toggle(o)}
+          label={t("Select {name}", { name: o.order_type === "House" ? o.house_label || o.name : o.room_no })} />
         {/* house orders have no room: the label is the name, not the number */}
         {o.order_type === "House" ? (
           <Shirt className="size-7 shrink-0 text-indigo-500" aria-hidden />
@@ -354,6 +410,7 @@ export default function Laundry() {
 
   return (
     <div className="space-y-4">
+      <PrimaryAction selected={selection.selected} onClear={selection.clear} actions={orderActions} topBar />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="flex items-center gap-2 text-xl font-semibold">

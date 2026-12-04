@@ -19,6 +19,15 @@ const inputCls =
   "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm " +
   "focus:outline-2 focus:outline-offset-1 focus:outline-brand-600"
 
+import { downloadCsv } from "../lib/csv"
+import {
+  PrimaryAction,
+  SelectBox,
+  copySelectedAction,
+  exportSelectedAction,
+  useRowSelection,
+} from "../components/ui/row-selection"
+
 interface RoomTypeAvail {
   room_type: string
   room_type_name: string
@@ -161,6 +170,21 @@ export default function CRS() {
   const [openTrip, setOpenTrip] = useState<string | null>(null)
 
   const checkOut = shiftDate(checkIn, Math.max(1, nights))
+  const selection = useRowSelection<TripRow>(trips, (r) => r.name, [])
+  const headState = selection.state(trips)
+  const tripTable = (list: TripRow[]) => ({
+    header: [translate("Trip"), translate("Guest"), translate("Status"), translate("Properties"),
+      translate("Arrival"), translate("Departure"), translate("Bookings")],
+    rows: list.map((r) => [r.name, r.guest_name, r.status, r.legs.map((l) => l.property).join(" → "),
+      r.legs[0]?.check_in_date, r.legs[r.legs.length - 1]?.check_out_date, r.legs.map((l) => l.reservation).join(", ")]),
+  })
+  const tripActions = [
+    exportSelectedAction<TripRow>((list) => {
+      const { header, rows } = tripTable(list)
+      downloadCsv(`trips-${isoToday()}`, header, rows)
+    }),
+    copySelectedAction<TripRow>(tripTable),
+  ]
   useLocale() // which currency is the desk's own: other hotels' rates are shown with their code
   const newTripMixed = mixedCurrency(tripQuote?.legs ?? [])
 
@@ -429,7 +453,14 @@ export default function CRS() {
       <Card>
         <CardContent className="space-y-3 p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold text-zinc-800">{t("Trips")}</h2>
+            <h2 className="flex items-center gap-2 text-sm font-semibold text-zinc-800">
+              {trips.length > 0 && (
+                <SelectBox checked={headState === "all"} indeterminate={headState === "some"}
+                  onChange={() => selection.toggleAll(trips)} label={t("Select all")} />
+              )}
+              {t("Trips")}
+            </h2>
+            <PrimaryAction selected={selection.selected} onClear={selection.clear} actions={tripActions} topBar />
             <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); loadTrips() }}>
               <input className={inputCls} placeholder={t("Guest or ITN reference")} value={tripSearch}
                 onChange={(e) => setTripSearch(e.target.value)} />
@@ -441,8 +472,11 @@ export default function CRS() {
           )}
           <div className="divide-y divide-zinc-100">
             {trips.map((r) => (
-              <button key={r.name} onClick={() => setOpenTrip(r.name)}
-                className="flex w-full flex-wrap items-center gap-2 py-2.5 text-left text-sm hover:bg-zinc-50">
+              <div key={r.name} className="flex items-center gap-2">
+              <SelectBox checked={selection.isSelected(r)} onChange={() => selection.toggle(r)}
+                label={t("Select {name}", { name: r.guest_name || r.name })} />
+              <button onClick={() => setOpenTrip(r.name)}
+                className="flex min-w-0 flex-1 flex-wrap items-center gap-2 py-2.5 text-left text-sm hover:bg-zinc-50">
                 <span className="font-mono text-xs text-zinc-500">{r.name}</span>
                 <span className="font-medium text-zinc-800">{r.guest_name}</span>
                 <span className="text-xs text-zinc-500">
@@ -451,6 +485,7 @@ export default function CRS() {
                 </span>
                 <Badge className="ml-auto" tone={STATUS_TONE[r.status] ?? "zinc"}>{statusLabel(r.status)}</Badge>
               </button>
+              </div>
             ))}
           </div>
         </CardContent>

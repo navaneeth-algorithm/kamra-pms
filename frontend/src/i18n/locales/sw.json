@@ -7377,5 +7377,13 @@
   "Promotional flyer or banner for the package": "Kipeperushi au bango la matangazo la kifurushi",
   "Search by name or phone": "Tafuta kwa jina au simu",
   "Total nights included in the package": "Jumla ya usiku uliojumuishwa kwenye kifurushi",
-  "Use this when a different person arrives for the booking. The booking and its bill move to them. The old guest's profile and other stays are not touched.": "Tumia hii mtu mwingine anapofika kwa uhifadhi. Uhifadhi na bili yake vinahamia kwake. Wasifu wa mgeni wa awali na ukaaji wake mwingine haviguswi."
+  "Use this when a different person arrives for the booking. The booking and its bill move to them. The old guest's profile and other stays are not touched.": "Tumia hii mtu mwingine anapofika kwa uhifadhi. Uhifadhi na bili yake vinahamia kwake. Wasifu wa mgeni wa awali na ukaaji wake mwingine haviguswi.",
+  "Print registration cards": "Chapisha kadi za usajili",
+  "Registration cards ({n})": "Kadi za usajili ({n})",
+  "Check in {n} guests? Each gets the room on the booking, or a free clean room of its type.": "Wasajili wageni {n}? Kila mmoja anapata chumba kilicho kwenye uhifadhi, au chumba safi kilicho wazi cha aina yake.",
+  "Check out {n} guests? A stay the rules hold back (a balance still due, leaving early) is not checked out and is listed.": "Ondoa wageni {n}? Ukaaji unaozuiwa na kanuni (salio bado linadaiwa, kuondoka mapema) hauondolewi na unaorodheshwa.",
+  "Mark as VIP": "Weka kama VIP",
+  "Remove VIP": "Ondoa VIP",
+  "Mark {n} guests as VIP?": "Weka wageni {n} kama VIP?",
+  "Remove VIP from {n} guests?": "Ondoa VIP kwa wageni {n}?"
 }

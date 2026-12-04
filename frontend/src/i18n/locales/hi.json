@@ -7377,5 +7377,13 @@
   "Promotional flyer or banner for the package": "पैकेज के लिए प्रचार फ़्लायर या बैनर",
   "Search by name or phone": "नाम या फ़ोन से खोजें",
   "Total nights included in the package": "पैकेज में शामिल कुल रातें",
-  "Use this when a different person arrives for the booking. The booking and its bill move to them. The old guest's profile and other stays are not touched.": "जब बुकिंग पर कोई दूसरा व्यक्ति आए तब इसका इस्तेमाल करें। बुकिंग और उसका बिल उनके पास चले जाते हैं। पुराने गेस्ट की प्रोफ़ाइल और बाकी स्टे नहीं बदलते।"
+  "Use this when a different person arrives for the booking. The booking and its bill move to them. The old guest's profile and other stays are not touched.": "जब बुकिंग पर कोई दूसरा व्यक्ति आए तब इसका इस्तेमाल करें। बुकिंग और उसका बिल उनके पास चले जाते हैं। पुराने गेस्ट की प्रोफ़ाइल और बाकी स्टे नहीं बदलते।",
+  "Print registration cards": "पंजीकरण कार्ड प्रिंट करें",
+  "Registration cards ({n})": "पंजीकरण कार्ड ({n})",
+  "Check in {n} guests? Each gets the room on the booking, or a free clean room of its type.": "{n} मेहमानों को चेक इन करें? हर एक को बुकिंग वाला कमरा मिलेगा, या उसी प्रकार का कोई खाली साफ़ कमरा।",
+  "Check out {n} guests? A stay the rules hold back (a balance still due, leaving early) is not checked out and is listed.": "{n} मेहमानों को चेक आउट करें? जिस ठहराव को नियम रोकते हैं (बकाया राशि, जल्दी प्रस्थान) वह चेक आउट नहीं होगा और सूची में दिखेगा।",
+  "Mark as VIP": "VIP के रूप में चिह्नित करें",
+  "Remove VIP": "VIP हटाएं",
+  "Mark {n} guests as VIP?": "{n} मेहमानों को VIP चिह्नित करें?",
+  "Remove VIP from {n} guests?": "{n} मेहमानों से VIP हटाएं?"
 }

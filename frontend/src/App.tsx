@@ -28,6 +28,8 @@ const GuestJourney = lazy(() => import("./screens/GuestJourney"))
 const HkApp = lazy(() => import("./screens/HkApp"))
 const Guests = lazy(() => import("./screens/Guests"))
 const RegistrationCard = lazy(() => import("./screens/RegistrationCard"))
+const Reservations = lazy(() => import("./screens/Reservations"))
+const GrcBatch = lazy(() => import("./screens/RegistrationCard").then((m) => ({ default: m.GrcBatch })))
 const GroupQuotation = lazy(() => import("./screens/GroupQuotation"))
 const CancellationLetter = lazy(() => import("./screens/CancellationLetter"))
 const AllowanceVoucher = lazy(() => import("./screens/AllowanceVoucher"))
@@ -219,11 +221,9 @@ export default function App() {
           <Route path="assistant" element={<Agents />} />
           <Route path="calendar" element={<CalendarScreen />} />
           <Route path="tape" element={<TapeChart />} />
-          <Route
-            path="reservations"
-            element={<ConfiguredScreen config="reservationsConfig" />}
-          />
+          <Route path="reservations" element={<Reservations />} />
           <Route path="grc/:name" element={<RegistrationCard />} />
+          <Route path="grc/print" element={<GrcBatch />} />
           <Route path="group-quote/:name" element={<GroupQuotation />} />
           <Route path="cancelled/:name" element={<CancellationLetter />} />
           <Route path="trip/:name" element={<TripConfirmation />} />

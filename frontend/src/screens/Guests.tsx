@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react"
-import { Columns3, Download, Search, Star } from "lucide-react"
+import { Columns3, Download, Search, Star, StarOff } from "lucide-react"
 import { useNavigate } from "react-router-dom"
 import { call } from "../lib/api"
+import { useAuth } from "../lib/auth"
+import { serverError, updateResource } from "../lib/resource"
 import { Badge } from "../components/ui/badge"
 import { cur, fmtAmount } from "../lib/money"
 import { useT } from "../lib/i18n"
@@ -9,6 +11,8 @@ import {
   SelectBox,
   PrimaryAction,
   copySelectedAction,
+  runEach,
+  type BulkAction,
   exportSelectedAction,
   useRowSelection,
 } from "../components/ui/row-selection"
@@ -82,6 +86,8 @@ export default function Guests() {
   const [page, setPage] = useState(0)
   const PAGE = 25
   const navigate = useNavigate()
+  const { allowed } = useAuth()
+  const [reloadKey, setReloadKey] = useState(0)
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -93,7 +99,26 @@ export default function Guests() {
       })
     }, 250)
     return () => clearTimeout(timer)
-  }, [search])
+  }, [search, reloadKey])
+
+  // VIP on or off for the ticked guests, each saved as if edited alone
+  const canEdit = allowed("Guest", "write", ["Front Desk", "Hotel Admin", "System Manager"])
+  const vipAction = (on: boolean): BulkAction<GuestRow> => ({
+    key: on ? "vip-on" : "vip-off",
+    label: on ? t("Mark as VIP") : t("Remove VIP"),
+    icon: on ? <Star className="size-4" aria-hidden /> : <StarOff className="size-4" aria-hidden />,
+    kind: "change",
+    hidden: !canEdit,
+    confirm: (list) => on
+      ? t("Mark {n} guests as VIP?", { n: list.length })
+      : t("Remove VIP from {n} guests?", { n: list.length }),
+    run: async (list) => {
+      const out = await runEach(list, (g) => ({ key: g.name, label: g.full_name }),
+        (g) => updateResource("Guest", g.name, { vip: on ? 1 : 0 }), serverError)
+      setReloadKey((k) => k + 1)
+      return out
+    },
+  })
 
   const visible = rows.slice(page * PAGE, page * PAGE + PAGE)
   const selection = useRowSelection<GuestRow>(rows, guestKey, [search, page])
@@ -187,6 +212,8 @@ export default function Guests() {
               header: shown.map((c) => t(c.label)),
               rows: list.map((g) => shown.map((c) => c.csv(g))),
             })),
+            vipAction(true),
+            vipAction(false),
           ]}
           topBar
         />

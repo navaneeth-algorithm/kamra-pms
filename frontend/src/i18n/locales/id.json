@@ -389,5 +389,13 @@
   "e-Visa": "e-Visa",
   "New visa number (leave empty to keep)": "Nomor visa baru (kosongkan untuk mempertahankan)",
   "Check the amount. Type it like {example}.": "Periksa jumlahnya. Ketik seperti {example}.",
-  "Pick {tax} rate": "Pilih rate {tax}"
+  "Pick {tax} rate": "Pilih rate {tax}",
+  "Print registration cards": "Cetak kartu registrasi",
+  "Registration cards ({n})": "Kartu registrasi ({n})",
+  "Check in {n} guests? Each gets the room on the booking, or a free clean room of its type.": "Check-in {n} tamu? Masing-masing mendapat kamar di pemesanan, atau kamar kosong yang bersih dari tipenya.",
+  "Check out {n} guests? A stay the rules hold back (a balance still due, leaving early) is not checked out and is listed.": "Check-out {n} tamu? Menginap yang ditahan aturan (saldo masih terutang, pulang lebih awal) tidak di-check-out dan ditampilkan.",
+  "Mark as VIP": "Tandai sebagai VIP",
+  "Remove VIP": "Hapus VIP",
+  "Mark {n} guests as VIP?": "Tandai {n} tamu sebagai VIP?",
+  "Remove VIP from {n} guests?": "Hapus VIP dari {n} tamu?"
 }

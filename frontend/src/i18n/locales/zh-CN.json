@@ -7377,5 +7377,13 @@
   "Promotional flyer or banner for the package": "套餐的宣传单或横幅",
   "Search by name or phone": "按姓名或电话搜索",
   "Total nights included in the package": "套餐包含的总晚数",
-  "Use this when a different person arrives for the booking. The booking and its bill move to them. The old guest's profile and other stays are not touched.": "当到店的是另一位宾客时使用。预订及其账单将转给对方。原宾客的档案和其他住宿不受影响。"
+  "Use this when a different person arrives for the booking. The booking and its bill move to them. The old guest's profile and other stays are not touched.": "当到店的是另一位宾客时使用。预订及其账单将转给对方。原宾客的档案和其他住宿不受影响。",
+  "Print registration cards": "打印登记卡",
+  "Registration cards ({n})": "登记卡（{n}）",
+  "Check in {n} guests? Each gets the room on the booking, or a free clean room of its type.": "为 {n} 位客人办理入住？每位客人入住预订中的房间，或同房型的空闲已清洁房间。",
+  "Check out {n} guests? A stay the rules hold back (a balance still due, leaving early) is not checked out and is listed.": "为 {n} 位客人办理退房？被规则拦下的住宿（仍有欠款、提前离店）不会退房，并会列出。",
+  "Mark as VIP": "标记为 VIP",
+  "Remove VIP": "取消 VIP",
+  "Mark {n} guests as VIP?": "将 {n} 位客人标记为 VIP？",
+  "Remove VIP from {n} guests?": "取消 {n} 位客人的 VIP？"
 }

@@ -1112,5 +1112,13 @@
   "Visa number": "Numero ng visa",
   "Visa type": "Uri ng visa",
   "e-Visa": "e-Visa",
-  "New visa number (leave empty to keep)": "Bagong numero ng visa (iwanang blangko para panatilihin)"
+  "New visa number (leave empty to keep)": "Bagong numero ng visa (iwanang blangko para panatilihin)",
+  "Print registration cards": "I-print ang mga registration card",
+  "Registration cards ({n})": "Mga registration card ({n})",
+  "Check in {n} guests? Each gets the room on the booking, or a free clean room of its type.": "I-check in ang {n} na bisita? Makukuha ng bawat isa ang kuwarto sa booking, o isang bakante at malinis na kuwarto ng parehong uri.",
+  "Check out {n} guests? A stay the rules hold back (a balance still due, leaving early) is not checked out and is listed.": "I-check out ang {n} na bisita? Ang stay na pinipigilan ng mga patakaran (may balanse pa, maagang pag-alis) ay hindi ma-check out at ililista.",
+  "Mark as VIP": "Markahan bilang VIP",
+  "Remove VIP": "Alisin ang VIP",
+  "Mark {n} guests as VIP?": "Markahan ang {n} na bisita bilang VIP?",
+  "Remove VIP from {n} guests?": "Alisin ang VIP sa {n} na bisita?"
 }

@@ -7328,5 +7328,13 @@
   "Kitchen stock entries": "Küchen-Lagerbuchungen",
   "People they listed in online check-in are removed unless the desk has entered their age, scanned their ID or taken their photo.": "Die beim Online-Check-in angegebenen Personen werden entfernt, es sei denn, die Rezeption hat ihr Alter eingetragen, ihren Ausweis gescannt oder ein Foto aufgenommen.",
   "Permit / registration ID": "Genehmigungs- / Registrierungsnummer",
-  "Yes, refund {amount}": "Ja, {amount} erstatten"
+  "Yes, refund {amount}": "Ja, {amount} erstatten",
+  "Print registration cards": "Meldescheine drucken",
+  "Registration cards ({n})": "Meldescheine ({n})",
+  "Check in {n} guests? Each gets the room on the booking, or a free clean room of its type.": "{n} Gäste einchecken? Jeder bekommt das Zimmer der Buchung oder ein freies, sauberes Zimmer dieser Kategorie.",
+  "Check out {n} guests? A stay the rules hold back (a balance still due, leaving early) is not checked out and is listed.": "{n} Gäste auschecken? Ein Aufenthalt, den die Regeln zurückhalten (offener Saldo, vorzeitige Abreise), wird nicht ausgecheckt und aufgelistet.",
+  "Mark as VIP": "Als VIP markieren",
+  "Remove VIP": "VIP entfernen",
+  "Mark {n} guests as VIP?": "{n} Gäste als VIP markieren?",
+  "Remove VIP from {n} guests?": "VIP bei {n} Gästen entfernen?"
 }

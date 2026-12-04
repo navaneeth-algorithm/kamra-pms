@@ -7377,5 +7377,13 @@
   "Promotional flyer or banner for the package": "பேக்கேஜுக்கான விளம்பர ஃப்ளையர் அல்லது பேனர்",
   "Search by name or phone": "பெயர் அல்லது ஃபோன் மூலம் தேடு",
   "Total nights included in the package": "பேக்கேஜில் சேர்க்கப்பட்ட மொத்த இரவுகள்",
-  "Use this when a different person arrives for the booking. The booking and its bill move to them. The old guest's profile and other stays are not touched.": "புக்கிங்கிற்கு வேறொருவர் வரும்போது இதைப் பயன்படுத்தவும். புக்கிங்கும் அதன் பில்லும் அவருக்குச் செல்லும். பழைய கெஸ்ட்டின் சுயவிவரமும் மற்ற தங்குதல்களும் மாறாது."
+  "Use this when a different person arrives for the booking. The booking and its bill move to them. The old guest's profile and other stays are not touched.": "புக்கிங்கிற்கு வேறொருவர் வரும்போது இதைப் பயன்படுத்தவும். புக்கிங்கும் அதன் பில்லும் அவருக்குச் செல்லும். பழைய கெஸ்ட்டின் சுயவிவரமும் மற்ற தங்குதல்களும் மாறாது.",
+  "Print registration cards": "பதிவு அட்டைகளை அச்சிடு",
+  "Registration cards ({n})": "பதிவு அட்டைகள் ({n})",
+  "Check in {n} guests? Each gets the room on the booking, or a free clean room of its type.": "{n} விருந்தினர்களை செக்-இன் செய்யவா? ஒவ்வொருவருக்கும் முன்பதிவில் உள்ள அறை, அல்லது அதே வகையின் காலியான சுத்தமான அறை கிடைக்கும்.",
+  "Check out {n} guests? A stay the rules hold back (a balance still due, leaving early) is not checked out and is listed.": "{n} விருந்தினர்களை செக்-அவுட் செய்யவா? விதிகள் தடுக்கும் தங்குதல் (நிலுவைத் தொகை, முன்கூட்டியே புறப்படுதல்) செக்-அவுட் ஆகாது, பட்டியலிடப்படும்.",
+  "Mark as VIP": "VIP எனக் குறி",
+  "Remove VIP": "VIP ஐ நீக்கு",
+  "Mark {n} guests as VIP?": "{n} விருந்தினர்களை VIP எனக் குறிக்கவா?",
+  "Remove VIP from {n} guests?": "{n} விருந்தினர்களிடமிருந்து VIP ஐ நீக்கவா?"
 }

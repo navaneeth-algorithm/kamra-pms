@@ -7377,5 +7377,13 @@
   "Promotional flyer or banner for the package": "Tờ rơi hoặc banner quảng cáo cho gói",
   "Search by name or phone": "Tìm theo tên hoặc số điện thoại",
   "Total nights included in the package": "Tổng số đêm có trong gói",
-  "Use this when a different person arrives for the booking. The booking and its bill move to them. The old guest's profile and other stays are not touched.": "Dùng khi một người khác đến nhận đặt phòng. Đặt phòng và hóa đơn chuyển sang họ. Hồ sơ và các lượt lưu trú khác của khách cũ không bị thay đổi."
+  "Use this when a different person arrives for the booking. The booking and its bill move to them. The old guest's profile and other stays are not touched.": "Dùng khi một người khác đến nhận đặt phòng. Đặt phòng và hóa đơn chuyển sang họ. Hồ sơ và các lượt lưu trú khác của khách cũ không bị thay đổi.",
+  "Print registration cards": "In phiếu đăng ký",
+  "Registration cards ({n})": "Phiếu đăng ký ({n})",
+  "Check in {n} guests? Each gets the room on the booking, or a free clean room of its type.": "Nhận phòng cho {n} khách? Mỗi khách nhận phòng trong đặt phòng, hoặc một phòng trống sạch cùng loại.",
+  "Check out {n} guests? A stay the rules hold back (a balance still due, leaving early) is not checked out and is listed.": "Trả phòng cho {n} khách? Lượt lưu trú bị quy tắc giữ lại (còn nợ, rời sớm) sẽ không được trả phòng và được liệt kê.",
+  "Mark as VIP": "Đánh dấu VIP",
+  "Remove VIP": "Bỏ VIP",
+  "Mark {n} guests as VIP?": "Đánh dấu {n} khách là VIP?",
+  "Remove VIP from {n} guests?": "Bỏ VIP cho {n} khách?"
 }

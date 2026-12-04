@@ -7377,5 +7377,13 @@
   "People they listed in online check-in are removed unless the desk has entered their age, scanned their ID or taken their photo.": "As pessoas indicadas no check-in online são removidas, a menos que a recepção tenha registrado a idade, digitalizado o documento ou tirado a foto delas.",
   "Permit / registration ID": "Número de licença / registro",
   "Search by name or phone": "Buscar por nome ou telefone",
-  "Use this when a different person arrives for the booking. The booking and its bill move to them. The old guest's profile and other stays are not touched.": "Use quando outra pessoa chegar para a reserva. A reserva e a conta passam para ela. O perfil do hóspede anterior e as outras estadias não mudam."
+  "Use this when a different person arrives for the booking. The booking and its bill move to them. The old guest's profile and other stays are not touched.": "Use quando outra pessoa chegar para a reserva. A reserva e a conta passam para ela. O perfil do hóspede anterior e as outras estadias não mudam.",
+  "Print registration cards": "Imprimir fichas de registro",
+  "Registration cards ({n})": "Fichas de registro ({n})",
+  "Check in {n} guests? Each gets the room on the booking, or a free clean room of its type.": "Fazer check-in de {n} hóspedes? Cada um recebe o quarto da reserva ou um quarto livre e limpo do mesmo tipo.",
+  "Check out {n} guests? A stay the rules hold back (a balance still due, leaving early) is not checked out and is listed.": "Fazer check-out de {n} hóspedes? Uma estadia que as regras retêm (saldo em aberto, saída antecipada) não é encerrada e é listada.",
+  "Mark as VIP": "Marcar como VIP",
+  "Remove VIP": "Remover VIP",
+  "Mark {n} guests as VIP?": "Marcar {n} hóspedes como VIP?",
+  "Remove VIP from {n} guests?": "Remover VIP de {n} hóspedes?"
 }

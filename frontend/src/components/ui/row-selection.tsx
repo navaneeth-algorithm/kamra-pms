@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react"
+import { createPortal } from "react-dom"
 import { ChevronDown, Copy, Download, Plus } from "lucide-react"
 import { Button } from "./button"
 import { cn } from "../../lib/utils"
@@ -147,20 +148,42 @@ export async function runEach<R>(
 
 const ORDER = { read: 0, change: 1, danger: 2 } as const
 
+/** Where the app shell keeps the open page's primary button (top bar). */
+export const PAGE_ACTION_SLOT = "kamra-page-action"
+
 /**
  * The list's one primary button, top right, as in Frappe's list view.
  * Nothing ticked: "+ Add <record>" (when the list can add). Rows ticked:
  * "N selected · Clear" and the same button as "Actions", whose menu runs
  * on the ticked rows: read-only actions first, Delete last in red.
  */
-export function PrimaryAction<R>({ selected, onClear, actions, add }: {
+export function PrimaryAction<R>({ selected, onClear, actions, add, topBar = false }: {
   selected: R[]
   onClear: () => void
   actions: BulkAction<R>[]
   /** The "+ Add" side; leave out where the list adds nothing. */
   add?: { label: string; onClick: () => void; disabled?: boolean }
+  /** In the app's top bar beside New booking (a page's one list), rather
+   *  than where it is placed (a table among several on a page). */
+  topBar?: boolean
 }) {
   useUILanguage()
+  // the slot is in the shell, committed before or with this page: look it up after mount
+  const [slot, setSlot] = useState<HTMLElement | null>(null)
+  useEffect(() => {
+    if (topBar) setSlot(document.getElementById(PAGE_ACTION_SLOT))
+  }, [topBar])
+  const body = <PrimaryActionBody selected={selected} onClear={onClear} actions={actions} add={add} />
+  if (!topBar) return body
+  return slot ? createPortal(body, slot) : null
+}
+
+function PrimaryActionBody<R>({ selected, onClear, actions, add }: {
+  selected: R[]
+  onClear: () => void
+  actions: BulkAction<R>[]
+  add?: { label: string; onClick: () => void; disabled?: boolean }
+}) {
   const n = selected.length
   const menu = actions
     .filter((a) => !a.hidden)
@@ -169,7 +192,7 @@ export function PrimaryAction<R>({ selected, onClear, actions, add }: {
     <div className="flex items-center gap-2" role="status" aria-live="polite">
       {n > 0 ? (
         <>
-          <span className="whitespace-nowrap text-sm font-medium text-zinc-700">
+          <span className="whitespace-nowrap text-sm font-medium text-zinc-700 max-sm:hidden">
             {translate("{n} selected", { n })}
           </span>
           <button type="button" onClick={onClear}

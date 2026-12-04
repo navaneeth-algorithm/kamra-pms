@@ -812,6 +812,7 @@ export function ResourceScreen({
             onClear={selection.clear}
             actions={[exportSelectedAction<Row>(writeCsv), copySelectedAction<Row>(asTable), ...bulkActions]}
             add={addButton}
+            topBar
           />
         </div>
       </CardHeader>

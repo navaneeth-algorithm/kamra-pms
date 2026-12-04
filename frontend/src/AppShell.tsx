@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react"
+import { PAGE_ACTION_SLOT } from "./components/ui/row-selection"
 import {
   Check,
   ChevronDown,
@@ -1155,6 +1156,8 @@ export default function AppShell() {
               </button>
             ) : null}
             {user ? <AccountMenu user={user} onSignOut={signOut} build={build} /> : null}
+            {/* the open list's primary button (+ Add / Actions) lands here, beside New booking */}
+            <div id={PAGE_ACTION_SLOT} className="flex shrink-0 items-center gap-2 empty:hidden" />
             {canBook && (
               <Button
                 onClick={() => setBooking({})}

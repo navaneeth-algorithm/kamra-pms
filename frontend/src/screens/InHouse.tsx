@@ -227,6 +227,7 @@ export default function InHouse() {
           selected={selection.selected}
           onClear={selection.clear}
           actions={[exportSelectedAction<ReservationRow>(exportRows), copySelectedAction<ReservationRow>(asTable)]}
+          topBar
         />
         </div>
       </div>

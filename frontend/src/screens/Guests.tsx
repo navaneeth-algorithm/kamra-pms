@@ -188,6 +188,7 @@ export default function Guests() {
               rows: list.map((g) => shown.map((c) => c.csv(g))),
             })),
           ]}
+          topBar
         />
         </div>
       </CardHeader>

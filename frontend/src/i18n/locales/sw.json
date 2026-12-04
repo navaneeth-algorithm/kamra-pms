@@ -7392,5 +7392,10 @@
   "Assign {n}": "Kabidhi {n}",
   "Pick a person": "Chagua mtu",
   "Take them": "Zichukue",
-  "Take {n} tickets yourself?": "Uchukue tiketi {n} mwenyewe?"
+  "Take {n} tickets yourself?": "Uchukue tiketi {n} mwenyewe?",
+  "Approve {n} bills? Only bills awaiting approval are approved; the others are listed.": "Idhinisha bili {n}? Ni bili zinazosubiri idhini pekee zitakazoidhinishwa; nyingine zitaorodheshwa.",
+  "It is {status}, not awaiting approval.": "Iko {status}, haisubiri idhini.",
+  "Batch print": "Chapisha kwa pamoja",
+  "Record a reprint for {n} folios?": "Rekodi uchapishaji upya wa folio {n}?",
+  "Closed on": "Ilifungwa tarehe"
 }

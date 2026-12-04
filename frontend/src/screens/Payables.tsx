@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react"
-import { Plus } from "lucide-react"
+import { CheckCheck, Plus } from "lucide-react"
 import { call, getCurrentProperty } from "../lib/api"
 import { serverError } from "../lib/resource"
 import { Button } from "../components/ui/button"
@@ -8,10 +8,23 @@ import { Sheet } from "../components/ui/sheet"
 import { fmtMoney, taxLabel, taxRates, useLocale } from "../lib/money"
 import { useAuth } from "../lib/auth"
 import { t as translate, useUILanguage } from "../lib/i18n"
+import { downloadCsv } from "../lib/csv"
+import {
+  PrimaryAction,
+  SelectBox,
+  copySelectedAction,
+  exportSelectedAction,
+  runEach,
+  useRowSelection,
+  type BulkAction,
+} from "../components/ui/row-selection"
 
 // Accounts payable: suppliers and the bills the hotel owes them. Every
 // figure (tax, total, still owed, aging) comes from kamra.payables.
 // Finance and Hotel Admin enter and pay approved bills; only Hotel Admin approves.
+
+/** A ticked bill the bulk approve leaves alone, with the reason shown. */
+class SkipBill extends Error {}
 
 const ENTER = ["Finance", "Hotel Admin", "System Manager", "Administrator"]
 const APPROVE = ["Hotel Admin", "System Manager", "Administrator"]
@@ -111,6 +124,41 @@ export default function Payables() {
 
   const waiting = (bills ?? []).filter((b) => b.status === "Awaiting Approval").length
 
+  // tick bills and act on them together; nothing here pays, cancels or deletes
+  const shownBills = tab === "bills" ? bills ?? [] : []
+  const selection = useRowSelection<Bill>(shownBills, (b) => b.name, [tab, status])
+  const headState = selection.state(shownBills)
+  const billTable = (list: Bill[]) => ({
+    header: [translate("Vendor"), translate("Bill"), translate("Bill date"), translate("Category"), translate("Due"),
+      translate("Total"), translate("Owed"), translate("Status")],
+    rows: list.map((b) => [b.vendor_name, b.bill_number || b.name, b.bill_date, b.expense_category, b.due_date,
+      b.total, b.outstanding, b.status]),
+  })
+  const billActions: BulkAction<Bill>[] = [
+    exportSelectedAction<Bill>((list) => {
+      const { header, rows } = billTable(list)
+      downloadCsv(`payables-${new Date().toISOString().slice(0, 10)}`, header, rows)
+    }),
+    copySelectedAction<Bill>(billTable),
+    {
+      key: "approve",
+      label: translate("Approve"),
+      icon: <CheckCheck className="size-4" aria-hidden />,
+      kind: "change",
+      hidden: !canApprove,
+      confirm: (list) => translate("Approve {n} bills? Only bills awaiting approval are approved; the others are listed.", { n: list.length }),
+      run: async (list) => {
+        const out = await runEach(list, (b) => ({ key: b.name, label: `${b.vendor_name} · ${b.bill_number || b.name}` }),
+          (b) => b.status === "Awaiting Approval"
+            ? call("kamra.payables.approve_vendor_bill", { bill: b.name })
+            : Promise.reject(new SkipBill(translate("It is {status}, not awaiting approval.", { status: translate(b.status) }))),
+          (e) => (e instanceof SkipBill ? e.message : serverError(e)))
+        load()
+        return out
+      },
+    },
+  ]
+
   return (
     <div className="w-full space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
@@ -124,11 +172,17 @@ export default function Payables() {
             <Button variant="outline" onClick={() => setSheet({})}>
               <Plus className="size-4" />{translate("New vendor")}
             </Button>
-            <Button disabled={!vendors.some((v) => !v.disabled)} onClick={() => setSheet("bill")}>
-              <Plus className="size-4" />{translate("New bill")}
-            </Button>
           </div>
         ) : null}
+        <PrimaryAction
+          selected={selection.selected}
+          onClear={selection.clear}
+          actions={billActions}
+          add={canEnter
+            ? { label: translate("New bill"), onClick: () => setSheet("bill"), disabled: !vendors.some((v) => !v.disabled) }
+            : undefined}
+          topBar
+        />
       </div>
       {err ? <p className="text-sm text-rose-600">{translate(err)}</p> : null}
       {notice ? <p className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm text-emerald-800">{notice}</p> : null}
@@ -184,6 +238,10 @@ export default function Payables() {
             <table className="w-full text-left text-sm">
               <thead className="text-xs uppercase text-zinc-400">
                 <tr>
+                  <th className="w-8 py-2 pr-2">
+                    <SelectBox checked={headState === "all"} indeterminate={headState === "some"}
+                      onChange={() => selection.toggleAll(shownBills)} label={translate("Select all")} />
+                  </th>
                   <th className="py-2 pr-3">{translate("Vendor")}</th>
                   <th className="py-2 pr-3">{translate("Bill")}</th>
                   <th className="py-2 pr-3">{translate("Category")}</th>
@@ -197,6 +255,10 @@ export default function Payables() {
               <tbody>
                 {(bills ?? []).map((b) => (
                   <tr key={b.name} className="border-t border-zinc-100">
+                    <td className="py-2 pr-2">
+                      <SelectBox checked={selection.isSelected(b)} onChange={() => selection.toggle(b)}
+                        label={translate("Select {name}", { name: b.bill_number || b.name })} />
+                    </td>
                     <td className="py-2 pr-3 font-medium">{b.vendor_name}</td>
                     <td className="py-2 pr-3">
                       <span className="font-mono text-xs">{b.bill_number || b.name}</span>
@@ -229,10 +291,10 @@ export default function Payables() {
                   </tr>
                 ))}
                 {bills && !bills.length ? (
-                  <tr><td colSpan={8} className="py-8 text-center text-zinc-400">{translate("No bills here.")}</td></tr>
+                  <tr><td colSpan={9} className="py-8 text-center text-zinc-400">{translate("No bills here.")}</td></tr>
                 ) : null}
                 {!bills ? (
-                  <tr><td colSpan={8} className="py-8 text-center text-zinc-400">{translate("Loading…")}</td></tr>
+                  <tr><td colSpan={9} className="py-8 text-center text-zinc-400">{translate("Loading…")}</td></tr>
                 ) : null}
               </tbody>
             </table>

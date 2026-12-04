@@ -404,5 +404,10 @@
   "Assign {n}": "Tugaskan {n}",
   "Pick a person": "Pilih seseorang",
   "Take them": "Ambil semuanya",
-  "Take {n} tickets yourself?": "Ambil {n} tiket sendiri?"
+  "Take {n} tickets yourself?": "Ambil {n} tiket sendiri?",
+  "Approve {n} bills? Only bills awaiting approval are approved; the others are listed.": "Setujui {n} tagihan? Hanya tagihan yang menunggu persetujuan yang disetujui; sisanya dicantumkan.",
+  "It is {status}, not awaiting approval.": "Statusnya {status}, tidak menunggu persetujuan.",
+  "Batch print": "Cetak massal",
+  "Record a reprint for {n} folios?": "Catat cetak ulang untuk {n} folio?",
+  "Closed on": "Ditutup pada"
 }

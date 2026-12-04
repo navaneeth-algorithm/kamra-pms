@@ -7392,5 +7392,10 @@
   "Assign {n}": "{n} सौंपें",
   "Pick a person": "एक व्यक्ति चुनें",
   "Take them": "इन्हें लें",
-  "Take {n} tickets yourself?": "{n} टिकट खुद लें?"
+  "Take {n} tickets yourself?": "{n} टिकट खुद लें?",
+  "Approve {n} bills? Only bills awaiting approval are approved; the others are listed.": "{n} बिल स्वीकृत करें? केवल स्वीकृति की प्रतीक्षा वाले बिल स्वीकृत होंगे; बाकी सूचीबद्ध होंगे।",
+  "It is {status}, not awaiting approval.": "यह {status} है, स्वीकृति की प्रतीक्षा में नहीं।",
+  "Batch print": "बैच प्रिंट",
+  "Record a reprint for {n} folios?": "{n} फोलियो का पुनर्मुद्रण दर्ज करें?",
+  "Closed on": "बंद होने की तिथि"
 }

@@ -7392,5 +7392,10 @@
   "Assign {n}": "Giao {n}",
   "Pick a person": "Chọn một người",
   "Take them": "Nhận",
-  "Take {n} tickets yourself?": "Tự nhận {n} phiếu?"
+  "Take {n} tickets yourself?": "Tự nhận {n} phiếu?",
+  "Approve {n} bills? Only bills awaiting approval are approved; the others are listed.": "Duyệt {n} hóa đơn? Chỉ hóa đơn đang chờ duyệt được duyệt; các hóa đơn khác được liệt kê.",
+  "It is {status}, not awaiting approval.": "Đang ở trạng thái {status}, không chờ duyệt.",
+  "Batch print": "In hàng loạt",
+  "Record a reprint for {n} folios?": "Ghi nhận in lại {n} folio?",
+  "Closed on": "Đóng ngày"
 }

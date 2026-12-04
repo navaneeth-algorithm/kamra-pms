@@ -7343,5 +7343,10 @@
   "Assign {n}": "{n} zuweisen",
   "Pick a person": "Person wählen",
   "Take them": "Selbst übernehmen",
-  "Take {n} tickets yourself?": "{n} Tickets selbst übernehmen?"
+  "Take {n} tickets yourself?": "{n} Tickets selbst übernehmen?",
+  "Approve {n} bills? Only bills awaiting approval are approved; the others are listed.": "{n} Rechnungen freigeben? Nur Rechnungen, die auf Freigabe warten, werden freigegeben; die anderen werden aufgelistet.",
+  "It is {status}, not awaiting approval.": "Sie ist {status}, nicht wartend auf Freigabe.",
+  "Batch print": "Sammeldruck",
+  "Record a reprint for {n} folios?": "Nachdruck für {n} Folios erfassen?",
+  "Closed on": "Geschlossen am"
 }

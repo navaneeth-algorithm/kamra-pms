@@ -2,9 +2,17 @@ import { useCallback, useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 import { call, getCurrentProperty } from "../lib/api"
 import { serverError } from "../lib/resource"
-import { Button } from "../components/ui/button"
 import { Badge } from "../components/ui/badge"
+import { Printer } from "lucide-react"
 import { fmtAmount } from "../lib/money"
+import {
+  PrimaryAction,
+  SelectBox,
+  copySelectedAction,
+  exportSelectedAction,
+  useRowSelection,
+} from "../components/ui/row-selection"
+import { downloadCsv } from "../lib/csv"
 import { t as translate, useUILanguage } from "../lib/i18n"
 
 const inr = (n: unknown) =>
@@ -29,9 +37,7 @@ export default function FolioHistory() {
   const [fromDate, setFromDate] = useState("") // closed on, "" = any day
   const [toDate, setToDate] = useState("")
   const [rows, setRows] = useState<FolioRow[]>([])
-  const [selected, setSelected] = useState<string[]>([])
   const [err, setErr] = useState<string | null>(null)
-  const [busy, setBusy] = useState(false)
 
   const load = useCallback(async () => {
     try {
@@ -55,25 +61,34 @@ export default function FolioHistory() {
     void load()
   }, [load])
 
-  const toggle = (name: string) =>
-    setSelected((s) =>
-      s.includes(name) ? s.filter((x) => x !== name) : [...s, name],
-    )
-
-  const batchPrint = async () => {
-    setBusy(true)
-    try {
-      await call("kamra.ledger.batch_print_folios", {
-        folios: JSON.stringify(selected),
-      })
-      await load()
-      setSelected([])
-    } catch (e) {
-      setErr(serverError(e))
-    } finally {
-      setBusy(false)
-    }
-  }
+  const selection = useRowSelection<FolioRow>(rows, (r) => r.name, [q, status, fromDate, toDate])
+  const headState = selection.state(rows)
+  const tableOf = (list: FolioRow[]) => ({
+    header: [translate("Guest"), translate("Reservation"), translate("Invoice"), translate("Status"), translate("Total"), translate("Balance"), translate("Closed on"), translate("Reprints")],
+    rows: list.map((r) => [r.guest_name, r.reservation, r.invoice_number, r.status, r.grand_total, r.balance, r.closed_on, r.reprints]),
+  })
+  const listActions = [
+    exportSelectedAction<FolioRow>((list) => {
+      const { header, rows: body } = tableOf(list)
+      downloadCsv(`folio-history-${new Date().toISOString().slice(0, 10)}`, header, body)
+    }),
+    copySelectedAction<FolioRow>(tableOf),
+    {
+      key: "batch-print",
+      label: translate("Batch print"),
+      icon: <Printer className="size-4" aria-hidden />,
+      kind: "change" as const,
+      confirm: (list: FolioRow[]) => translate("Record a reprint for {n} folios?", { n: list.length }),
+      run: async (list: FolioRow[]) => {
+        try {
+          await call("kamra.ledger.batch_print_folios", { folios: JSON.stringify(list.map((r) => r.name)) })
+          await load()
+        } catch (e) {
+          setErr(serverError(e))
+        }
+      },
+    },
+  ]
 
   return (
     <div className="w-full space-y-4">
@@ -118,20 +133,19 @@ export default function FolioHistory() {
               onChange={(e) => setToDate(e.target.value)}
             />
           </label>
-          <Button
-            variant="outline"
-            disabled={!selected.length || busy}
-            onClick={() => void batchPrint()}
-          >{translate("Batch print (")}{selected.length})
-          </Button>
         </div>
       </div>
       {err ? <p className="text-sm text-rose-600">{translate(err)}</p> : null}
+      <PrimaryAction selected={selection.selected} onClear={selection.clear} actions={listActions} topBar />
       <div className="overflow-x-auto rounded-xl border border-zinc-200 bg-white">
         <table className="w-full text-left text-sm">
           <thead className="border-b text-xs uppercase text-zinc-400">
             <tr>
-              <th className="px-3 py-2" />
+              <th className="w-8 px-3 py-2">
+                <SelectBox checked={headState === "all"} indeterminate={headState === "some"}
+                  onChange={() => selection.toggleAll(rows)} label={translate("Select all")} />
+              </th>
+
               <th className="px-3 py-2">{translate("Guest")}</th>
               <th className="px-3 py-2">{translate("Invoice")}</th>
               <th className="px-3 py-2">{translate("Status")}</th>
@@ -143,12 +157,9 @@ export default function FolioHistory() {
           <tbody>
             {rows.map((r) => (
               <tr key={r.name} className="border-t border-zinc-50">
-                <td className="px-3 py-2">
-                  <input
-                    type="checkbox"
-                    checked={selected.includes(r.name)}
-                    onChange={() => toggle(r.name)}
-                  />
+<td className="px-3 py-2">
+                  <SelectBox checked={selection.isSelected(r)} onChange={() => selection.toggle(r)}
+                    label={translate("Select {name}", { name: r.guest_name || r.name })} />
                 </td>
                 <td className="px-3 py-2">
                   <Link

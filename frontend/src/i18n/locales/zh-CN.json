@@ -7392,5 +7392,10 @@
   "Assign {n}": "分配 {n} 项",
   "Pick a person": "选择一个人",
   "Take them": "由我处理",
-  "Take {n} tickets yourself?": "由你自己处理 {n} 张工单？"
+  "Take {n} tickets yourself?": "由你自己处理 {n} 张工单？",
+  "Approve {n} bills? Only bills awaiting approval are approved; the others are listed.": "批准 {n} 张账单？只批准待审批的账单，其余的会列出。",
+  "It is {status}, not awaiting approval.": "状态为 {status}，不在待审批中。",
+  "Batch print": "批量打印",
+  "Record a reprint for {n} folios?": "为 {n} 个账夹记录重印？",
+  "Closed on": "关闭日期"
 }

@@ -10,6 +10,17 @@ import { call, getCurrentProperty } from "../lib/api"
 import { serverError } from "../lib/resource"
 import { Button } from "../components/ui/button"
 import { useT, t as translate } from "../lib/i18n"
+import {
+  PrimaryAction,
+  SelectBox,
+  copySelectedAction,
+  exportSelectedAction,
+  useRowSelection,
+} from "../components/ui/row-selection"
+import { downloadCsv } from "../lib/csv"
+
+// the log has no id per line, so a row is known by everything on it
+const rowKey = (r: Row) => [r.when, r.action, r.folio, r.pos_order, r.serial, r.actor, r.detail].join("|")
 
 
 interface Row {
@@ -78,6 +89,20 @@ export default function VoidAllowanceReport() {
         (!s || `${r.actor} ${r.folio ?? ""} ${r.pos_order ?? ""} ${r.approver ?? ""} ${r.serial ?? ""} ${r.detail ?? ""}`.toLowerCase().includes(s)),
     )
   }, [rows, only, q])
+  const selection = useRowSelection<Row>(shown, rowKey, [from, to, only, q])
+  const headState = selection.state(shown)
+  const tableOf = (list: Row[]) => ({
+    header: [translate("When"), translate("Action"), translate("Folio"), translate("By"), translate("Approved by"),
+      translate("Voucher"), translate("Detail")],
+    rows: list.map((r) => [r.when.slice(0, 16), r.action, r.folio || r.pos_order, r.actor, r.approver, r.serial, r.detail]),
+  })
+  const listActions = [
+    exportSelectedAction<Row>((list) => {
+      const { header, rows: body } = tableOf(list)
+      downloadCsv(`voids-allowances-${from}-${to}`, header, body)
+    }),
+    copySelectedAction<Row>(tableOf),
+  ]
 
   return (
     <div className="w-full space-y-4">
@@ -113,6 +138,7 @@ export default function VoidAllowanceReport() {
         </div>
       </div>
       {err ? <p className="text-sm text-rose-600">{translate(err)}</p> : null}
+      <PrimaryAction selected={selection.selected} onClear={selection.clear} actions={listActions} topBar />
 
       <div className="flex flex-wrap items-center gap-2 print:hidden">
         <button
@@ -151,6 +177,10 @@ export default function VoidAllowanceReport() {
         <table className="w-full text-left text-sm">
           <thead className="border-b text-xs uppercase text-zinc-400">
             <tr>
+              <th className="w-8 px-3 py-2 print:hidden">
+                <SelectBox checked={headState === "all"} indeterminate={headState === "some"}
+                  onChange={() => selection.toggleAll(shown)} label={translate("Select all")} />
+              </th>
               <th className="px-3 py-2">{t("When")}</th>
               <th className="px-3 py-2">{t("Action")}</th>
               <th className="px-3 py-2">{t("Folio")}</th>
@@ -161,17 +191,21 @@ export default function VoidAllowanceReport() {
           <tbody className="divide-y divide-zinc-100">
             {rows === null ? (
               <tr>
-                <td colSpan={5} className="px-3 py-6 text-center text-zinc-400">{t("Loading…")}</td>
+                <td colSpan={6} className="px-3 py-6 text-center text-zinc-400">{t("Loading…")}</td>
               </tr>
             ) : shown.length === 0 ? (
               <tr>
-                <td colSpan={5} className="px-3 py-6 text-center text-zinc-400">
+                <td colSpan={6} className="px-3 py-6 text-center text-zinc-400">
                   {t("No voids, allowances or cancelled invoices in this window.")}
                 </td>
               </tr>
             ) : (
               shown.map((r, i) => (
                 <tr key={`${r.when}-${i}`} className="align-top">
+                  <td className="px-3 py-2 print:hidden">
+                    <SelectBox checked={selection.isSelected(r)} onChange={() => selection.toggle(r)}
+                      label={translate("Select {name}", { name: `${r.action} ${r.folio || r.pos_order || ""}` })} />
+                  </td>
                   <td className="whitespace-nowrap px-3 py-2 tabular-nums text-zinc-500">{r.when.slice(0, 16)}</td>
                   <td className="whitespace-nowrap px-3 py-2">
                     <span

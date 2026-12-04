@@ -7392,5 +7392,10 @@
   "Assign {n}": "{n} ஐ ஒதுக்கு",
   "Pick a person": "ஒருவரைத் தேர்ந்தெடு",
   "Take them": "இவற்றை எடு",
-  "Take {n} tickets yourself?": "{n} டிக்கெட்டுகளை நீங்களே எடுக்கவா?"
+  "Take {n} tickets yourself?": "{n} டிக்கெட்டுகளை நீங்களே எடுக்கவா?",
+  "Approve {n} bills? Only bills awaiting approval are approved; the others are listed.": "{n} பில்களை அங்கீகரிக்கவா? ஒப்புதலுக்குக் காத்திருக்கும் பில்கள் மட்டுமே அங்கீகரிக்கப்படும்; மற்றவை பட்டியலிடப்படும்.",
+  "It is {status}, not awaiting approval.": "இது {status}, ஒப்புதலுக்குக் காத்திருக்கவில்லை.",
+  "Batch print": "தொகுப்பு அச்சு",
+  "Record a reprint for {n} folios?": "{n} ஃபோலியோக்களுக்கு மறு அச்சைப் பதிவு செய்யவா?",
+  "Closed on": "மூடிய நாள்"
 }

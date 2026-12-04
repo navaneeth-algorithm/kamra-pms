@@ -17,7 +17,8 @@ import { useT, t as translate, uiDateLocale } from "../lib/i18n"
 import { downloadCsv } from "../lib/csv"
 import {
   SelectBox,
-  SelectionActions,
+  PrimaryAction,
+  copySelectedAction,
   exportSelectedAction,
   useRowSelection,
 } from "../components/ui/row-selection"
@@ -120,18 +121,19 @@ export default function InHouse() {
   const selection = useRowSelection<ReservationRow>(shown, resKey, [tab, date, until])
   const headState = selection.state(shown)
 
-  // the ticked guests as CSV: what the list shows, one column per fact
+  // the ticked guests: what the list shows, one column per fact
+  const asTable = (list: ReservationRow[]) => ({
+    header: [t("Reservation"), t("Guest"), t("Room"), t("Check-in"), t("Check-out"), t("Nights"),
+      t("Adults"), t("Children"), t("Source"), t("Due")],
+    rows: list.map((r) => [
+      r.name, r.guest_name, r.room ? r.room.split("-").pop() : "", r.check_in_date, r.check_out_date,
+      r.nights, r.adults, r.children ?? 0, r.source === "OTA" ? r.channel || "OTA" : r.source,
+      Number(r.balance_due ?? 0),
+    ]),
+  })
   function exportRows(list: ReservationRow[]) {
-    downloadCsv(
-      `${tab}-${date}`,
-      [t("Reservation"), t("Guest"), t("Room"), t("Check-in"), t("Check-out"), t("Nights"),
-        t("Adults"), t("Children"), t("Source"), t("Due")],
-      list.map((r) => [
-        r.name, r.guest_name, r.room ? r.room.split("-").pop() : "", r.check_in_date, r.check_out_date,
-        r.nights, r.adults, r.children ?? 0, r.source === "OTA" ? r.channel || "OTA" : r.source,
-        Number(r.balance_due ?? 0),
-      ]),
-    )
+    const { header, rows } = asTable(list)
+    downloadCsv(`${tab}-${date}`, header, rows)
   }
 
   async function openFolio(name: string) {
@@ -190,11 +192,6 @@ export default function InHouse() {
           <p className="text-xs text-zinc-500">{t("Arrivals, guests in house and departures, in one list.")}</p>
         </div>
         <div className="flex flex-wrap items-center justify-end gap-2">
-        <SelectionActions
-          selected={selection.selected}
-          onClear={selection.clear}
-          actions={[exportSelectedAction<ReservationRow>(exportRows)]}
-        />
         <div className="flex items-center gap-1 rounded-lg border border-zinc-200 bg-white p-0.5 text-sm">
           <button
             aria-label={t("Previous day")}
@@ -226,6 +223,12 @@ export default function InHouse() {
             </label>
           )}
         </div>
+        <PrimaryAction
+          selected={selection.selected}
+          onClear={selection.clear}
+          actions={[exportSelectedAction<ReservationRow>(exportRows), copySelectedAction<ReservationRow>(asTable)]}
+          topBar
+        />
         </div>
       </div>
 

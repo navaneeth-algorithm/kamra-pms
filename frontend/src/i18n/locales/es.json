@@ -7164,5 +7164,9 @@
   "Remove {name}? The booking goes from {from} to {to}. Charges for extra guests are recalculated.": "¿Quitar a {name}? La reserva pasa de {from} a {to}. Los cargos por huéspedes adicionales se recalculan.",
   "Remove {name}? Is this guest an adult or a child? Charges for extra guests are recalculated.": "¿Quitar a {name}? ¿Es adulto o niño? Los cargos por huéspedes adicionales se recalculan.",
   "Adult": "Adulto",
-  "Child": "Niño"
+  "Child": "Niño",
+  "Add {thing}": "Agregar {thing}",
+  "Copy to clipboard": "Copiar al portapapeles",
+  "{done} done, {failed} not done:": "{done} hechos, {failed} sin hacer:",
+  "Mapping": "Asignación"
 }

@@ -1,10 +1,8 @@
 import { useEffect, useState } from "react"
 import { useSearchParams } from "react-router-dom"
-import { Plus } from "lucide-react"
 
 import { ResourceScreen } from "../components/ResourceScreen"
 import GroupBookingDialog from "../components/GroupBookingDialog"
-import { Button } from "../components/ui/button"
 import { useT } from "../lib/i18n"
 import { groupsConfig } from "./configs"
 
@@ -28,12 +26,7 @@ export default function Groups() {
       <ResourceScreen
         key={reloadKey}
         config={groupsConfig}
-        headerAction={
-          <Button onClick={() => setCreating(true)}>
-            <Plus className="size-4" aria-hidden />
-            {t("New group booking")}
-          </Button>
-        }
+        add={{ label: t("New group booking"), onClick: () => setCreating(true) }}
       />
       {creating && (
         <GroupBookingDialog

@@ -7164,5 +7164,9 @@
   "Remove {name}? The booking goes from {from} to {to}. Charges for extra guests are recalculated.": "Xóa {name}? Đặt phòng đổi từ {from} thành {to}. Phí khách thêm sẽ được tính lại.",
   "Remove {name}? Is this guest an adult or a child? Charges for extra guests are recalculated.": "Xóa {name}? Khách này là người lớn hay trẻ em? Phí khách thêm sẽ được tính lại.",
   "Adult": "Người lớn",
-  "Child": "Trẻ em"
+  "Child": "Trẻ em",
+  "Add {thing}": "Thêm {thing}",
+  "Copy to clipboard": "Sao chép vào bộ nhớ tạm",
+  "{done} done, {failed} not done:": "{done} đã xong, {failed} chưa xong:",
+  "Mapping": "Ánh xạ"
 }

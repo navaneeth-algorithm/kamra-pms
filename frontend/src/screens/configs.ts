@@ -18,6 +18,7 @@ import { cur, locale, sellsAlcohol } from "../lib/money"
 export const floorsConfig: ScreenConfig = {
   doctype: "Floor",
   title: "Floors",
+  recordName: "Floor",
   description: "The floors of the property, in the order the room boards and filters show them.",
   propertyScoped: true,
   orderBy: "sort_order asc, floor_name asc",
@@ -36,6 +37,7 @@ export const floorsConfig: ScreenConfig = {
 export const roomsConfig: ScreenConfig = {
   doctype: "Room",
   title: "Rooms",
+  recordName: "Room",
   description: "Physical rooms - number, type, floor and live status.",
   searchFields: ["room_number", "name"],
   filters: [
@@ -69,6 +71,7 @@ export const roomsConfig: ScreenConfig = {
 export const roomTypesConfig: ScreenConfig = {
   doctype: "Room Type",
   title: "Room Types",
+  recordName: "Room Type",
   description: "Room types with occupancy-based pricing.",
   propertyScoped: true,
   orderBy: "base_price asc",
@@ -119,6 +122,7 @@ export const roomTypesConfig: ScreenConfig = {
 export const ratePlansConfig: ScreenConfig = {
   doctype: "Rate Plan",
   title: "Rate Plans",
+  recordName: "Rate Plan",
   description:
     "Sellable plans (BAR, non-refundable, corporate, hourly day-use). Clear Disabled to publish a plan at booking; tick it to unpublish.",
   searchFields: ["rate_plan_name", "code"],
@@ -152,6 +156,7 @@ export const ratePlansConfig: ScreenConfig = {
 export const seasonsConfig: ScreenConfig = {
   doctype: "Season",
   title: "Seasons",
+  recordName: "Season",
   description:
     "Date ranges that lift or set nightly rates. Highest priority wins. Toggle Disabled to activate or pause a season.",
   propertyScoped: true,
@@ -188,6 +193,7 @@ export const seasonsConfig: ScreenConfig = {
 export const rateRestrictionsConfig: ScreenConfig = {
   doctype: "Rate Restriction",
   title: "Stay restrictions",
+  recordName: "Restriction",
   description:
     "Minimum and maximum nights, closed to arrival, closed to departure and stop-sell, per rate plan, room type and dates. Quotes refuse a stay that breaks one, and they go to the channel manager with your rates. Overlapping rules take the strictest.",
   propertyScoped: true,
@@ -222,6 +228,7 @@ export const rateRestrictionsConfig: ScreenConfig = {
 export const holidayPackagesConfig: ScreenConfig = {
   doctype: "Holiday Package",
   title: "Packages",
+  recordName: "Package",
   description:
     "Fixed holiday packages with tiered occupancy pricing (Carnaval, Réveillon, long weekends) and OTA markup strategies.",
   propertyScoped: true,
@@ -270,6 +277,7 @@ export const holidayPackagesConfig: ScreenConfig = {
 export const vouchersConfig: ScreenConfig = {
   doctype: "Discount Voucher",
   title: "Vouchers",
+  recordName: "Voucher",
   description:
     "Discount codes guests or agents can apply at booking. Toggle Disabled to activate or deactivate a code.",
   searchFields: ["voucher_code"],
@@ -301,6 +309,7 @@ export const vouchersConfig: ScreenConfig = {
 export const longStayConfig: ScreenConfig = {
   doctype: "Long Stay Discount",
   title: "Long-stay Discounts",
+  recordName: "Discount",
   description:
     "A percentage off each room night for stays of N nights or more. The highest tier a stay reaches applies, and no night goes below its guardrail floor.",
   propertyScoped: true,
@@ -322,6 +331,7 @@ export const longStayConfig: ScreenConfig = {
 export const mealPlansConfig: ScreenConfig = {
   doctype: "Meal Plan",
   title: "Meal Plans",
+  recordName: "Meal Plan",
   description: "Board basis added per person, per night.",
   propertyScoped: true,
   columns: [
@@ -344,6 +354,7 @@ export const mealPlansConfig: ScreenConfig = {
 export const experiencesConfig: ScreenConfig = {
   doctype: "Experience",
   title: "Experiences",
+  recordName: "Experience",
   description:
     "Add-ons sold with a stay - spa, tours, dinners, transfers. Ticked ones show on /book.",
   searchFields: ["experience_name"],
@@ -376,6 +387,7 @@ export const experiencesConfig: ScreenConfig = {
 export const travelAgentsConfig: ScreenConfig = {
   doctype: "Travel Agent",
   title: "Travel Agents",
+  recordName: "Travel Agent",
   description: "Business sources with commission tracking - commissions compute automatically on their bookings.",
   searchFields: ["agent_name"],
   pageSize: 25,
@@ -399,6 +411,7 @@ export const travelAgentsConfig: ScreenConfig = {
 export const venuesConfig: ScreenConfig = {
   doctype: "Venue",
   title: "Halls & Venues",
+  recordName: "Venue",
   description:
     "Banquet halls, lawns, poolsides, board rooms - the spaces functions are sold into.",
   propertyScoped: true,
@@ -460,6 +473,7 @@ export const venuesConfig: ScreenConfig = {
 export const roomBlocksConfig: ScreenConfig = {
   doctype: "Room Block",
   title: "Room Blocks",
+  recordName: "Room Block",
   description:
     "Hold rooms out of sale for house use, VIPs, owners or maintenance. Blocked rooms don't show as available and won't sell.",
   searchFields: ["room", "note"],
@@ -501,6 +515,7 @@ export const venueBookingsConfig: ScreenConfig = {
   doctype: "Venue Booking",
   dateFilter: { field: "event_date", label: "Event date" },
   title: "All Functions",
+  recordName: "Function",
   description:
     "Every function, one row each: enquiry → tentative → confirmed → completed. Open one to work on it properly.",
   searchFields: ["customer_name", "venue", "event_name"],
@@ -563,6 +578,7 @@ export const venueBookingsConfig: ScreenConfig = {
 export const lostFoundConfig: ScreenConfig = {
   doctype: "Lost And Found Item",
   title: "Lost & Found",
+  recordName: "Item",
   description: "Items found on property; track storage and returns.",
   propertyScoped: true,
   orderBy: "found_on desc",
@@ -595,6 +611,7 @@ export const lostFoundConfig: ScreenConfig = {
 export const shiftsConfig: ScreenConfig = {
   doctype: "Shift Handover",
   title: "Shift Handover",
+  recordName: "Handover",
   description: "Cash count and follow-ups passed between shifts.",
   propertyScoped: true,
   orderBy: "shift_date desc",
@@ -621,6 +638,7 @@ export const shiftsConfig: ScreenConfig = {
 export const guardrailsConfig: ScreenConfig = {
   doctype: "Rate Guardrail",
   title: "Rate Guardrails",
+  recordName: "Rate Guardrail",
   description:
     "Owner-set floor and ceiling. No rate move - human or AI agent - can price outside these rails. Toggle Disabled to activate or pause a rail.",
   propertyScoped: true,
@@ -644,6 +662,7 @@ export const guardrailsConfig: ScreenConfig = {
 export const companiesConfig: ScreenConfig = {
   doctype: "Corporate Account",
   title: "Accounts Receivable",
+  recordName: "Corporate Account",
   description: "Companies with negotiated rates and credit terms.",
   searchFields: ["company_name", "gstin"],
   pageSize: 25,
@@ -670,6 +689,7 @@ export const companiesConfig: ScreenConfig = {
 export const housekeepingConfig: ScreenConfig = {
   doctype: "Housekeeping Task",
   title: "Housekeeping Tasks",
+  recordName: "Housekeeping Task",
   description: "Cleans and inspections. Completing a task updates the room's live status.",
   searchFields: ["room"],
   filters: [{ field: "status", label: "Status", options: ["Pending", "In Progress", "Done", "Verified"] }],
@@ -777,6 +797,7 @@ export const groupsConfig: ScreenConfig = {
 export const outletsConfig: ScreenConfig = {
   doctype: "POS Outlet",
   title: "Outlets",
+  recordName: "Outlet",
   description: "Restaurants, bars and other points of sale.",
   propertyScoped: true,
   columns: [
@@ -809,6 +830,7 @@ export const outletsConfig: ScreenConfig = {
 export const ingredientsConfig: ScreenConfig = {
   doctype: "Ingredient",
   title: "Ingredients",
+  recordName: "Ingredient",
   description:
     "The kitchen store cupboard - name, unit, category and cost. Stock movements live under Kitchen Inventory; recipes under Menu → Recipes.",
   searchFields: ["ingredient_name", "category"],
@@ -844,6 +866,7 @@ export const ingredientsConfig: ScreenConfig = {
 export const menuItemsConfig: ScreenConfig = {
   doctype: "Menu Item",
   title: "Menu",
+  recordName: "Menu Item",
   description:
     "Dishes and drinks across your outlets - photo, price, veg/non-veg. Allergens, stations and courses are edited under Settings → F&B → Menu master lists.",
   searchFields: ["item_name", "category"],
@@ -889,6 +912,7 @@ export const menuItemsConfig: ScreenConfig = {
 export const channelConnectionsConfig: ScreenConfig = {
   doctype: "Channel Provider Connection",
   title: "Channels",
+  recordName: "Channel",
   description:
     "Phone and messaging lines connected to this property. For WhatsApp on your own number, add a Meta Business connection: phone number ID, access token, webhook verify token, and the names of your approved templates.",
   searchFields: ["phone_number", "provider"],
@@ -925,6 +949,7 @@ export const channelConnectionsConfig: ScreenConfig = {
 export const channelManagerConfig: ScreenConfig = {
   doctype: "Channel Manager Connection",
   title: "Channel Manager",
+  recordName: "Connection",
   description:
     "Two-way OTA sync through a channel manager. Bring your own Channex.io account (self-serve, covers Booking.com / Agoda / Expedia / Airbnb); STAAH and AioSell adapters activate with their partner credentials. Map your room types under OTA Room Mappings (or import them from the connection), then every change to availability, rates and restrictions goes out on its own within a minute - and their bookings land as reservations here.",
   searchFields: ["provider", "external_property_id"],
@@ -959,6 +984,7 @@ export const channelManagerConfig: ScreenConfig = {
 export const channelRoomMappingsConfig: ScreenConfig = {
   doctype: "Channel Room Mapping",
   title: "OTA Room Mappings",
+  recordName: "Mapping",
   description:
     "Your room types matched to the channel manager's room and rate-plan ids. Every mapped type gets availability and rates pushed; incoming bookings resolve their room through this table.",
   searchFields: ["external_room_id", "room_type"],
@@ -983,6 +1009,7 @@ export const channelRoomMappingsConfig: ScreenConfig = {
 export const reasonCodesConfig: ScreenConfig = {
   doctype: "Reason Code",
   title: "Reason Codes",
+  recordName: "Reason Code",
   description:
     "Coded reasons for voids, adjustments, refunds and paid-outs. Prefer these over free text so Voids & Allowances and audits stay consistent. Defaults are seeded; disable instead of deleting codes already on the books.",
   searchFields: ["code", "description"],
@@ -1016,6 +1043,7 @@ export const reasonCodesConfig: ScreenConfig = {
 export const transactionCodesConfig: ScreenConfig = {
   doctype: "Transaction Code",
   title: "Transaction Codes",
+  recordName: "Transaction Code",
   description:
     "Chart of posting codes for the folio journal - revenue, payment, tax, package and adjustment. Ledgers and night audit group by these. Leave Property blank for every property; set it to override for one hotel only.",
   searchFields: ["code", "description", "revenue_group"],

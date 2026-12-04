@@ -7164,5 +7164,9 @@
   "Remove {name}? The booking goes from {from} to {to}. Charges for extra guests are recalculated.": "移除 {name}？预订将从 {from} 改为 {to}。加人费用将重新计算。",
   "Remove {name}? Is this guest an adult or a child? Charges for extra guests are recalculated.": "移除 {name}？这位客人是成人还是儿童？加人费用将重新计算。",
   "Adult": "成人",
-  "Child": "儿童"
+  "Child": "儿童",
+  "Add {thing}": "添加{thing}",
+  "Copy to clipboard": "复制到剪贴板",
+  "{done} done, {failed} not done:": "已完成 {done} 项，{failed} 项未完成：",
+  "Mapping": "映射"
 }

@@ -1080,5 +1080,9 @@
   "Choose the card type for the Card payment.": "Piliin ang uri ng card para sa bayad gamit ang card.",
   "Give exactly the last 4 digits of the card, or leave them empty.": "Ilagay nang eksakto ang huling 4 digit ng card, o iwanang walang laman.",
   "The Pranele version this site is running": "Ang bersyon ng Pranele na tumatakbo sa site na ito",
-  "Get your own Pranele": "Kumuha ng sariling Pranele"
+  "Get your own Pranele": "Kumuha ng sariling Pranele",
+  "Add {thing}": "Magdagdag ng {thing}",
+  "Copy to clipboard": "Kopyahin sa clipboard",
+  "{done} done, {failed} not done:": "{done} tapos, {failed} hindi natapos:",
+  "Mapping": "Mapping"
 }

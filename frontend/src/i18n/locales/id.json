@@ -355,5 +355,9 @@
   "Last 4 (optional)": "4 digit terakhir (opsional)",
   "Last 4 digits of the card (optional)": "4 digit terakhir kartu (opsional)",
   "Choose the card type for the Card payment.": "Pilih jenis kartu untuk pembayaran kartu.",
-  "Give exactly the last 4 digits of the card, or leave them empty.": "Isi tepat 4 digit terakhir kartu, atau kosongkan."
+  "Give exactly the last 4 digits of the card, or leave them empty.": "Isi tepat 4 digit terakhir kartu, atau kosongkan.",
+  "Add {thing}": "Tambah {thing}",
+  "Copy to clipboard": "Salin ke papan klip",
+  "{done} done, {failed} not done:": "{done} selesai, {failed} tidak selesai:",
+  "Mapping": "Pemetaan"
 }

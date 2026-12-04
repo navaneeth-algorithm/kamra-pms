@@ -369,5 +369,9 @@
   "Last 4 (optional)": "Letzte 4 (optional)",
   "Last 4 digits of the card (optional)": "Letzte 4 Ziffern der Karte (optional)",
   "Choose the card type for the Card payment.": "Wählen Sie den Kartentyp für die Kartenzahlung.",
-  "Give exactly the last 4 digits of the card, or leave them empty.": "Geben Sie genau die letzten 4 Ziffern der Karte ein oder lassen Sie das Feld leer."
+  "Give exactly the last 4 digits of the card, or leave them empty.": "Geben Sie genau die letzten 4 Ziffern der Karte ein oder lassen Sie das Feld leer.",
+  "Add {thing}": "{thing} hinzufügen",
+  "Copy to clipboard": "In die Zwischenablage kopieren",
+  "{done} done, {failed} not done:": "{done} erledigt, {failed} nicht erledigt:",
+  "Mapping": "Zuordnung"
 }

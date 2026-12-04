@@ -7164,5 +7164,9 @@
   "Remove {name}? The booking goes from {from} to {to}. Charges for extra guests are recalculated.": "إزالة {name}؟ يتغير الحجز من {from} إلى {to}. تُعاد حساب رسوم الضيوف الإضافيين.",
   "Remove {name}? Is this guest an adult or a child? Charges for extra guests are recalculated.": "إزالة {name}؟ هل هذا الضيف بالغ أم طفل؟ تُعاد حساب رسوم الضيوف الإضافيين.",
   "Adult": "بالغ",
-  "Child": "طفل"
+  "Child": "طفل",
+  "Add {thing}": "إضافة {thing}",
+  "Copy to clipboard": "نسخ إلى الحافظة",
+  "{done} done, {failed} not done:": "تم {done}، ولم يتم {failed}:",
+  "Mapping": "ربط"
 }

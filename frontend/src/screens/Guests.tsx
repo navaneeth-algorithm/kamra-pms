@@ -15,8 +15,6 @@ import {
 import {
   Card,
   CardContent,
-  CardHeader,
-  CardTitle,
 } from "../components/ui/card"
 
 interface GuestRow {
@@ -113,11 +111,12 @@ export default function Guests() {
   }
 
   return (
-    <Card>
-      <CardHeader>
+    <>
+      {/* page header above the list: title left, the list's buttons and the primary button top right */}
+      <header className="mb-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <div>
-          <CardTitle>{t("Guest History")}</CardTitle>
-          <p className="mt-0.5 text-xs text-zinc-400">
+          <h1 className="text-xl font-semibold tracking-tight text-zinc-900">{t("Guest History")}</h1>
+          <p className="mt-0.5 text-sm text-zinc-500">
             {t("Every guest, their stays and lifetime value. Click for the full journey.")}
           </p>
         </div>
@@ -126,7 +125,7 @@ export default function Guests() {
           onClick={() => exportCsv(rows)}
           disabled={rows.length === 0}
           title={t("Download the current view as CSV (Excel-ready)")}
-          className="flex items-center gap-1.5 rounded-lg border border-zinc-200 px-2.5 py-1.5 text-sm text-zinc-500 hover:bg-zinc-50 hover:text-zinc-700 disabled:opacity-50"
+          className="flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-sm text-zinc-500 hover:bg-zinc-50 hover:text-zinc-700 disabled:opacity-50"
         >
           <Download className="size-4" aria-hidden />
           {t("Export")}
@@ -136,7 +135,7 @@ export default function Guests() {
             onClick={() => setColsOpen((o) => !o)}
             title={t("Choose which columns this table shows")}
             aria-label={t("Configure table columns")}
-            className="flex items-center gap-1.5 rounded-lg border border-zinc-200 px-2.5 py-1.5 text-sm text-zinc-500 hover:bg-zinc-50 hover:text-zinc-700"
+            className="flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-sm text-zinc-500 hover:bg-zinc-50 hover:text-zinc-700"
           >
             <Columns3 className="size-4" aria-hidden />
             {t("Columns")}
@@ -172,7 +171,7 @@ export default function Guests() {
             aria-hidden
           />
           <input
-            className="rounded-lg border border-zinc-300 py-1.5 pl-8 pr-3 text-sm focus:outline-2 focus:outline-brand-600"
+            className="rounded-lg border border-zinc-300 bg-white py-1.5 pl-8 pr-3 text-sm focus:outline-2 focus:outline-brand-600"
             placeholder={t("Name or phone…")}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -190,7 +189,8 @@ export default function Guests() {
           ]}
         />
         </div>
-      </CardHeader>
+      </header>
+    <Card>
       <CardContent>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
@@ -268,5 +268,6 @@ export default function Guests() {
         </div>
       </CardContent>
     </Card>
+    </>
   )
 }

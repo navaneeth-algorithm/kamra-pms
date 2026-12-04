@@ -22,7 +22,7 @@ import {
 import { frappeFetch } from "../lib/api"
 import { Badge } from "./ui/badge"
 import { Button } from "./ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "./ui/card"
+import { Card, CardContent } from "./ui/card"
 import { Switch } from "./ui/switch"
 import ImageField from "./ImageField"
 import ChoiceGroupsField from "./ChoiceGroupsField"
@@ -748,14 +748,16 @@ export function ResourceScreen({
   }
 
   return (
-    <Card>
-      <CardHeader className="flex-wrap gap-x-4 gap-y-2">
+    <>
+      {/* the page's own header, above the list, as in Frappe: the title on the left, the list's buttons and its
+          one primary button (+ Add / Actions) top right */}
+      <header className="mb-4 flex flex-wrap items-start gap-x-4 gap-y-2">
         {/* the title and description take the room the buttons leave and wrap inside it, so a long description
             never squeezes the buttons (a button's label stays on one line); on a phone the buttons drop below */}
         <div className="min-w-0 flex-1 basis-56">
-          <CardTitle>{t(config.title)}</CardTitle>
+          <h1 className="text-xl font-semibold tracking-tight text-zinc-900">{t(config.title)}</h1>
           {config.description && (
-            <p className="mt-0.5 text-xs text-zinc-400">
+            <p className="mt-0.5 text-sm text-zinc-500">
               {t(config.description)}
             </p>
           )}
@@ -766,7 +768,7 @@ export function ResourceScreen({
             onClick={exportCsv}
             title={t("Download the current view as CSV (Excel-ready)")}
             aria-label={t("Export as CSV")}
-            className="flex items-center gap-1.5 rounded-lg border border-zinc-200 px-2.5 py-1.5 text-sm text-zinc-500 hover:bg-zinc-50 hover:text-zinc-700"
+            className="flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-sm text-zinc-500 hover:bg-zinc-50 hover:text-zinc-700"
           >
             <Download className="size-4" aria-hidden />
             {t("Export")}
@@ -777,7 +779,7 @@ export function ResourceScreen({
               title={t("Choose which columns this table shows")}
               aria-label={t("Configure table columns")}
               aria-expanded={colsOpen}
-              className="flex items-center gap-1.5 rounded-lg border border-zinc-200 px-2.5 py-1.5 text-sm text-zinc-500 hover:bg-zinc-50 hover:text-zinc-700"
+              className="flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-sm text-zinc-500 hover:bg-zinc-50 hover:text-zinc-700"
             >
               <Columns3 className="size-4" aria-hidden />
               {t("Columns")}
@@ -814,7 +816,8 @@ export function ResourceScreen({
             add={addButton}
           />
         </div>
-      </CardHeader>
+      </header>
+    <Card>
       <CardContent>
         {error && !editing && (
           <div className="mb-3 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
@@ -1140,5 +1143,6 @@ export function ResourceScreen({
         )
       })()}
     </Card>
+    </>
   )
 }

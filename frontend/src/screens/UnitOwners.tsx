@@ -10,6 +10,14 @@ import { call, getCurrentProperty, serverError, setCurrentProperty } from "../li
 import { fmtAmount } from "../lib/money"
 import { useAuth } from "../lib/auth"
 import { tn, useT } from "../lib/i18n"
+import { downloadCsv } from "../lib/csv"
+import {
+  PrimaryAction,
+  SelectBox,
+  copySelectedAction,
+  exportSelectedAction,
+  useRowSelection,
+} from "../components/ui/row-selection"
 
 const ADMIN = ["Hotel Admin", "System Manager", "Administrator"]
 
@@ -158,6 +166,20 @@ function DeskPanel() {
   const [users, setUsers] = useState("")
   const [costFor, setCostFor] = useState("")
   const [cost, setCost] = useState({ date: new Date().toISOString().slice(0, 10), description: "", amount: "" })
+  const owners = desk?.owners ?? []
+  const selection = useRowSelection<OwnerRow>(owners, (o) => o.name, [property])
+  const ownerTable = (list: OwnerRow[]) => ({
+    header: [t("Owner"), t("Access"), t("Commission %"), t("Units"), t("Unit types"), t("Logins"), t("Show guest contact")],
+    rows: list.map((o) => [o.owner_name, o.access, o.commission_percent, o.units.join(", "), (o.room_types ?? []).join(", "),
+      o.users.join(", "), o.show_guest_contact ? t("Yes") : t("No")]),
+  })
+  const ownerActions = [
+    exportSelectedAction<OwnerRow>((list) => {
+      const { header, rows } = ownerTable(list)
+      downloadCsv(`unit-owners-${new Date().toISOString().slice(0, 10)}`, header, rows)
+    }),
+    copySelectedAction<OwnerRow>(ownerTable),
+  ]
 
   const load = useCallback(() => {
     call<Desk>("kamra.owners.desk", { property })
@@ -272,10 +294,13 @@ function DeskPanel() {
           {name ? t("Save owner") : t("Add owner")}
         </button>
       </div>
+      <PrimaryAction selected={selection.selected} onClear={selection.clear} actions={ownerActions} topBar />
       <ul className="space-y-2">
         {(desk?.owners ?? []).map((row) => (
-          <li key={row.name} className="flex flex-wrap items-center justify-between rounded-2xl border border-zinc-200 bg-white p-3 text-sm">
-            <div>
+          <li key={row.name} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-zinc-200 bg-white p-3 text-sm">
+            <SelectBox checked={selection.isSelected(row)} onChange={() => selection.toggle(row)}
+              label={t("Select {name}", { name: row.owner_name })} />
+            <div className="min-w-0 flex-1">
               <div className="font-medium">{row.owner_name}</div>
               <div className="text-zinc-500">
                 {t(row.access)} · {row.commission_percent}% · {row.units.length} {t("units")}{row.room_types?.length ? ` + ${row.room_types.length} ${t("unit types")}` : ""} · {row.users.join(", ")}

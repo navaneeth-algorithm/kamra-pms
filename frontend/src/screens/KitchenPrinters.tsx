@@ -3,12 +3,19 @@
 
 import { useCallback, useEffect, useState } from "react"
 import { Link } from "react-router-dom"
-import { Printer } from "lucide-react"
+import { Printer, Trash2 } from "lucide-react"
 import { call, getCurrentProperty } from "../lib/api"
 import { useAuth } from "../lib/auth"
 import { useT, t as translate } from "../lib/i18n"
 import { serverError } from "../lib/resource"
 import { Button } from "../components/ui/button"
+import {
+  PrimaryAction,
+  SelectBox,
+  runEach,
+  useRowSelection,
+  type BulkAction,
+} from "../components/ui/row-selection"
 import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card"
 
 
@@ -168,6 +175,38 @@ export default function KitchenPrinters() {
     }
   }
 
+  // tick printers to test or remove several at once
+  const listed = form ? [] : printers
+  const selection = useRowSelection<KitchenPrinter>(listed, (p) => p.name, [property, !!form])
+  const describe = (p: KitchenPrinter) => ({ key: p.name, label: p.printer_name })
+  const printerActions: BulkAction<KitchenPrinter>[] = [
+    {
+      key: "test",
+      label: t("Test print"),
+      icon: <Printer className="size-4" aria-hidden />,
+      hidden: !canEdit,
+      run: async (list) => {
+        const out = await runEach(list, describe, (p) => call("kamra.printing.test_print", { name: p.name }), serverError)
+        if (out.every((o) => !o.error)) setNote(t("Test pages sent to {n} printers.", { n: list.length }))
+        setTimeout(load, 4000)
+        return out
+      },
+    },
+    {
+      key: "remove",
+      label: t("Remove"),
+      icon: <Trash2 className="size-4" aria-hidden />,
+      kind: "danger",
+      hidden: !canEdit,
+      confirm: (list) => t("Remove {n} printers? Their KOTs go back to each till.", { n: list.length }),
+      run: async (list) => {
+        const out = await runEach(list, describe, (p) => call("kamra.printing.delete_printer", { name: p.name }), serverError)
+        load()
+        return out
+      },
+    },
+  ]
+
   const status = (p: KitchenPrinter) => {
     if (p.disabled) return { tone: "bg-zinc-300", text: t("Disabled") }
     if (p.last_error && p.failed_today) return { tone: "bg-rose-500", text: p.last_error }
@@ -183,6 +222,15 @@ export default function KitchenPrinters() {
 
   return (
     <div className="mx-auto max-w-5xl space-y-4 p-4 sm:p-6">
+      <PrimaryAction
+        selected={selection.selected}
+        onClear={selection.clear}
+        actions={printerActions}
+        add={canEdit && !form
+          ? { label: t("Add printer"), onClick: () => { setForm(blankPrinter()); setNote(null) } }
+          : undefined}
+        topBar
+      />
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="flex items-center gap-2 text-xl font-semibold text-zinc-900">
@@ -202,18 +250,6 @@ export default function KitchenPrinters() {
             {t("and choose Print for this printer.")}
           </p>
         </div>
-        {canEdit && !form && (
-          <Button
-            variant="outline"
-            className="shrink-0 whitespace-nowrap"
-            onClick={() => {
-              setForm(blankPrinter())
-              setNote(null)
-            }}
-          >
-            {t("Add printer")}
-          </Button>
-        )}
       </div>
 
       <Card>
@@ -257,7 +293,11 @@ export default function KitchenPrinters() {
                   key={p.name}
                   className="flex flex-wrap items-start justify-between gap-3 rounded-lg border border-zinc-200 px-3 py-2.5"
                 >
-                  <div className="min-w-0">
+                  {canEdit && (
+                    <SelectBox checked={selection.isSelected(p)} onChange={() => selection.toggle(p)}
+                      label={t("Select {name}", { name: p.printer_name })} />
+                  )}
+                  <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 text-sm font-semibold text-zinc-900">
                       <span className={`size-2 shrink-0 rounded-full ${st.tone}`} title={translate(st.text)} />
                       {p.printer_name}

@@ -7397,5 +7397,19 @@
   "It is {status}, not awaiting approval.": "இது {status}, ஒப்புதலுக்குக் காத்திருக்கவில்லை.",
   "Batch print": "தொகுப்பு அச்சு",
   "Record a reprint for {n} folios?": "{n} ஃபோலியோக்களுக்கு மறு அச்சைப் பதிவு செய்யவா?",
-  "Closed on": "மூடிய நாள்"
+  "Closed on": "மூடிய நாள்",
+  "End date": "முடிவு தேதி",
+  "Follow up": "பின்தொடர்தல்",
+  "Sales owner": "விற்பனைப் பொறுப்பாளர்",
+  "Trip": "பயணம்",
+  "Check out {n} people?": "{n} பேரை வெளியேற்றவா?",
+  "It is {status}, not {from}.": "இது {status}, {from} அல்ல.",
+  "Send {n} orders to the laundry? Only collected orders move; the others are listed.": "{n} ஆர்டர்களைச் சலவைக்கு அனுப்பவா? சேகரிக்கப்பட்டவை மட்டுமே நகரும்; மற்றவை பட்டியலிடப்படும்.",
+  "Mark {n} orders ready? Only orders in process move; the others are listed.": "{n} ஆர்டர்களைத் தயார் எனக் குறிக்கவா? செயலில் உள்ளவை மட்டுமே நகரும்; மற்றவை பட்டியலிடப்படும்.",
+  "Units": "அலகுகள்",
+  "Unit types": "அலகு வகைகள்",
+  "Logins": "உள்நுழைவுகள்",
+  "Show guest contact": "விருந்தினர் தொடர்பைக் காட்டு",
+  "Test pages sent to {n} printers.": "{n} அச்சுப்பொறிகளுக்குச் சோதனைப் பக்கங்கள் அனுப்பப்பட்டன.",
+  "Remove {n} printers? Their KOTs go back to each till.": "{n} அச்சுப்பொறிகளை நீக்கவா? அவற்றின் KOTகள் ஒவ்வொரு கவுண்டருக்கும் திரும்பும்."
 }

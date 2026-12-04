@@ -7397,5 +7397,19 @@
   "It is {status}, not awaiting approval.": "Iko {status}, haisubiri idhini.",
   "Batch print": "Chapisha kwa pamoja",
   "Record a reprint for {n} folios?": "Rekodi uchapishaji upya wa folio {n}?",
-  "Closed on": "Ilifungwa tarehe"
+  "Closed on": "Ilifungwa tarehe",
+  "End date": "Tarehe ya mwisho",
+  "Follow up": "Ufuatiliaji",
+  "Sales owner": "Msimamizi wa mauzo",
+  "Trip": "Safari",
+  "Check out {n} people?": "Toa watu {n}?",
+  "It is {status}, not {from}.": "Iko {status}, si {from}.",
+  "Send {n} orders to the laundry? Only collected orders move; the others are listed.": "Tuma oda {n} kwa dobi? Oda zilizokusanywa pekee ndizo zitasogea; nyingine zitaorodheshwa.",
+  "Mark {n} orders ready? Only orders in process move; the others are listed.": "Weka oda {n} kuwa tayari? Oda zinazoshughulikiwa pekee ndizo zitasogea; nyingine zitaorodheshwa.",
+  "Units": "Vitengo",
+  "Unit types": "Aina za vitengo",
+  "Logins": "Akaunti za kuingia",
+  "Show guest contact": "Onyesha mawasiliano ya mgeni",
+  "Test pages sent to {n} printers.": "Kurasa za majaribio zimetumwa kwa printa {n}.",
+  "Remove {n} printers? Their KOTs go back to each till.": "Ondoa printa {n}? KOT zake zitarudi kwa kila till."
 }

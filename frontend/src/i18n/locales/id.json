@@ -409,5 +409,19 @@
   "It is {status}, not awaiting approval.": "Statusnya {status}, tidak menunggu persetujuan.",
   "Batch print": "Cetak massal",
   "Record a reprint for {n} folios?": "Catat cetak ulang untuk {n} folio?",
-  "Closed on": "Ditutup pada"
+  "Closed on": "Ditutup pada",
+  "End date": "Tanggal selesai",
+  "Follow up": "Tindak lanjut",
+  "Sales owner": "Penanggung jawab penjualan",
+  "Trip": "Perjalanan",
+  "Check out {n} people?": "Check out {n} orang?",
+  "It is {status}, not {from}.": "Statusnya {status}, bukan {from}.",
+  "Send {n} orders to the laundry? Only collected orders move; the others are listed.": "Kirim {n} pesanan ke laundry? Hanya pesanan yang sudah diambil yang dipindah; sisanya dicantumkan.",
+  "Mark {n} orders ready? Only orders in process move; the others are listed.": "Tandai {n} pesanan siap? Hanya pesanan dalam proses yang dipindah; sisanya dicantumkan.",
+  "Units": "Unit",
+  "Unit types": "Jenis unit",
+  "Logins": "Login",
+  "Show guest contact": "Tampilkan kontak tamu",
+  "Test pages sent to {n} printers.": "Halaman uji dikirim ke {n} printer.",
+  "Remove {n} printers? Their KOTs go back to each till.": "Hapus {n} printer? KOT-nya kembali ke tiap kasir."
 }

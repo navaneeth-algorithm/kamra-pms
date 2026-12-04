@@ -7385,5 +7385,12 @@
   "Mark as VIP": "标记为 VIP",
   "Remove VIP": "取消 VIP",
   "Mark {n} guests as VIP?": "将 {n} 位客人标记为 VIP？",
-  "Remove VIP from {n} guests?": "取消 {n} 位客人的 VIP？"
+  "Remove VIP from {n} guests?": "取消 {n} 位客人的 VIP？",
+  "Assign to": "分配给",
+  "Assign {n} selected": "分配所选的 {n} 项",
+  "Hands every ticked row to one person.": "将每个勾选行交给同一个人。",
+  "Assign {n}": "分配 {n} 项",
+  "Pick a person": "选择一个人",
+  "Take them": "由我处理",
+  "Take {n} tickets yourself?": "由你自己处理 {n} 张工单？"
 }

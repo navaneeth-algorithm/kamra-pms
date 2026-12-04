@@ -7385,5 +7385,12 @@
   "Mark as VIP": "VIP எனக் குறி",
   "Remove VIP": "VIP ஐ நீக்கு",
   "Mark {n} guests as VIP?": "{n} விருந்தினர்களை VIP எனக் குறிக்கவா?",
-  "Remove VIP from {n} guests?": "{n} விருந்தினர்களிடமிருந்து VIP ஐ நீக்கவா?"
+  "Remove VIP from {n} guests?": "{n} விருந்தினர்களிடமிருந்து VIP ஐ நீக்கவா?",
+  "Assign to": "ஒதுக்கு",
+  "Assign {n} selected": "தேர்ந்தெடுத்த {n} ஐ ஒதுக்கு",
+  "Hands every ticked row to one person.": "தேர்ந்தெடுத்த ஒவ்வொரு வரிசையையும் ஒருவரிடம் ஒப்படைக்கிறது.",
+  "Assign {n}": "{n} ஐ ஒதுக்கு",
+  "Pick a person": "ஒருவரைத் தேர்ந்தெடு",
+  "Take them": "இவற்றை எடு",
+  "Take {n} tickets yourself?": "{n} டிக்கெட்டுகளை நீங்களே எடுக்கவா?"
 }

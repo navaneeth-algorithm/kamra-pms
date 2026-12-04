@@ -28,6 +28,7 @@ const GuestJourney = lazy(() => import("./screens/GuestJourney"))
 const HkApp = lazy(() => import("./screens/HkApp"))
 const Guests = lazy(() => import("./screens/Guests"))
 const RegistrationCard = lazy(() => import("./screens/RegistrationCard"))
+const HousekeepingTasks = lazy(() => import("./screens/HousekeepingTasks"))
 const Reservations = lazy(() => import("./screens/Reservations"))
 const GrcBatch = lazy(() => import("./screens/RegistrationCard").then((m) => ({ default: m.GrcBatch })))
 const GroupQuotation = lazy(() => import("./screens/GroupQuotation"))
@@ -400,10 +401,7 @@ export default function App() {
           <Route path="unit-owners" element={<UnitOwners />} />
           <Route path="housekeeping-board" element={<HousekeepingBoard />} />
           <Route path="room-board" element={<Rooms />} />
-          <Route
-            path="housekeeping"
-            element={<ConfiguredScreen config="housekeepingConfig" />}
-          />
+          <Route path="housekeeping" element={<HousekeepingTasks />} />
           <Route
             path="*"
             element={

@@ -7385,5 +7385,12 @@
   "Mark as VIP": "Marcar como VIP",
   "Remove VIP": "Quitar VIP",
   "Mark {n} guests as VIP?": "¿Marcar a {n} huéspedes como VIP?",
-  "Remove VIP from {n} guests?": "¿Quitar VIP a {n} huéspedes?"
+  "Remove VIP from {n} guests?": "¿Quitar VIP a {n} huéspedes?",
+  "Assign to": "Asignar a",
+  "Assign {n} selected": "Asignar {n} seleccionados",
+  "Hands every ticked row to one person.": "Entrega cada fila marcada a una persona.",
+  "Assign {n}": "Asignar {n}",
+  "Pick a person": "Elija una persona",
+  "Take them": "Tomarlos",
+  "Take {n} tickets yourself?": "¿Tomar usted {n} tickets?"
 }

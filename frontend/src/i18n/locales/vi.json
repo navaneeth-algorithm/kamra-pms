@@ -7385,5 +7385,12 @@
   "Mark as VIP": "Đánh dấu VIP",
   "Remove VIP": "Bỏ VIP",
   "Mark {n} guests as VIP?": "Đánh dấu {n} khách là VIP?",
-  "Remove VIP from {n} guests?": "Bỏ VIP cho {n} khách?"
+  "Remove VIP from {n} guests?": "Bỏ VIP cho {n} khách?",
+  "Assign to": "Giao cho",
+  "Assign {n} selected": "Giao {n} mục đã chọn",
+  "Hands every ticked row to one person.": "Giao mọi dòng đã chọn cho một người.",
+  "Assign {n}": "Giao {n}",
+  "Pick a person": "Chọn một người",
+  "Take them": "Nhận",
+  "Take {n} tickets yourself?": "Tự nhận {n} phiếu?"
 }

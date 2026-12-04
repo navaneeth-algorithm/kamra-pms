@@ -1120,5 +1120,12 @@
   "Mark as VIP": "Markahan bilang VIP",
   "Remove VIP": "Alisin ang VIP",
   "Mark {n} guests as VIP?": "Markahan ang {n} na bisita bilang VIP?",
-  "Remove VIP from {n} guests?": "Alisin ang VIP sa {n} na bisita?"
+  "Remove VIP from {n} guests?": "Alisin ang VIP sa {n} na bisita?",
+  "Assign to": "I-assign kay",
+  "Assign {n} selected": "I-assign ang {n} na napili",
+  "Hands every ticked row to one person.": "Ibinibigay ang bawat napiling hilera sa isang tao.",
+  "Assign {n}": "I-assign ang {n}",
+  "Pick a person": "Pumili ng tao",
+  "Take them": "Kunin ang mga ito",
+  "Take {n} tickets yourself?": "Ikaw na ang kukuha ng {n} ticket?"
 }

@@ -3,7 +3,9 @@ import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, Columns3, Download } fro
 import { Button } from "./button"
 import { t as translate, useUILanguage } from "../../lib/i18n"
 import { downloadCsv } from "../../lib/csv"
-import { SelectBox, SelectionActions, exportSelectedAction, useRowSelection, type BulkAction } from "./row-selection"
+import {
+  PrimaryAction, SelectBox, copySelectedAction, exportSelectedAction, useRowSelection, type BulkAction,
+} from "./row-selection"
 
 export type Column<R> = {
   key: string
@@ -33,7 +35,7 @@ type Props<R> = {
   pageSize?: number
   /** Tick boxes on the rows, and "N selected · Actions" by the export. */
   selectable?: boolean
-  /** More Actions entries after "Export selected"; read-only ones only. */
+  /** More Actions entries after Export and Copy (see BulkAction). */
   bulkActions?: BulkAction<R>[]
 }
 
@@ -108,16 +110,16 @@ export function DataTable<R>({ id, columns, rows, rowKey, onRowClick, exportName
     const cols = shown.filter((c) => c.label)
     downloadCsv(exportName || id, cols.map((c) => c.label), list.map((r) => cols.map((c) => raw(c, r))))
   }
+  const asTable = (list: R[]) => {
+    const cols = shown.filter((c) => c.label)
+    return { header: cols.map((c) => c.label), rows: list.map((r) => cols.map((c) => raw(c, r))) }
+  }
   const alignCls = (c: Column<R>) =>
     c.align === "right" ? "text-right tabular-nums" : c.align === "center" ? "text-center" : "text-left"
 
   return (
     <div className="space-y-2">
       <div className="flex flex-wrap items-center justify-end gap-2">
-        {selectable ? (
-          <SelectionActions selected={selection.selected} onClear={selection.clear}
-            actions={[exportSelectedAction<R>(exportCsv), ...bulkActions]} />
-        ) : null}
         <div className="relative">
           <Button variant="outline" onClick={() => setPicking((v) => !v)} aria-expanded={picking}>
             <Columns3 className="size-4" />{translate("Columns")}
@@ -136,6 +138,10 @@ export function DataTable<R>({ id, columns, rows, rowKey, onRowClick, exportName
         <Button variant="outline" onClick={() => exportCsv()} disabled={!rows.length}>
           <Download className="size-4" />{translate("Export CSV")}
         </Button>
+        {selectable ? (
+          <PrimaryAction selected={selection.selected} onClear={selection.clear}
+            actions={[exportSelectedAction<R>(exportCsv), copySelectedAction<R>(asTable), ...bulkActions]} />
+        ) : null}
       </div>
       <div className="overflow-x-auto">
         <table className="w-full text-sm">

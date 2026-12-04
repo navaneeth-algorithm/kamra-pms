@@ -7,7 +7,8 @@ import { cur, fmtAmount } from "../lib/money"
 import { useT } from "../lib/i18n"
 import {
   SelectBox,
-  SelectionActions,
+  PrimaryAction,
+  copySelectedAction,
   exportSelectedAction,
   useRowSelection,
 } from "../components/ui/row-selection"
@@ -121,11 +122,6 @@ export default function Guests() {
           </p>
         </div>
         <div className="flex flex-wrap items-center justify-end gap-2">
-        <SelectionActions
-          selected={selection.selected}
-          onClear={selection.clear}
-          actions={[exportSelectedAction<GuestRow>(exportCsv)]}
-        />
         <button
           onClick={() => exportCsv(rows)}
           disabled={rows.length === 0}
@@ -182,6 +178,17 @@ export default function Guests() {
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
+        <PrimaryAction
+          selected={selection.selected}
+          onClear={selection.clear}
+          actions={[
+            exportSelectedAction<GuestRow>(exportCsv),
+            copySelectedAction<GuestRow>((list) => ({
+              header: shown.map((c) => t(c.label)),
+              rows: list.map((g) => shown.map((c) => c.csv(g))),
+            })),
+          ]}
+        />
         </div>
       </CardHeader>
       <CardContent>

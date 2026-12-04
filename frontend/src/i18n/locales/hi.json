@@ -7164,5 +7164,9 @@
   "Remove {name}? The booking goes from {from} to {to}. Charges for extra guests are recalculated.": "{name} को हटाएँ? बुकिंग {from} से {to} हो जाएगी। अतिरिक्त मेहमानों के शुल्क फिर से गिने जाएँगे।",
   "Remove {name}? Is this guest an adult or a child? Charges for extra guests are recalculated.": "{name} को हटाएँ? यह मेहमान वयस्क है या बच्चा? अतिरिक्त मेहमानों के शुल्क फिर से गिने जाएँगे।",
   "Adult": "वयस्क",
-  "Child": "बच्चा"
+  "Child": "बच्चा",
+  "Add {thing}": "{thing} जोड़ें",
+  "Copy to clipboard": "क्लिपबोर्ड पर कॉपी करें",
+  "{done} done, {failed} not done:": "{done} पूरे, {failed} नहीं हुए:",
+  "Mapping": "मैपिंग"
 }

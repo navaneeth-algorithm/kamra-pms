@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from "react"
 import { useSearchParams } from "react-router-dom"
-import { Columns3, Download, Plus, Search, Trash2 } from "lucide-react"
+import { Columns3, Download, Search, Trash2 } from "lucide-react"
 import { Sheet } from "./ui/sheet"
 import { call, getCurrentProperty } from "../lib/api"
 import {
@@ -33,8 +33,9 @@ import { useAuth } from "../lib/auth"
 import { downloadCsv } from "../lib/csv"
 import { HK_BADGE } from "../lib/hkTone"
 import {
+  PrimaryAction,
   SelectBox,
-  SelectionActions,
+  copySelectedAction,
   exportSelectedAction,
   useRowSelection,
   type BulkAction,
@@ -160,6 +161,9 @@ export interface ScreenConfig {
   form: FieldSpec[]
   propertyScoped?: boolean
   allowCreate?: boolean
+  /** One record, in English, for the "+ Add <record>" button ("Room Type").
+   *  Without it the button says "+ New". */
+  recordName?: string
   allowDelete?: boolean
   orderBy?: string
   /** Fields searched (LIKE) by the search box. Adds a search input when set. */
@@ -469,13 +473,16 @@ export function ResourceScreen({
   config,
   headerAction,
   bulkActions = [],
+  add,
 }: {
   config: ScreenConfig
-  /** Extra control rendered in the header next to New (e.g. a bulk import). */
+  /** Extra control rendered in the header before Export (e.g. a bulk import). */
   headerAction?: ReactNode
-  /** More entries for the Actions menu, after "Export selected". Read-only
-   *  ones only for now (see BulkAction). */
+  /** More entries for the Actions menu, after Export and Copy (see BulkAction). */
   bulkActions?: BulkAction<Row>[]
+  /** The primary "+ Add" button's own label and action, in place of the
+   *  generic form (e.g. a booking dialog). */
+  add?: { label: string; onClick: () => void }
 }) {
   const { t, lang } = useT()
   const { roles } = useAuth()
@@ -630,6 +637,19 @@ export function ResourceScreen({
     )
   }
 
+  // the ticked rows as the table shows them, for Copy to clipboard
+  const asTable = (list: Row[]) => ({
+    header: visibleCols.map((c) => t(c.label)),
+    rows: list.map((r) => visibleCols.map((c) => cellValue(r[c.field], t))),
+  })
+
+  const addButton = add ?? (config.allowCreate !== false
+    ? {
+        label: config.recordName ? t("Add {thing}", { thing: t(config.recordName) }) : t("New"),
+        onClick: () => openEdit("new"),
+      }
+    : undefined)
+
   // load link options and menu master lists once per screen
   useEffect(() => {
     const links = config.form.filter((f) => f.type === "link" && f.linkDoctype)
@@ -741,13 +761,6 @@ export function ResourceScreen({
           )}
         </div>
         <div className="flex max-w-full flex-none flex-wrap items-center gap-2">
-          {selectable && (
-            <SelectionActions
-              selected={selection.selected}
-              onClear={selection.clear}
-              actions={[exportSelectedAction<Row>(writeCsv), ...bulkActions]}
-            />
-          )}
           {headerAction}
           <button
             onClick={exportCsv}
@@ -794,12 +807,12 @@ export function ResourceScreen({
               </div>
             )}
           </div>
-          {config.allowCreate !== false && (
-            <Button onClick={() => openEdit("new")}>
-              <Plus className="size-4" aria-hidden />
-              {t("New")}
-            </Button>
-          )}
+          <PrimaryAction
+            selected={selectable ? selection.selected : []}
+            onClear={selection.clear}
+            actions={[exportSelectedAction<Row>(writeCsv), copySelectedAction<Row>(asTable), ...bulkActions]}
+            add={addButton}
+          />
         </div>
       </CardHeader>
       <CardContent>

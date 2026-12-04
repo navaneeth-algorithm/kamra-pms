@@ -7164,5 +7164,9 @@
   "Remove {name}? The booking goes from {from} to {to}. Charges for extra guests are recalculated.": "{name}-ஐ அகற்றவா? புக்கிங் {from} இலிருந்து {to} ஆக மாறும். கூடுதல் கெஸ்ட் கட்டணங்கள் மீண்டும் கணக்கிடப்படும்.",
   "Remove {name}? Is this guest an adult or a child? Charges for extra guests are recalculated.": "{name}-ஐ அகற்றவா? இந்த கெஸ்ட் பெரியவரா, குழந்தையா? கூடுதல் கெஸ்ட் கட்டணங்கள் மீண்டும் கணக்கிடப்படும்.",
   "Adult": "பெரியவர்",
-  "Child": "குழந்தை"
+  "Child": "குழந்தை",
+  "Add {thing}": "{thing} சேர்",
+  "Copy to clipboard": "கிளிப்போர்டுக்கு நகலெடு",
+  "{done} done, {failed} not done:": "{done} முடிந்தது, {failed} முடியவில்லை:",
+  "Mapping": "இணைப்பு"
 }

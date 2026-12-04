@@ -1,16 +1,29 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react"
-import { ChevronDown, Download } from "lucide-react"
+import { ChevronDown, Copy, Download, Plus } from "lucide-react"
+import { Button } from "./button"
+import { cn } from "../../lib/utils"
 import { t as translate, useUILanguage } from "../../lib/i18n"
 
-/** Something a screen can do with the ticked rows. Only read-only actions
- *  (export, print) belong here for now: anything that changes or deletes
- *  records in bulk waits for its own decision. */
+/** What one record did under a bulk action: `error` set means it failed. */
+export type BulkOutcome = { key: string; label: string; error?: string }
+
+/** Something a screen can do with the ticked rows. */
 export type BulkAction<R> = {
   key: string
   /** Menu text, already translated. */
   label: string
   icon?: ReactNode
-  run: (rows: R[]) => void | Promise<void>
+  /** read: export, copy, print (first in the menu). change: edits records.
+   *  danger: deletes; last in the menu, in red. Default read. */
+  kind?: "read" | "change" | "danger"
+  /** Left out of the menu, e.g. when the user's role may not do it. */
+  hidden?: boolean
+  /** Asked before it runs ("Disable 8 seasons?"), already translated.
+   *  change and danger actions should always ask. */
+  confirm?: (rows: R[]) => string
+  /** Per-record outcomes, when it acts on each record: the failed ones are
+   *  listed afterwards and the rest still count as done. */
+  run: (rows: R[]) => void | BulkOutcome[] | Promise<void | BulkOutcome[]>
 }
 
 /** Ticked rows of a list, kept by row key. Sorting and client-side filters
@@ -81,6 +94,9 @@ export function SelectBox({ checked, indeterminate = false, onChange, label }: {
   )
 }
 
+/** The ticked rows as a table: column headings and one line per row. */
+export type RowTable<R> = (rows: R[]) => { header: string[]; rows: (string | number | null | undefined)[][] }
+
 /** The built-in first action: the ticked rows as CSV, through the screen's
  *  own export. */
 export function exportSelectedAction<R>(exportRows: (rows: R[]) => void): BulkAction<R> {
@@ -92,18 +108,65 @@ export function exportSelectedAction<R>(exportRows: (rows: R[]) => void): BulkAc
   }
 }
 
-/** "N selected · Clear · Actions ▾", for a page or table header. Shows
- *  nothing while no row is ticked (the live region stays, so a screen
- *  reader hears the count change). */
-export function SelectionActions<R>({ selected, onClear, actions }: {
+/** The ticked rows on the clipboard, tab-separated, so they paste into
+ *  Excel, Sheets or an email as a table. */
+export function copySelectedAction<R>(table: RowTable<R>): BulkAction<R> {
+  return {
+    key: "copy-selected",
+    label: translate("Copy to clipboard"),
+    icon: <Copy className="size-4" aria-hidden />,
+    run: async (rows) => {
+      const t = table(rows)
+      const cell = (v: unknown) => String(v ?? "").replace(/[\t\r\n]+/g, " ")
+      const text = [t.header, ...t.rows].map((r) => r.map(cell).join("\t")).join("\n")
+      await navigator.clipboard.writeText(text)
+    },
+  }
+}
+
+/** Runs `act` on each record one after another, as if done one at a time:
+ *  one that fails is reported with the server's reason and the rest go on. */
+export async function runEach<R>(
+  rows: R[],
+  describe: (r: R) => { key: string; label: string },
+  act: (r: R) => Promise<unknown>,
+  errorText: (e: unknown) => string = (e) => (e instanceof Error ? e.message : String(e)),
+): Promise<BulkOutcome[]> {
+  const out: BulkOutcome[] = []
+  for (const r of rows) {
+    const d = describe(r)
+    try {
+      await act(r)
+      out.push(d)
+    } catch (e) {
+      out.push({ ...d, error: errorText(e) })
+    }
+  }
+  return out
+}
+
+const ORDER = { read: 0, change: 1, danger: 2 } as const
+
+/**
+ * The list's one primary button, top right, as in Frappe's list view.
+ * Nothing ticked: "+ Add <record>" (when the list can add). Rows ticked:
+ * "N selected · Clear" and the same button as "Actions", whose menu runs
+ * on the ticked rows: read-only actions first, Delete last in red.
+ */
+export function PrimaryAction<R>({ selected, onClear, actions, add }: {
   selected: R[]
   onClear: () => void
   actions: BulkAction<R>[]
+  /** The "+ Add" side; leave out where the list adds nothing. */
+  add?: { label: string; onClick: () => void; disabled?: boolean }
 }) {
   useUILanguage()
   const n = selected.length
+  const menu = actions
+    .filter((a) => !a.hidden)
+    .sort((a, b) => ORDER[a.kind ?? "read"] - ORDER[b.kind ?? "read"])
   return (
-    <div className="flex items-center gap-2 empty:hidden" role="status" aria-live="polite">
+    <div className="flex items-center gap-2" role="status" aria-live="polite">
       {n > 0 ? (
         <>
           <span className="whitespace-nowrap text-sm font-medium text-zinc-700">
@@ -114,15 +177,29 @@ export function SelectionActions<R>({ selected, onClear, actions }: {
             aria-label={translate("Clear selection")}>
             {translate("Clear")}
           </button>
-          {actions.length ? <ActionsMenu rows={selected} actions={actions} /> : null}
+          {menu.length ? <ActionsMenu rows={selected} actions={menu} onDone={onClear} /> : null}
         </>
+      ) : add ? (
+        <Button onClick={add.onClick} disabled={add.disabled}>
+          <Plus className="size-4" aria-hidden />
+          {add.label}
+        </Button>
       ) : null}
     </div>
   )
 }
 
-function ActionsMenu<R>({ rows, actions }: { rows: R[]; actions: BulkAction<R>[] }) {
+function ActionsMenu<R>({ rows, actions, onDone }: {
+  rows: R[]
+  actions: BulkAction<R>[]
+  /** After an action that changes records: clear the ticks. */
+  onDone: () => void
+}) {
   const [open, setOpen] = useState(false)
+  const [asking, setAsking] = useState<BulkAction<R> | null>(null)
+  const [busy, setBusy] = useState(false)
+  const [report, setReport] = useState<{ label: string; outcomes: BulkOutcome[]; changed: boolean } | null>(null)
+  const [failed, setFailed] = useState<string | null>(null)
   const wrap = useRef<HTMLDivElement>(null)
   const button = useRef<HTMLButtonElement>(null)
   const items = useRef<(HTMLButtonElement | null)[]>([])
@@ -159,11 +236,43 @@ function ActionsMenu<R>({ rows, actions }: { rows: R[]; actions: BulkAction<R>[]
     }
   }
 
+  async function go(a: BulkAction<R>) {
+    setAsking(null)
+    setBusy(true)
+    setFailed(null)
+    try {
+      const out = await a.run(rows)
+      const changed = (a.kind ?? "read") !== "read"
+      // the ticks clear once the list has changed; with failures to show,
+      // only when that report is closed (clearing unmounts this menu)
+      if (Array.isArray(out) && out.some((o) => o.error)) setReport({ label: a.label, outcomes: out, changed })
+      else if (changed) onDone()
+    } catch (e) {
+      setFailed(e instanceof Error ? e.message : String(e))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const closeReport = () => {
+    const changed = report?.changed
+    setReport(null)
+    if (changed) onDone()
+  }
+
+  const pick = (a: BulkAction<R>) => {
+    close()
+    if (a.confirm) setAsking(a)
+    else void go(a)
+  }
+
   return (
     <div className="relative" ref={wrap}>
-      <button ref={button} type="button" aria-haspopup="menu" aria-expanded={open}
-        className="flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-2.5 py-1.5 text-sm font-medium text-zinc-800 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-400"
-        onClick={() => setOpen((o) => !o)}
+      <Button ref={button} aria-haspopup="menu" aria-expanded={open} disabled={busy}
+        onClick={() => {
+          setFailed(null)
+          setOpen((o) => !o)
+        }}
         onKeyDown={(e) => {
           if (e.key === "ArrowDown" && !open) {
             e.preventDefault()
@@ -172,24 +281,83 @@ function ActionsMenu<R>({ rows, actions }: { rows: R[]; actions: BulkAction<R>[]
         }}>
         {translate("Actions")}
         <ChevronDown className="size-3.5" aria-hidden />
-      </button>
+      </Button>
       {open ? (
         <div role="menu" aria-label={translate("Actions")} onKeyDown={onKey}
           className="absolute end-0 z-30 mt-1 w-56 rounded-xl border border-zinc-200 bg-white p-1.5 shadow-xl">
           {actions.map((a, i) => (
             <button key={a.key} type="button" role="menuitem" tabIndex={-1}
               ref={(el) => { items.current[i] = el }}
-              className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-start text-sm text-zinc-700 hover:bg-zinc-50 focus:bg-zinc-100 focus:outline-none"
-              onClick={() => {
-                close()
-                void a.run(rows)
-              }}>
+              className={cn(
+                "flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-start text-sm hover:bg-zinc-50 focus:bg-zinc-100 focus:outline-none",
+                a.kind === "danger" ? "text-rose-600" : "text-zinc-700",
+                i > 0 && (a.kind ?? "read") !== (actions[i - 1].kind ?? "read") && "mt-1 border-t border-zinc-100 pt-2",
+              )}
+              onClick={() => pick(a)}>
               {a.icon}
               {a.label}
             </button>
           ))}
         </div>
       ) : null}
+      {failed ? (
+        <p role="alert" className="absolute end-0 z-30 mt-1 w-64 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">
+          {failed}
+        </p>
+      ) : null}
+      {asking ? (
+        <Dialog title={asking.label} onClose={() => setAsking(null)}>
+          <p className="text-sm text-zinc-700">{asking.confirm!(rows)}</p>
+          <div className="mt-4 flex justify-end gap-2">
+            <Button variant="outline" onClick={() => setAsking(null)}>{translate("Cancel")}</Button>
+            <Button autoFocus
+              className={asking.kind === "danger" ? "bg-rose-600 hover:bg-rose-700 focus-visible:outline-rose-600" : undefined}
+              onClick={() => void go(asking)}>
+              {asking.label}
+            </Button>
+          </div>
+        </Dialog>
+      ) : null}
+      {report ? (
+        <Dialog title={report.label} onClose={closeReport}>
+          <p className="text-sm text-zinc-700">
+            {translate("{done} done, {failed} not done:", {
+              done: report.outcomes.filter((o) => !o.error).length,
+              failed: report.outcomes.filter((o) => o.error).length,
+            })}
+          </p>
+          <ul className="mt-2 max-h-64 space-y-1 overflow-y-auto text-sm">
+            {report.outcomes.filter((o) => o.error).map((o) => (
+              <li key={o.key} className="rounded-lg bg-rose-50 px-2.5 py-1.5 text-rose-700">
+                <span className="font-medium">{o.label}</span>: {o.error}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-4 flex justify-end">
+            <Button autoFocus onClick={closeReport}>{translate("Close")}</Button>
+          </div>
+        </Dialog>
+      ) : null}
+    </div>
+  )
+}
+
+function Dialog({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+  useEffect(() => {
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.key === "Escape") onClose()
+    }
+    document.addEventListener("keydown", onKey)
+    return () => document.removeEventListener("keydown", onKey)
+  }, [onClose])
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4" onMouseDown={onClose}>
+      <div role="alertdialog" aria-modal="true" aria-label={title}
+        className="w-full max-w-md rounded-xl bg-white p-5 shadow-2xl"
+        onMouseDown={(e) => e.stopPropagation()}>
+        <h2 className="mb-2 text-base font-semibold text-zinc-900">{title}</h2>
+        {children}
+      </div>
     </div>
   )
 }

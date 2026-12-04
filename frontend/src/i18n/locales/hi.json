@@ -7177,5 +7177,13 @@
   "Delete {n} selected? Only records nothing else uses are deleted; the others stay and are listed.": "{n} चयनित हटाएं? केवल वे रिकॉर्ड हटेंगे जिनका कहीं और उपयोग नहीं है; बाकी रहेंगे और सूचीबद्ध होंगे।",
   "Edit {n} selected": "{n} चयनित संपादित करें",
   "Sets one field to the same value on every ticked row.": "हर चुनी गई पंक्ति में एक फ़ील्ड को एक ही मान पर सेट करता है।",
-  "Update {n}": "{n} अपडेट करें"
+  "Update {n}": "{n} अपडेट करें",
+  "Print registration cards": "पंजीकरण कार्ड प्रिंट करें",
+  "Registration cards ({n})": "पंजीकरण कार्ड ({n})",
+  "Check in {n} guests? Each gets the room on the booking, or a free clean room of its type.": "{n} मेहमानों को चेक इन करें? हर एक को बुकिंग वाला कमरा मिलेगा, या उसी प्रकार का कोई खाली साफ़ कमरा।",
+  "Check out {n} guests? A stay the rules hold back (a balance still due, leaving early) is not checked out and is listed.": "{n} मेहमानों को चेक आउट करें? जिस ठहराव को नियम रोकते हैं (बकाया राशि, जल्दी प्रस्थान) वह चेक आउट नहीं होगा और सूची में दिखेगा।",
+  "Mark as VIP": "VIP के रूप में चिह्नित करें",
+  "Remove VIP": "VIP हटाएं",
+  "Mark {n} guests as VIP?": "{n} मेहमानों को VIP चिह्नित करें?",
+  "Remove VIP from {n} guests?": "{n} मेहमानों से VIP हटाएं?"
 }

@@ -7177,5 +7177,13 @@
   "Delete {n} selected? Only records nothing else uses are deleted; the others stay and are listed.": "删除所选的 {n} 项？只会删除未被其他记录使用的项，其余保留并列出。",
   "Edit {n} selected": "编辑所选的 {n} 项",
   "Sets one field to the same value on every ticked row.": "将每个勾选行的一个字段设为同一个值。",
-  "Update {n}": "更新 {n} 项"
+  "Update {n}": "更新 {n} 项",
+  "Print registration cards": "打印登记卡",
+  "Registration cards ({n})": "登记卡（{n}）",
+  "Check in {n} guests? Each gets the room on the booking, or a free clean room of its type.": "为 {n} 位客人办理入住？每位客人入住预订中的房间，或同房型的空闲已清洁房间。",
+  "Check out {n} guests? A stay the rules hold back (a balance still due, leaving early) is not checked out and is listed.": "为 {n} 位客人办理退房？被规则拦下的住宿（仍有欠款、提前离店）不会退房，并会列出。",
+  "Mark as VIP": "标记为 VIP",
+  "Remove VIP": "取消 VIP",
+  "Mark {n} guests as VIP?": "将 {n} 位客人标记为 VIP？",
+  "Remove VIP from {n} guests?": "取消 {n} 位客人的 VIP？"
 }

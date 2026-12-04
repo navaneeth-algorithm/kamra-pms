@@ -7177,5 +7177,13 @@
   "Delete {n} selected? Only records nothing else uses are deleted; the others stay and are listed.": "Futa {n} zilizochaguliwa? Ni rekodi zisizotumiwa na kitu kingine pekee zitafutwa; zilizobaki zitabaki na kuorodheshwa.",
   "Edit {n} selected": "Hariri {n} zilizochaguliwa",
   "Sets one field to the same value on every ticked row.": "Huweka sehemu moja kwa thamani ileile kwenye kila safu iliyochaguliwa.",
-  "Update {n}": "Sasisha {n}"
+  "Update {n}": "Sasisha {n}",
+  "Print registration cards": "Chapisha kadi za usajili",
+  "Registration cards ({n})": "Kadi za usajili ({n})",
+  "Check in {n} guests? Each gets the room on the booking, or a free clean room of its type.": "Wasajili wageni {n}? Kila mmoja anapata chumba kilicho kwenye uhifadhi, au chumba safi kilicho wazi cha aina yake.",
+  "Check out {n} guests? A stay the rules hold back (a balance still due, leaving early) is not checked out and is listed.": "Ondoa wageni {n}? Ukaaji unaozuiwa na kanuni (salio bado linadaiwa, kuondoka mapema) hauondolewi na unaorodheshwa.",
+  "Mark as VIP": "Weka kama VIP",
+  "Remove VIP": "Ondoa VIP",
+  "Mark {n} guests as VIP?": "Weka wageni {n} kama VIP?",
+  "Remove VIP from {n} guests?": "Ondoa VIP kwa wageni {n}?"
 }

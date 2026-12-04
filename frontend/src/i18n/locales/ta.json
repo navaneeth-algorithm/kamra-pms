@@ -7177,5 +7177,13 @@
   "Delete {n} selected? Only records nothing else uses are deleted; the others stay and are listed.": "தேர்ந்தெடுத்த {n} ஐ நீக்கவா? வேறு எதிலும் பயன்படாத பதிவுகள் மட்டுமே நீக்கப்படும்; மற்றவை அப்படியே இருந்து பட்டியலிடப்படும்.",
   "Edit {n} selected": "தேர்ந்தெடுத்த {n} ஐத் திருத்து",
   "Sets one field to the same value on every ticked row.": "தேர்ந்தெடுத்த ஒவ்வொரு வரிசையிலும் ஒரு புலத்தை ஒரே மதிப்பிற்கு அமைக்கிறது.",
-  "Update {n}": "{n} ஐப் புதுப்பி"
+  "Update {n}": "{n} ஐப் புதுப்பி",
+  "Print registration cards": "பதிவு அட்டைகளை அச்சிடு",
+  "Registration cards ({n})": "பதிவு அட்டைகள் ({n})",
+  "Check in {n} guests? Each gets the room on the booking, or a free clean room of its type.": "{n} விருந்தினர்களை செக்-இன் செய்யவா? ஒவ்வொருவருக்கும் முன்பதிவில் உள்ள அறை, அல்லது அதே வகையின் காலியான சுத்தமான அறை கிடைக்கும்.",
+  "Check out {n} guests? A stay the rules hold back (a balance still due, leaving early) is not checked out and is listed.": "{n} விருந்தினர்களை செக்-அவுட் செய்யவா? விதிகள் தடுக்கும் தங்குதல் (நிலுவைத் தொகை, முன்கூட்டியே புறப்படுதல்) செக்-அவுட் ஆகாது, பட்டியலிடப்படும்.",
+  "Mark as VIP": "VIP எனக் குறி",
+  "Remove VIP": "VIP ஐ நீக்கு",
+  "Mark {n} guests as VIP?": "{n} விருந்தினர்களை VIP எனக் குறிக்கவா?",
+  "Remove VIP from {n} guests?": "{n} விருந்தினர்களிடமிருந்து VIP ஐ நீக்கவா?"
 }

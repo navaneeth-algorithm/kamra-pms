@@ -1093,5 +1093,13 @@
   "Delete {n} selected? Only records nothing else uses are deleted; the others stay and are listed.": "Burahin ang {n} na napili? Ang mga rekord lang na hindi ginagamit ng iba ang mabubura; mananatili at ililista ang iba.",
   "Edit {n} selected": "I-edit ang {n} na napili",
   "Sets one field to the same value on every ticked row.": "Itinatakda ang isang field sa parehong halaga sa bawat napiling hilera.",
-  "Update {n}": "I-update ang {n}"
+  "Update {n}": "I-update ang {n}",
+  "Print registration cards": "I-print ang mga registration card",
+  "Registration cards ({n})": "Mga registration card ({n})",
+  "Check in {n} guests? Each gets the room on the booking, or a free clean room of its type.": "I-check in ang {n} na bisita? Makukuha ng bawat isa ang kuwarto sa booking, o isang bakante at malinis na kuwarto ng parehong uri.",
+  "Check out {n} guests? A stay the rules hold back (a balance still due, leaving early) is not checked out and is listed.": "I-check out ang {n} na bisita? Ang stay na pinipigilan ng mga patakaran (may balanse pa, maagang pag-alis) ay hindi ma-check out at ililista.",
+  "Mark as VIP": "Markahan bilang VIP",
+  "Remove VIP": "Alisin ang VIP",
+  "Mark {n} guests as VIP?": "Markahan ang {n} na bisita bilang VIP?",
+  "Remove VIP from {n} guests?": "Alisin ang VIP sa {n} na bisita?"
 }

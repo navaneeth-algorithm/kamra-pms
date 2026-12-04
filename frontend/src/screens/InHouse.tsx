@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from "react"
 import { useNavigate, useOutletContext, useSearchParams } from "react-router-dom"
-import { ChevronLeft, ChevronRight, LogIn, LogOut, Receipt, Users } from "lucide-react"
+import { ChevronLeft, ChevronRight, LogIn, LogOut, Printer, Receipt, Users } from "lucide-react"
 
-import { getSnapshot, reservationDetail, type ReservationRow, type Snapshot } from "../lib/api"
+import { call, getSnapshot, reservationDetail, type ReservationRow, type Snapshot } from "../lib/api"
+import { useAuth } from "../lib/auth"
 import { Badge } from "../components/ui/badge"
 import { Button } from "../components/ui/button"
 import { Avatar } from "../components/ui/avatar"
@@ -19,6 +20,8 @@ import {
   SelectBox,
   PrimaryAction,
   copySelectedAction,
+  type BulkAction,
+  type BulkOutcome,
   exportSelectedAction,
   useRowSelection,
 } from "../components/ui/row-selection"
@@ -58,6 +61,9 @@ function Balance({ row, quiet }: { row: ReservationRow; quiet?: boolean }) {
   // nothing due and nothing paid: the table keeps its dash, a phone card shows nothing
   return quiet ? null : <span className="text-zinc-400">-</span>
 }
+
+/** Who may check stays in and out (kamra.api.bulk_stays checks the same). */
+const STAY_ROLES = ["Front Desk", "Night Auditor", "Hotel Admin", "System Manager", "Administrator"]
 
 export default function InHouse() {
   const { t, tn } = useT()
@@ -135,6 +141,46 @@ export default function InHouse() {
     const { header, rows } = asTable(list)
     downloadCsv(`${tab}-${date}`, header, rows)
   }
+
+  // the desk's bulk actions: print the cards, and check in / out together
+  // through the same call as one at a time (kamra.api.bulk_stays)
+  const { roles } = useAuth()
+  const mayHandle = STAY_ROLES.some((r) => roles.includes(r))
+  const guestOf = (list: ReservationRow[]) => Object.fromEntries(list.map((r) => [r.name, r.guest_name]))
+  const bulkStays = async (action: "check_in" | "check_out", list: ReservationRow[]): Promise<BulkOutcome[]> => {
+    const guests = guestOf(list)
+    const out = await call<{ results: { reservation: string; error?: string }[] }>("kamra.api.bulk_stays", {
+      action, reservations: list.map((r) => r.name),
+    })
+    load()
+    return out.results.map((r) => ({ key: r.reservation, label: guests[r.reservation] ?? r.reservation, error: r.error }))
+  }
+  const deskActions: BulkAction<ReservationRow>[] = [
+    {
+      key: "print-grc",
+      label: t("Print registration cards"),
+      icon: <Printer className="size-4" aria-hidden />,
+      run: (list) => navigate(`/grc/print?names=${list.map((r) => encodeURIComponent(r.name)).join(",")}`),
+    },
+    {
+      key: "check-in",
+      label: t("Check in"),
+      icon: <LogIn className="size-4" aria-hidden />,
+      kind: "change",
+      hidden: !mayHandle || tab !== "arrivals" || date !== today,
+      confirm: (list) => t("Check in {n} guests? Each gets the room on the booking, or a free clean room of its type.", { n: list.length }),
+      run: (list) => bulkStays("check_in", list),
+    },
+    {
+      key: "check-out",
+      label: t("Check out"),
+      icon: <LogOut className="size-4" aria-hidden />,
+      kind: "change",
+      hidden: !mayHandle || tab === "arrivals",
+      confirm: (list) => t("Check out {n} guests? A stay the rules hold back (a balance still due, leaving early) is not checked out and is listed.", { n: list.length }),
+      run: (list) => bulkStays("check_out", list),
+    },
+  ]
 
   async function openFolio(name: string) {
     try {
@@ -226,7 +272,7 @@ export default function InHouse() {
         <PrimaryAction
           selected={selection.selected}
           onClear={selection.clear}
-          actions={[exportSelectedAction<ReservationRow>(exportRows), copySelectedAction<ReservationRow>(asTable)]}
+          actions={[exportSelectedAction<ReservationRow>(exportRows), copySelectedAction<ReservationRow>(asTable), ...deskActions]}
           topBar
         />
         </div>

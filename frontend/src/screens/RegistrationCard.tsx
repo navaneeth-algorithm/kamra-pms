@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react"
 import {
   Camera, ArrowLeft, BedDouble, Plus, Printer, Receipt, Trash2 } from "lucide-react"
-import { Link, useParams } from "react-router-dom"
+import { Link, useParams, useSearchParams } from "react-router-dom"
 import { call, getCurrentProperty } from "../lib/api"
 import EditableNationality from "../components/EditableNationality"
 import { Button } from "../components/ui/button"
@@ -524,8 +524,15 @@ function ReadIdButton({ guest, idType, idTypes, onDone }: {
   )
 }
 
-export default function RegistrationCard() {
-  const { name } = useParams()
+/** One reservation's registration card. `batch`: only the printable card,
+ *  for the many-cards print page (GrcBatch). */
+export default function RegistrationCard({ name: nameProp, batch = false, onLoaded }: {
+  name?: string
+  batch?: boolean
+  onLoaded?: (name: string) => void
+} = {}) {
+  const params = useParams()
+  const name = nameProp ?? params.name
   const { t, tn } = useT()
   const loc = useLocale()
   const [d, setD] = useState<Grc | null>(null)
@@ -541,6 +548,8 @@ export default function RegistrationCard() {
           setError(null)
         })
         .catch((e) => setError(serverError(e)))
+        .finally(() => onLoaded?.(name))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [name])
 
   useEffect(load, [load])
@@ -593,9 +602,9 @@ export default function RegistrationCard() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl">
+    <div className={cn("mx-auto max-w-5xl", batch && "mb-6 break-after-page")}>
       {/* action bar - never printed */}
-      <div className="mb-4 flex flex-wrap items-center gap-3 print:hidden">
+      <div className={cn("mb-4 flex flex-wrap items-center gap-3 print:hidden", batch && "hidden")}>
         <Link to="/reservations" className="inline-flex items-center gap-1 text-sm text-zinc-500 hover:text-zinc-800">
           <ArrowLeft className="size-4" aria-hidden /> {t("Reservations")}
         </Link>
@@ -635,7 +644,7 @@ export default function RegistrationCard() {
         </div>
       )}
 
-      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_17rem]">
+      <div className={cn("grid items-start gap-4", !batch && "lg:grid-cols-[minmax(0,1fr)_17rem]")}>
         {/* ── the printable card ─────────────────────────────── */}
         <div className="rounded-xl border border-zinc-200 bg-white p-6 shadow-sm print:border-0 print:p-0 print:shadow-none">
           <div className="mb-5 flex items-start justify-between gap-4 border-b border-zinc-300 pb-4">
@@ -817,7 +826,7 @@ export default function RegistrationCard() {
         </div>
 
         {/* ── the desk's rail - never printed ────────────────── */}
-        <aside className="space-y-4 print:hidden lg:sticky lg:top-4">
+        <aside className={cn("space-y-4 print:hidden lg:sticky lg:top-4", batch && "hidden")}>
           <div className="rounded-xl border border-zinc-200 bg-white p-4">
             <h2 className="mb-2 text-sm font-semibold text-zinc-800">{t("Registration checklist")}</h2>
             <ul className="space-y-1.5 text-sm">
@@ -915,7 +924,7 @@ export default function RegistrationCard() {
         </aside>
       </div>
 
-      {name && (
+      {name && !batch && (
         <div className="print:hidden">
           <OccupantsEditor reservation={name} occupants={d.occupants} onSaved={load} />
         </div>
@@ -929,6 +938,39 @@ export default function RegistrationCard() {
           onMoved={load}
         />
       )}
+    </div>
+  )
+}
+
+/** Registration cards for several stays (?names=a,b,c), one per printed
+ *  page: the Actions menu's "Print registration cards". */
+export function GrcBatch() {
+  const { t } = useT()
+  const [params] = useSearchParams()
+  const names = (params.get("names") ?? "").split(",").filter(Boolean)
+  const [loaded, setLoaded] = useState<ReadonlySet<string>>(() => new Set())
+  const ready = names.length > 0 && names.every((n) => loaded.has(n))
+  useEffect(() => {
+    // the print dialog once every card has loaded (or failed to)
+    if (ready) setTimeout(() => window.print(), 300)
+  }, [ready])
+  return (
+    <div>
+      <div className="mx-auto mb-4 flex max-w-5xl items-center gap-3 print:hidden">
+        <Link to="/reservations" className="inline-flex items-center gap-1 text-sm text-zinc-500 hover:text-zinc-800">
+          <ArrowLeft className="size-4" aria-hidden /> {t("Reservations")}
+        </Link>
+        <h1 className="text-lg font-semibold text-zinc-900">
+          {t("Registration cards ({n})", { n: names.length })}
+        </h1>
+        <Button className="ms-auto" disabled={!ready} onClick={() => window.print()}>
+          <Printer className="size-4" aria-hidden /> {ready ? t("Print") : t("Loading…")}
+        </Button>
+      </div>
+      {names.map((n) => (
+        <RegistrationCard key={n} name={n} batch
+          onLoaded={(x) => setLoaded((s) => new Set(s).add(x))} />
+      ))}
     </div>
   )
 }

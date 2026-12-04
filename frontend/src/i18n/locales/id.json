@@ -368,5 +368,13 @@
   "Delete {n} selected? Only records nothing else uses are deleted; the others stay and are listed.": "Hapus {n} yang dipilih? Hanya catatan yang tidak dipakai di tempat lain yang dihapus; sisanya tetap dan ditampilkan.",
   "Edit {n} selected": "Edit {n} yang dipilih",
   "Sets one field to the same value on every ticked row.": "Mengatur satu kolom ke nilai yang sama di setiap baris yang dicentang.",
-  "Update {n}": "Perbarui {n}"
+  "Update {n}": "Perbarui {n}",
+  "Print registration cards": "Cetak kartu registrasi",
+  "Registration cards ({n})": "Kartu registrasi ({n})",
+  "Check in {n} guests? Each gets the room on the booking, or a free clean room of its type.": "Check-in {n} tamu? Masing-masing mendapat kamar di pemesanan, atau kamar kosong yang bersih dari tipenya.",
+  "Check out {n} guests? A stay the rules hold back (a balance still due, leaving early) is not checked out and is listed.": "Check-out {n} tamu? Menginap yang ditahan aturan (saldo masih terutang, pulang lebih awal) tidak di-check-out dan ditampilkan.",
+  "Mark as VIP": "Tandai sebagai VIP",
+  "Remove VIP": "Hapus VIP",
+  "Mark {n} guests as VIP?": "Tandai {n} tamu sebagai VIP?",
+  "Remove VIP from {n} guests?": "Hapus VIP dari {n} tamu?"
 }

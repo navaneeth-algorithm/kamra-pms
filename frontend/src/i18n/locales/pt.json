@@ -7177,5 +7177,13 @@
   "Delete {n} selected? Only records nothing else uses are deleted; the others stay and are listed.": "Excluir {n} selecionados? Só são excluídos os registros que nada mais usa; os outros ficam e são listados.",
   "Edit {n} selected": "Editar {n} selecionados",
   "Sets one field to the same value on every ticked row.": "Define um campo com o mesmo valor em cada linha marcada.",
-  "Update {n}": "Atualizar {n}"
+  "Update {n}": "Atualizar {n}",
+  "Print registration cards": "Imprimir fichas de registro",
+  "Registration cards ({n})": "Fichas de registro ({n})",
+  "Check in {n} guests? Each gets the room on the booking, or a free clean room of its type.": "Fazer check-in de {n} hóspedes? Cada um recebe o quarto da reserva ou um quarto livre e limpo do mesmo tipo.",
+  "Check out {n} guests? A stay the rules hold back (a balance still due, leaving early) is not checked out and is listed.": "Fazer check-out de {n} hóspedes? Uma estadia que as regras retêm (saldo em aberto, saída antecipada) não é encerrada e é listada.",
+  "Mark as VIP": "Marcar como VIP",
+  "Remove VIP": "Remover VIP",
+  "Mark {n} guests as VIP?": "Marcar {n} hóspedes como VIP?",
+  "Remove VIP from {n} guests?": "Remover VIP de {n} hóspedes?"
 }

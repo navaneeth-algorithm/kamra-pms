@@ -7177,5 +7177,13 @@
   "Delete {n} selected? Only records nothing else uses are deleted; the others stay and are listed.": "Xóa {n} mục đã chọn? Chỉ xóa các bản ghi không được dùng ở nơi khác; số còn lại được giữ và liệt kê.",
   "Edit {n} selected": "Sửa {n} mục đã chọn",
   "Sets one field to the same value on every ticked row.": "Đặt một trường thành cùng một giá trị trên mọi dòng đã chọn.",
-  "Update {n}": "Cập nhật {n}"
+  "Update {n}": "Cập nhật {n}",
+  "Print registration cards": "In phiếu đăng ký",
+  "Registration cards ({n})": "Phiếu đăng ký ({n})",
+  "Check in {n} guests? Each gets the room on the booking, or a free clean room of its type.": "Nhận phòng cho {n} khách? Mỗi khách nhận phòng trong đặt phòng, hoặc một phòng trống sạch cùng loại.",
+  "Check out {n} guests? A stay the rules hold back (a balance still due, leaving early) is not checked out and is listed.": "Trả phòng cho {n} khách? Lượt lưu trú bị quy tắc giữ lại (còn nợ, rời sớm) sẽ không được trả phòng và được liệt kê.",
+  "Mark as VIP": "Đánh dấu VIP",
+  "Remove VIP": "Bỏ VIP",
+  "Mark {n} guests as VIP?": "Đánh dấu {n} khách là VIP?",
+  "Remove VIP from {n} guests?": "Bỏ VIP cho {n} khách?"
 }

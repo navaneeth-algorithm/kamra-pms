@@ -7168,5 +7168,14 @@
   "Add {thing}": "إضافة {thing}",
   "Copy to clipboard": "نسخ إلى الحافظة",
   "{done} done, {failed} not done:": "تم {done}، ولم يتم {failed}:",
-  "Mapping": "ربط"
+  "Mapping": "ربط",
+  "Enable": "تفعيل",
+  "Disable": "تعطيل",
+  "New value": "القيمة الجديدة",
+  "Enable {n} selected?": "تفعيل {n} من العناصر المحددة؟",
+  "Disable {n} selected? They stay on the list and can be enabled again.": "تعطيل {n} من العناصر المحددة؟ ستبقى في القائمة ويمكن تفعيلها مرة أخرى.",
+  "Delete {n} selected? Only records nothing else uses are deleted; the others stay and are listed.": "حذف {n} من العناصر المحددة؟ تُحذف فقط السجلات غير المستخدمة في أي مكان آخر، وتبقى البقية وتُعرض.",
+  "Edit {n} selected": "تعديل {n} من العناصر المحددة",
+  "Sets one field to the same value on every ticked row.": "يضبط حقلاً واحداً على القيمة نفسها في كل صف محدد.",
+  "Update {n}": "تحديث {n}"
 }

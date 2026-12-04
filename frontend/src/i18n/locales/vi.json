@@ -7168,5 +7168,14 @@
   "Add {thing}": "Thêm {thing}",
   "Copy to clipboard": "Sao chép vào bộ nhớ tạm",
   "{done} done, {failed} not done:": "{done} đã xong, {failed} chưa xong:",
-  "Mapping": "Ánh xạ"
+  "Mapping": "Ánh xạ",
+  "Enable": "Bật",
+  "Disable": "Tắt",
+  "New value": "Giá trị mới",
+  "Enable {n} selected?": "Bật {n} mục đã chọn?",
+  "Disable {n} selected? They stay on the list and can be enabled again.": "Tắt {n} mục đã chọn? Chúng vẫn ở trong danh sách và có thể bật lại.",
+  "Delete {n} selected? Only records nothing else uses are deleted; the others stay and are listed.": "Xóa {n} mục đã chọn? Chỉ xóa các bản ghi không được dùng ở nơi khác; số còn lại được giữ và liệt kê.",
+  "Edit {n} selected": "Sửa {n} mục đã chọn",
+  "Sets one field to the same value on every ticked row.": "Đặt một trường thành cùng một giá trị trên mọi dòng đã chọn.",
+  "Update {n}": "Cập nhật {n}"
 }

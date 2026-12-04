@@ -7168,5 +7168,14 @@
   "Add {thing}": "Ongeza {thing}",
   "Copy to clipboard": "Nakili kwenye ubao wa kunakili",
   "{done} done, {failed} not done:": "{done} zimekamilika, {failed} hazijakamilika:",
-  "Mapping": "Uoanishaji"
+  "Mapping": "Uoanishaji",
+  "Enable": "Washa",
+  "Disable": "Zima",
+  "New value": "Thamani mpya",
+  "Enable {n} selected?": "Washa {n} zilizochaguliwa?",
+  "Disable {n} selected? They stay on the list and can be enabled again.": "Zima {n} zilizochaguliwa? Zitabaki kwenye orodha na zinaweza kuwashwa tena.",
+  "Delete {n} selected? Only records nothing else uses are deleted; the others stay and are listed.": "Futa {n} zilizochaguliwa? Ni rekodi zisizotumiwa na kitu kingine pekee zitafutwa; zilizobaki zitabaki na kuorodheshwa.",
+  "Edit {n} selected": "Hariri {n} zilizochaguliwa",
+  "Sets one field to the same value on every ticked row.": "Huweka sehemu moja kwa thamani ileile kwenye kila safu iliyochaguliwa.",
+  "Update {n}": "Sasisha {n}"
 }

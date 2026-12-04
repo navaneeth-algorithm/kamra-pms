@@ -359,5 +359,14 @@
   "Add {thing}": "Tambah {thing}",
   "Copy to clipboard": "Salin ke papan klip",
   "{done} done, {failed} not done:": "{done} selesai, {failed} tidak selesai:",
-  "Mapping": "Pemetaan"
+  "Mapping": "Pemetaan",
+  "Enable": "Aktifkan",
+  "Disable": "Nonaktifkan",
+  "New value": "Nilai baru",
+  "Enable {n} selected?": "Aktifkan {n} yang dipilih?",
+  "Disable {n} selected? They stay on the list and can be enabled again.": "Nonaktifkan {n} yang dipilih? Tetap ada di daftar dan bisa diaktifkan lagi.",
+  "Delete {n} selected? Only records nothing else uses are deleted; the others stay and are listed.": "Hapus {n} yang dipilih? Hanya catatan yang tidak dipakai di tempat lain yang dihapus; sisanya tetap dan ditampilkan.",
+  "Edit {n} selected": "Edit {n} yang dipilih",
+  "Sets one field to the same value on every ticked row.": "Mengatur satu kolom ke nilai yang sama di setiap baris yang dicentang.",
+  "Update {n}": "Perbarui {n}"
 }

@@ -19,6 +19,7 @@ export const floorsConfig: ScreenConfig = {
   doctype: "Floor",
   title: "Floors",
   recordName: "Floor",
+  bulk: { toggle: "disabled", edit: true, delete: true },
   description: "The floors of the property, in the order the room boards and filters show them.",
   propertyScoped: true,
   orderBy: "sort_order asc, floor_name asc",
@@ -38,6 +39,7 @@ export const roomsConfig: ScreenConfig = {
   doctype: "Room",
   title: "Rooms",
   recordName: "Room",
+  bulk: { edit: true, delete: true },
   description: "Physical rooms - number, type, floor and live status.",
   searchFields: ["room_number", "name"],
   filters: [
@@ -72,6 +74,7 @@ export const roomTypesConfig: ScreenConfig = {
   doctype: "Room Type",
   title: "Room Types",
   recordName: "Room Type",
+  bulk: { edit: true, delete: true },
   description: "Room types with occupancy-based pricing.",
   propertyScoped: true,
   orderBy: "base_price asc",
@@ -123,6 +126,7 @@ export const ratePlansConfig: ScreenConfig = {
   doctype: "Rate Plan",
   title: "Rate Plans",
   recordName: "Rate Plan",
+  bulk: { toggle: "disabled", edit: true, delete: true },
   description:
     "Sellable plans (BAR, non-refundable, corporate, hourly day-use). Clear Disabled to publish a plan at booking; tick it to unpublish.",
   searchFields: ["rate_plan_name", "code"],
@@ -157,6 +161,7 @@ export const seasonsConfig: ScreenConfig = {
   doctype: "Season",
   title: "Seasons",
   recordName: "Season",
+  bulk: { toggle: "disabled", edit: true, delete: true },
   description:
     "Date ranges that lift or set nightly rates. Highest priority wins. Toggle Disabled to activate or pause a season.",
   propertyScoped: true,
@@ -194,6 +199,7 @@ export const rateRestrictionsConfig: ScreenConfig = {
   doctype: "Rate Restriction",
   title: "Stay restrictions",
   recordName: "Restriction",
+  bulk: { toggle: "disabled", edit: true, delete: true },
   description:
     "Minimum and maximum nights, closed to arrival, closed to departure and stop-sell, per rate plan, room type and dates. Quotes refuse a stay that breaks one, and they go to the channel manager with your rates. Overlapping rules take the strictest.",
   propertyScoped: true,
@@ -229,6 +235,7 @@ export const holidayPackagesConfig: ScreenConfig = {
   doctype: "Holiday Package",
   title: "Packages",
   recordName: "Package",
+  bulk: { toggle: "disabled", edit: true, delete: true },
   description:
     "Fixed holiday packages with tiered occupancy pricing (Carnaval, Réveillon, long weekends) and OTA markup strategies.",
   propertyScoped: true,
@@ -278,6 +285,7 @@ export const vouchersConfig: ScreenConfig = {
   doctype: "Discount Voucher",
   title: "Vouchers",
   recordName: "Voucher",
+  bulk: { toggle: "disabled", edit: true, delete: true },
   description:
     "Discount codes guests or agents can apply at booking. Toggle Disabled to activate or deactivate a code.",
   searchFields: ["voucher_code"],
@@ -310,6 +318,7 @@ export const longStayConfig: ScreenConfig = {
   doctype: "Long Stay Discount",
   title: "Long-stay Discounts",
   recordName: "Discount",
+  bulk: { toggle: "disabled", edit: true, delete: true },
   description:
     "A percentage off each room night for stays of N nights or more. The highest tier a stay reaches applies, and no night goes below its guardrail floor.",
   propertyScoped: true,
@@ -332,6 +341,7 @@ export const mealPlansConfig: ScreenConfig = {
   doctype: "Meal Plan",
   title: "Meal Plans",
   recordName: "Meal Plan",
+  bulk: { edit: true, delete: true },
   description: "Board basis added per person, per night.",
   propertyScoped: true,
   columns: [
@@ -355,6 +365,7 @@ export const experiencesConfig: ScreenConfig = {
   doctype: "Experience",
   title: "Experiences",
   recordName: "Experience",
+  bulk: { edit: true, delete: true },
   description:
     "Add-ons sold with a stay - spa, tours, dinners, transfers. Ticked ones show on /book.",
   searchFields: ["experience_name"],
@@ -388,6 +399,7 @@ export const travelAgentsConfig: ScreenConfig = {
   doctype: "Travel Agent",
   title: "Travel Agents",
   recordName: "Travel Agent",
+  bulk: { edit: true },
   description: "Business sources with commission tracking - commissions compute automatically on their bookings.",
   searchFields: ["agent_name"],
   pageSize: 25,
@@ -412,6 +424,7 @@ export const venuesConfig: ScreenConfig = {
   doctype: "Venue",
   title: "Halls & Venues",
   recordName: "Venue",
+  bulk: { edit: true, delete: true },
   description:
     "Banquet halls, lawns, poolsides, board rooms - the spaces functions are sold into.",
   propertyScoped: true,
@@ -474,6 +487,7 @@ export const roomBlocksConfig: ScreenConfig = {
   doctype: "Room Block",
   title: "Room Blocks",
   recordName: "Room Block",
+  bulk: { edit: true, delete: true },
   description:
     "Hold rooms out of sale for house use, VIPs, owners or maintenance. Blocked rooms don't show as available and won't sell.",
   searchFields: ["room", "note"],
@@ -639,6 +653,7 @@ export const guardrailsConfig: ScreenConfig = {
   doctype: "Rate Guardrail",
   title: "Rate Guardrails",
   recordName: "Rate Guardrail",
+  bulk: { toggle: "disabled", edit: true, delete: true },
   description:
     "Owner-set floor and ceiling. No rate move - human or AI agent - can price outside these rails. Toggle Disabled to activate or pause a rail.",
   propertyScoped: true,
@@ -663,6 +678,7 @@ export const companiesConfig: ScreenConfig = {
   doctype: "Corporate Account",
   title: "Accounts Receivable",
   recordName: "Corporate Account",
+  bulk: { edit: true },
   description: "Companies with negotiated rates and credit terms.",
   searchFields: ["company_name", "gstin"],
   pageSize: 25,
@@ -798,6 +814,7 @@ export const outletsConfig: ScreenConfig = {
   doctype: "POS Outlet",
   title: "Outlets",
   recordName: "Outlet",
+  bulk: { edit: true, delete: true },
   description: "Restaurants, bars and other points of sale.",
   propertyScoped: true,
   columns: [
@@ -831,6 +848,7 @@ export const ingredientsConfig: ScreenConfig = {
   doctype: "Ingredient",
   title: "Ingredients",
   recordName: "Ingredient",
+  bulk: { edit: true, delete: true },
   description:
     "The kitchen store cupboard - name, unit, category and cost. Stock movements live under Kitchen Inventory; recipes under Menu → Recipes.",
   searchFields: ["ingredient_name", "category"],
@@ -867,6 +885,7 @@ export const menuItemsConfig: ScreenConfig = {
   doctype: "Menu Item",
   title: "Menu",
   recordName: "Menu Item",
+  bulk: { edit: true, delete: true },
   description:
     "Dishes and drinks across your outlets - photo, price, veg/non-veg. Allergens, stations and courses are edited under Settings → F&B → Menu master lists.",
   searchFields: ["item_name", "category"],
@@ -1010,6 +1029,7 @@ export const reasonCodesConfig: ScreenConfig = {
   doctype: "Reason Code",
   title: "Reason Codes",
   recordName: "Reason Code",
+  bulk: { toggle: "disabled", edit: true, delete: true },
   description:
     "Coded reasons for voids, adjustments, refunds and paid-outs. Prefer these over free text so Voids & Allowances and audits stay consistent. Defaults are seeded; disable instead of deleting codes already on the books.",
   searchFields: ["code", "description"],
@@ -1044,6 +1064,7 @@ export const transactionCodesConfig: ScreenConfig = {
   doctype: "Transaction Code",
   title: "Transaction Codes",
   recordName: "Transaction Code",
+  bulk: { toggle: "disabled", edit: true, delete: true },
   description:
     "Chart of posting codes for the folio journal - revenue, payment, tax, package and adjustment. Ledgers and night audit group by these. Leave Property blank for every property; set it to override for one hotel only.",
   searchFields: ["code", "description", "revenue_group"],

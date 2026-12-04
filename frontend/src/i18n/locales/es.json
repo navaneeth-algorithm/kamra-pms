@@ -7392,5 +7392,10 @@
   "Assign {n}": "Asignar {n}",
   "Pick a person": "Elija una persona",
   "Take them": "Tomarlos",
-  "Take {n} tickets yourself?": "¿Tomar usted {n} tickets?"
+  "Take {n} tickets yourself?": "¿Tomar usted {n} tickets?",
+  "Approve {n} bills? Only bills awaiting approval are approved; the others are listed.": "¿Aprobar {n} facturas? Solo se aprueban las que esperan aprobación; las demás se listan.",
+  "It is {status}, not awaiting approval.": "Está {status}, no espera aprobación.",
+  "Batch print": "Impresión en lote",
+  "Record a reprint for {n} folios?": "¿Registrar una reimpresión de {n} folios?",
+  "Closed on": "Cerrado el"
 }

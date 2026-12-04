@@ -1032,9 +1032,10 @@ Apply,Apply,تطبيق,Aplicar,Aplicar,应用,components/ChannelConnectionAction
 Apply count · ,Apply count · ,تطبيق العدد · ,Aplicar recuento · ,Aplicar contagem · ,核销次数 · ,screens/Inventory.tsx,,translated
 Apply discount,Apply discount,تطبيق الخصم,Aplicar descuento,Aplicar desconto,应用折扣,,,translated
 Approve,Approve,موافقة,Aprobar,Aprovar,批准,components/AllowanceRequests.tsx; screens/CashierBoard.tsx; screens/Payables.tsx,,translated
+Approve {n} bills? Only bills awaiting approval are approved; the others are listed.,Approve {n} bills? Only bills awaiting approval are approved; the others are listed.,الموافقة على {n} من الفواتير؟ تتم الموافقة فقط على الفواتير المنتظرة للموافقة، وتُدرج الأخرى.,¿Aprobar {n} facturas? Solo se aprueban las que esperan aprobación; las demás se listan.,Aprovar {n} contas? Só as que aguardam aprovação são aprovadas; as outras são listadas.,批准 {n} 张账单？只批准待审批的账单，其余的会列出。,screens/Payables.tsx,n,translated
 Approve and connect,Approve and connect,موافقة واتصال,Aprobar y conectar,Aprovar e conectar,批准并连接,components/ConnectApp.tsx,,translated
 Approved,Approved,تمت الموافقة,Aprobada,Aprovada,已批准,screens/AllowanceApprovals.tsx; screens/AllowanceVoucher.tsx,,translated
-Approved by,Approved by,وافق عليه,Aprobado por,Aprovado por,批准人,screens/AllowanceVoucher.tsx; screens/pos/PosSidePanel.tsx,,translated
+Approved by,Approved by,وافق عليه,Aprobado por,Aprovado por,批准人,screens/AllowanceVoucher.tsx; screens/VoidAllowanceReport.tsx; screens/pos/PosSidePanel.tsx,,translated
 approved by {name},approved by {name},بموافقة {name},aprobado por {name},aprovado por {name},由 {name} 批准,screens/VoidAllowanceReport.tsx; screens/pos/PosSidePanel.tsx,name,translated
 Approved by {who},Approved by {who},وافق عليه {who},Aprobado por {who},Aprovado por {who},批准人 {who},components/AllowanceRequests.tsx,who,translated
 Approved with PIN,Approved with PIN,تمت الموافقة بالرمز السري,Aprobado con PIN,Aprovado com PIN,已用 PIN 批准,screens/AllowanceVoucher.tsx,,translated
@@ -1240,7 +1241,8 @@ Base price for 2 occupants,Base price for 2 occupants,السعر الأساسي 
 base rate,base rate,السعر الأساسي,tarifa base,taxa básica,基础房价,,,translated
 Base URL,Base URL,URL الأساسي,URL base,URL base,基础 URL,screens/settings/cards.tsx,,translated
 Base URL ,Base URL ,URL الأساسي ,URL base ,URL base ,基础 URL ,screens/Developers.tsx,,translated
-Batch print (,Batch print (,طباعة دفعة واحدة (,Impresión por lote (,Impressão em lote (,批量打印（,screens/FolioHistory.tsx,,translated
+Batch print,Batch print,طباعة مجمّعة,Impresión en lote,Impressão em lote,批量打印,screens/FolioHistory.tsx,,translated
+Batch print (,Batch print (,طباعة دفعة واحدة (,Impresión por lote (,Impressão em lote (,批量打印（,,,translated
 Bathroom,Bathroom,الحمام,Baño,Banheiro,浴室,components/RoomDrawer.tsx,,translated
 Bed,Bed,السرير,Cama,Cama,床,components/RoomDrawer.tsx,,translated
 Bed type,Bed type,نوع السرير,Tipo de cama,Tipo de cama,床型,,,translated
@@ -1270,7 +1272,7 @@ Bill {v0} entered. It waits for approval.,Bill {v0} entered. It waits for approv
 Bill a company on credit,Bill a company on credit,فوترة شركة بالآجل,Facturar a una empresa a crédito,Faturar uma empresa a crédito,为公司赊账开票,screens/Receivables.tsx,,translated
 Bill actions,Bill actions,إجراءات الفاتورة,Acciones de la cuenta,Ações da fatura,账单操作,screens/POS.tsx,,translated
 Bill cancelled.,Bill cancelled.,تم إلغاء الفاتورة.,Factura cancelada.,Fatura cancelada.,账单已取消。,screens/Payables.tsx,,translated
-Bill date,Bill date,تاريخ الفاتورة,Fecha de la factura,Data da fatura,账单日期,,,translated
+Bill date,Bill date,تاريخ الفاتورة,Fecha de la factura,Data da fatura,账单日期,screens/Payables.tsx,,translated
 Bill each guest,Bill each guest,فاتورة لكل ضيف,Cuenta por huésped,Fatura por hóspede,按宾客分账,screens/FolioView.tsx,,translated
 "Bill for a guest who left or a mistake: cancel it, or mark it complimentary (NC) with who authorised it.","Bill for a guest who left or a mistake: cancel it, or mark it complimentary (NC) with who authorised it.",فاتورة لضيف غادر أو خطأ: ألغها، أو اجعلها مجانية (NC) مع ذكر من فوّضها.,"Si corresponde a un huésped que salió o es un error, cancele la cuenta o márquela como cortesía (NC), indicando quién la autorizó.","Fatura de hóspede que saiu ou erro: cancelar, ou marcar como cortesia (NC) com quem autorizou.",宾客已离店或单据有误：取消该账单，或标记为免费（NC）并注明授权人。,,,translated
 Bill marked as disputed. Reminders pause for it.,Bill marked as disputed. Reminders pause for it.,تم تعليم الفاتورة كمتنازع عليها. تتوقف تذكيراتها.,Factura marcada en disputa. Se pausan sus recordatorios.,Fatura marcada como contestada. Os lembretes dela ficam pausados.,账单已标记争议，提醒暂停。,screens/Receivables.tsx,,translated
@@ -1852,6 +1854,7 @@ Closed at End of Day,Closed at End of Day,أُغلق في نهاية اليوم,
 Closed bills and invoices.,Closed bills and invoices.,الفواتير والحسابات المغلقة.,Cuentas y facturas cerradas.,Faturas e notas fiscais fechadas.,已关闭的账单与发票。,,,translated
 Closed from,Closed from,أُغلق من,Cerrado desde,Fechado de,停用开始日期,screens/FolioHistory.tsx,,translated
 "Closed invoices, ready to import into your books.","Closed invoices, ready to import into your books.",فواتير مغلقة جاهزة للاستيراد إلى دفاترك.,"Facturas cerradas, listas para importar a su contabilidad.","Faturas fechadas, prontas para importar para seus livros.",已关闭发票，可导入账册。,screens/AccountingExport.tsx,,translated
+Closed on,Closed on,أُغلق في,Cerrado el,Fechado em,关闭日期,screens/FolioHistory.tsx,,translated
 Closed out,Closed out,مُقفلة,Evento cerrado,Fechado,已关账,,,translated
 Closed out ,Closed out ,أُقفلت في ,Cerrado el ,Fechado ,已关账 ,screens/BanquetFunction.tsx,,translated
 Closed over or short by more than the allowed variance.,Closed over or short by more than the allowed variance.,أُغلق بزيادة أو عجز يتجاوز الفارق المسموح.,La caja se cerró con un sobrante o faltante superior a la diferencia permitida.,Fechado ou vendido em mais do que a variação permitida.,关闭时溢短超过允许差异。,screens/CashierBoard.tsx,,translated
@@ -3460,6 +3463,7 @@ IT,IT,تقنية المعلومات,TI,TI,IT,,,translated
 It asks to,It asks to,يطلب,Solicita,Ele solicita,请求执行以下操作,components/ConnectApp.tsx,,translated
 "It can look things up and act - quote and book stays, check guests in and out, post charges and payments, work the waitlist, and read the day's numbers.","It can look things up and act - quote and book stays, check guests in and out, post charges and payments, work the waitlist, and read the day's numbers.",يمكنه البحث والتنفيذ: تسعير الإقامات وحجزها، وتسجيل وصول الضيوف ومغادرتهم، وترحيل الرسوم والمدفوعات، وإدارة قائمة الانتظار، وقراءة أرقام اليوم.,"Puede consultar información y ejecutar acciones: cotizar y reservar estancias, registrar llegadas y salidas, agregar cargos y pagos, gestionar la lista de espera y consultar los resultados del día.","Ele pode pesquisar coisas e agir - cotar e reservar estadias, fazer check-in e check-out de hóspedes, lançar cobranças e pagamentos, trabalhar na lista de espera e ler os números do dia.",它可以查询并执行：报价与预订、办理入住退房、入账费用与收款、处理候补，以及读取当日数据。,,,translated
 "It goes back to Confirmed so the sheet can be corrected. Receipts, refunds and damages already recorded stay as they are; closing it again only re-counts the covers. The reason goes on the activity log.","It goes back to Confirmed so the sheet can be corrected. Receipts, refunds and damages already recorded stay as they are; closing it again only re-counts the covers. The reason goes on the activity log.",تعود إلى مؤكد لتصحيح الورقة. الإيصالات والمبالغ المستردة والأضرار المسجلة تبقى كما هي، وإغلاقها مجددا يعيد عدّ الأغطية فقط. يُسجل السبب في سجل النشاط.,"Vuelve al estado Confirmado para corregir la ficha. Los recibos, reembolsos y daños ya registrados se conservan; al cerrarlo nuevamente, solo se recalculan los comensales. El motivo queda en el registro de actividad.","Volta para Confirmado para que a planilha possa ser corrigida. Os recibos, reembolsos e danos já registados permanecem como estão; fechá-lo novamente apenas reconta as tampas. O motivo está no registro de atividades.",将退回「已确认」以便修正执行单。已记录的收款、退款与损坏保持不变；再次关闭只会重新统计用餐人数。原因会记入活动日志。,screens/BanquetFunction.tsx,,translated
+"It is {status}, not awaiting approval.","It is {status}, not awaiting approval.",حالتها {status}، وليست بانتظار الموافقة.,"Está {status}, no espera aprobación.","Está {status}, não aguarda aprovação.",状态为 {status}，不在待审批中。,screens/Payables.tsx,status,translated
 It opens the agent with this check described. You approve what it changes.,It opens the agent with this check described. You approve what it changes.,يفتح الوكيل مع وصف هذا الفحص. أنت توافق على ما يغيّره.,Abre el agente con la descripción de esta comprobación. Usted aprueba los cambios que realice.,Abre o agente com esta verificação descrita. Você aprova o que isso muda.,将带着该检查项说明打开助手，其改动需你批准。,screens/EndOfDayWizard.tsx,,translated
 It speeds up arrival. Bring the original card either way.,It speeds up arrival. Bring the original card either way.,تُسرّع الوصول. أحضر البطاقة الأصلية في كل الأحوال.,"Así ahorrarás tiempo al llegar. De cualquier forma, trae el documento original.",Acelera a chegada. Traga o cartão original de qualquer maneira.,可加快入住办理。无论是否提前提交，仍请携带证件原件。,screens/PublicCheckin.tsx,,translated
 It was paid by,It was paid by,دُفعت بواسطة,Fue pagado por,Foi pago por,付款方为,screens/pos/PosSidePanel.tsx,,translated
@@ -5428,6 +5432,7 @@ Record ,Record ,تسجيل ,Registrar ,Registro ,记录 ,screens/CityLedgerPayme
 Record {amt},Record {amt},تسجيل {amt},Registrar {amt},Registro {amt},记录 {amt},components/DepositPanel.tsx,amt,translated
 "Record a batch made at {outlet}. It goes into stock, and what it is made from comes out.","Record a batch made at {outlet}. It goes into stock, and what it is made from comes out.",سجّل دفعة صُنعت في {outlet}. تدخل إلى المخزون ويُخصم ما صُنعت منه.,Registre un lote preparado en {outlet}. Entra en existencias y sale lo que se usó para hacerlo.,Registre um lote preparado em {outlet}. Ele entra no estoque e sai o que foi usado para fazê-lo.,记录在 {outlet} 制作的一批。成品入库，所用原料出库。,screens/Inventory.tsx,outlet,translated
 Record a payment,Record a payment,تسجيل دفعة,Registrar un pago,Registrar um pagamento,记录收款,screens/FolioView.tsx,,translated
+Record a reprint for {n} folios?,Record a reprint for {n} folios?,تسجيل إعادة طباعة لـ {n} من الفوليوهات؟,¿Registrar una reimpresión de {n} folios?,Registrar uma reimpressão de {n} fólios?,为 {n} 个账夹记录重印？,screens/FolioHistory.tsx,n,translated
 Record certificate,Record certificate,تسجيل الشهادة,Registrar certificado,Registrar certificado,登记证书,screens/Receivables.tsx,,translated
 Record company payment,Record company payment,تسجيل دفعة شركة,Registrar pago de empresa,Pagamento da gravadora,记录公司付款,screens/CityLedgerPayment.tsx,,translated
 Record how the guest replied,Record how the guest replied,تسجيل رد الضيف,Registrar la respuesta del huésped,Registre como o hóspede respondeu,记录宾客的回复,screens/BanquetFunction.tsx,,translated
@@ -5577,7 +5582,7 @@ Res,Res,حجز,Res,Res,预订,screens/POS.tsx,,translated
 Reschedule and tell the guest,Reschedule and tell the guest,إعادة الجدولة وإبلاغ الضيف,Reprogramar y avisar al huésped,Reagendar e avisar o hóspede,改期并通知客人,screens/BanquetFunction.tsx,,translated
 Resend,Resend,إعادة الإرسال,Reenviar,Reenviar,重新发送,screens/settings/WebhooksPage.tsx,,translated
 Resend pay link,Resend pay link,إعادة إرسال رابط الدفع,Reenviar enlace de pago,Reenviar link de pagamento,重新发送付款链接,screens/BanquetFunction.tsx,,translated
-Reservation,Reservation,حجز,Reserva,Reserva,预订,components/BookingDialog.tsx; screens/AllowanceVoucher.tsx; screens/InHouse.tsx,,translated
+Reservation,Reservation,حجز,Reserva,Reserva,预订,components/BookingDialog.tsx; screens/AllowanceVoucher.tsx; screens/FolioHistory.tsx; screens/InHouse.tsx,,translated
 Reservations,Reservations,الحجوزات,Reservas,Reservas,预订,components/CommandPalette.tsx; screens/RegistrationCard.tsx,,translated
 "Reservations, central reservations, room blocks and groups.","Reservations, central reservations, room blocks and groups.",الحجوزات والحجز المركزي وحجب الغرف والمجموعات.,"Reservas, reservas centrales, bloqueos de habitaciones y grupos.","Reservas, central de reservas, bloqueios de quartos e grupos.",预订、中央预订、房间保留和团队。,,,translated
 Reserve,Reserve,احجز,Reservar,Reserva,预留,screens/POS.tsx; screens/PublicListing.tsx,,translated
@@ -5960,12 +5965,12 @@ See prices,See prices,عرض الأسعار,Ver precios,Ver preços,查看价格
 See rooms and prices,See rooms and prices,عرض الغرف والأسعار,Ver habitaciones y precios,Ver quartos e preços,查看客房与房价,screens/PublicBooking.tsx,,translated
 See what is left,See what is left,عرض ما تبقى,Ver lo que queda,Veja o que sobrou,查看剩余,components/SetupNag.tsx,,translated
 Select,Select,اختر,Seleccionar,Selecione,选择,components/BookingDialog.tsx; components/PhoneInput.tsx; screens/FolioView.tsx; screens/PublicBooking.tsx; screens/Setup.tsx,,translated
-Select {name},Select {name},تحديد {name},Seleccionar {name},Selecionar {name},选择 {name},components/ResourceScreen.tsx; components/ui/data-table.tsx; screens/Guests.tsx; screens/InHouse.tsx; screens/Tickets.tsx; screens/Today.tsx,name,translated
+Select {name},Select {name},تحديد {name},Seleccionar {name},Selecionar {name},选择 {name},components/ResourceScreen.tsx; components/ui/data-table.tsx; screens/CashierSessions.tsx; screens/FolioHistory.tsx; screens/Guests.tsx; screens/InHouse.tsx; screens/Payables.tsx; screens/PettyCash.tsx; screens/Tickets.tsx; screens/Today.tsx; screens/VoidAllowanceReport.tsx,name,translated
 Select {v0},Select {v0},تحديد {v0},Seleccionar {v0},Selecionar {v0},选择 {v0},screens/Receivables.tsx,v0,translated
 Select a bill on the left to see every line.,Select a bill on the left to see every line.,اختر فاتورة على اليسار لعرض كل البنود.,Seleccione una cuenta a la izquierda para ver cada línea.,Selecione uma fatura à esquerda para ver cada linha.,在左侧选择账单查看全部行项。,screens/pos/OpenBillsPopup.tsx,,translated
 Select a calling code.,Select a calling code.,اختر رمز الاتصال الدولي.,Seleccione un prefijo telefónico.,Selecione um código de chamada.,请选择呼叫代码。,components/PhoneInput.tsx,,translated
 Select a room and rate to see your total here.,Select a room and rate to see your total here.,اختر غرفة وسعرًا لترى المجموع هنا.,Seleccione una habitación y una tarifa para ver aquí el total.,Selecione um quarto e uma tarifa para ver aqui o total.,选择客房与房价后在此查看合计。,screens/PublicBooking.tsx,,translated
-Select all,Select all,تحديد الكل,Seleccionar todo,Selecionar tudo,全选,components/ResourceScreen.tsx; components/ui/data-table.tsx; screens/Guests.tsx; screens/InHouse.tsx; screens/Tickets.tsx; screens/Today.tsx,,translated
+Select all,Select all,تحديد الكل,Seleccionar todo,Selecionar tudo,全选,components/ResourceScreen.tsx; components/ui/data-table.tsx; screens/CashierSessions.tsx; screens/FolioHistory.tsx; screens/Guests.tsx; screens/InHouse.tsx; screens/Payables.tsx; screens/PettyCash.tsx; screens/Tickets.tsx; screens/Today.tsx; screens/VoidAllowanceReport.tsx,,translated
 Select all {n},Select all {n},تحديد الكل ({n}),Seleccionar las {n},Selecionar todas as {n},全选 {n} 项,screens/Receivables.tsx,n,translated
 Select charge,Select charge,اختر الرسوم,Seleccionar cargo,Selecione a cobrança,选择费用,screens/FolioView.tsx,,translated
 Select items from the menu,Select items from the menu,اختر أصنافاً من القائمة,Seleccione artículos del menú,Selecione itens do menu,从菜单中选择项目,screens/POS.tsx,,translated
@@ -7016,7 +7021,7 @@ Used when a rate card line leaves its express price blank.,Used when a rate card
 Used when guests pay a registration fee.,Used when guests pay a registration fee.,يُستخدم عندما يدفع الضيوف رسوم تسجيل.,Se usa para cargos de registro.,Usado quando os hóspedes pagam uma taxa de inscrição.,宾客支付登记费时使用。,,,translated
 Used when guests pay an advance percent.,Used when guests pay an advance percent.,يُستخدم عندما يدفع الضيوف نسبة مقدمة.,Se usa para anticipos porcentuales.,Usado quando os hóspedes pagam uma porcentagem adiantada.,宾客按比例支付预付款时使用。,,,translated
 Used when several properties share one site: guests reach this property at /book?property=your-slug or /stay/your-slug. Room types have their own /stay/listing-slug.,Used when several properties share one site: guests reach this property at /book?property=your-slug or /stay/your-slug. Room types have their own /stay/listing-slug.,يُستخدم عندما تتشارك عدة عقارات موقعًا واحدًا: يصل الضيوف إلى هذا العقار عبر /book?property=your-slug أو /stay/your-slug. ولأنواع الغرف مسارها الخاص /stay/listing-slug.,Se usa cuando varios alojamientos comparten un sitio: el huésped accede mediante /book?property=su-identificador o /stay/su-identificador. Cada tipo de habitación tiene su propia ruta /stay/identificador-del-anuncio.,Usado quando várias propriedades compartilham um site: os hóspedes chegam a esta propriedade em /book?property=your-slug ou /stay/your-slug. Os tipos de quarto têm seu próprio /stay/listing-slug.,多个酒店共用一个站点时使用：宾客可通过 /book?property=your-slug 或 /stay/your-slug 访问本酒店。各房型有独立的 /stay/listing-slug。,screens/BookingEngine.tsx,,translated
-User,User,المستخدم,Usuario,Usuário,用户,,,translated
+User,User,المستخدم,Usuario,Usuário,用户,screens/CashierSessions.tsx,,translated
 Uses {n},Uses {n},يستخدم {n},Usa {n},Usa {n},使用 {n} 项,screens/ModifierManager.tsx,n,translated
 Uses stock,Uses stock,يستخدم المخزون,Usa existencias,Usa estoque,扣减库存,screens/ModifierManager.tsx,,translated
 Usual expense category,Usual expense category,فئة المصروف المعتادة,Categoría de gasto habitual,Categoria de despesa usual,常用支出分类,,,translated
@@ -7107,7 +7112,7 @@ Voids and allowances,Voids and allowances,الإلغاءات والخصومات,
 Volume by guest vs house,Volume by guest vs house,الحجم: ضيف مقابل بيت,Volumen huésped vs casa,Volume de hóspedes x casa,宾客与内部用量对比,,,translated
 "Volume by guest vs house, by item and status, with turnaround hours.","Volume by guest vs house, by item and status, with turnaround hours.",الحجم حسب الضيف مقابل البيت، وحسب الصنف والحالة، مع ساعات الإنجاز.,"Volumen huésped vs casa, por artículo y estado, con horas de entrega.","Volume de hóspedes x casa, por item e status, com horas de entrega.",按宾客/内部、项目与状态统计数量，含周转小时。,,,translated
 Voter ID,Voter ID,بطاقة ناخب,Documento de identidad electoral,Identificação do eleitor,选民证,,,translated
-Voucher,Voucher,قسيمة,Cupón,Voucher,优惠券,components/BookingDialog.tsx,,translated
+Voucher,Voucher,قسيمة,Cupón,Voucher,优惠券,components/BookingDialog.tsx; screens/VoidAllowanceReport.tsx,,translated
 Voucher {code} takes {amt} off.,Voucher {code} takes {amt} off.,القسيمة {code} تخصم {amt}.,El cupón {code} descuenta {amt}.,Voucher {code} tira {amt} de desconto.,优惠券 {code} 抵扣 {amt}。,components/RateOptions.tsx,code amt,translated
 Voucher No,Voucher No,رقم السند,N.º de comprobante,Nº do voucher,凭证编号,,,translated
 Voucher Type,Voucher Type,نوع السند,Tipo de comprobante,Tipo de voucher,凭证类型,,,translated

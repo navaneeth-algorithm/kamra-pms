@@ -4,6 +4,14 @@ import { call, getCurrentProperty } from "../lib/api"
 import { serverError } from "../lib/resource"
 import { Badge } from "../components/ui/badge"
 import { fmtAmount } from "../lib/money"
+import {
+  PrimaryAction,
+  SelectBox,
+  copySelectedAction,
+  exportSelectedAction,
+  useRowSelection,
+} from "../components/ui/row-selection"
+import { downloadCsv } from "../lib/csv"
 import { t as translate, useUILanguage } from "../lib/i18n"
 
 const inr = (n: unknown) =>
@@ -29,6 +37,19 @@ export default function CashierSessions() {
   const [rows, setRows] = useState<Row[]>([])
   const [date, setDate] = useState("")
   const [err, setErr] = useState<string | null>(null)
+  const selection = useRowSelection<Row>(rows, (r) => r.name, [date])
+  const headState = selection.state(rows)
+  const tableOf = (list: Row[]) => ({
+    header: [translate("Cashier"), translate("User"), translate("Business date"), translate("Status"), translate("Float"), translate("Cash"), translate("Expected"), translate("Counted"), translate("Variance")],
+    rows: list.map((r) => [r.cashier_id || r.user, r.user, r.business_date, r.status, r.opening_float, r.system_cash, r.expected_cash, r.counted_cash, r.variance]),
+  })
+  const listActions = [
+    exportSelectedAction<Row>((list) => {
+      const { header, rows: body } = tableOf(list)
+      downloadCsv(`cashier-sessions-${new Date().toISOString().slice(0, 10)}`, header, body)
+    }),
+    copySelectedAction<Row>(tableOf),
+  ]
 
   const load = useCallback(async () => {
     try {
@@ -78,10 +99,15 @@ export default function CashierSessions() {
       {err ? (
         <p className="text-sm text-rose-600">{translate(err)}</p>
       ) : null}
+      <PrimaryAction selected={selection.selected} onClear={selection.clear} actions={listActions} topBar />
       <div className="overflow-x-auto rounded-xl border border-zinc-200 bg-white">
         <table className="w-full table-fixed text-left text-sm">
           <thead className="border-b border-zinc-100 text-xs uppercase tracking-wide text-zinc-400">
             <tr>
+              <th className="w-8 px-3 py-2">
+                <SelectBox checked={headState === "all"} indeterminate={headState === "some"}
+                  onChange={() => selection.toggleAll(rows)} label={translate("Select all")} />
+              </th>
               <th className="w-[28%] px-3 py-2">{translate("Cashier")}</th>
               <th className="w-[12%] px-3 py-2">{translate("Status")}</th>
               <th className="px-3 py-2">{translate("Float")}</th>
@@ -94,6 +120,10 @@ export default function CashierSessions() {
           <tbody>
             {rows.map((r) => (
               <tr key={r.name} className="border-t border-zinc-50">
+                <td className="px-3 py-2">
+                  <SelectBox checked={selection.isSelected(r)} onChange={() => selection.toggle(r)}
+                    label={translate("Select {name}", { name: r.cashier_id || r.user })} />
+                </td>
                 <td className="px-3 py-2">
                   <Link
                     to={`/cashier/shift-report?session=${r.name}`}
@@ -117,7 +147,7 @@ export default function CashierSessions() {
             ))}
             {!rows.length ? (
               <tr>
-                <td colSpan={7} className="px-3 py-10 text-center text-zinc-400">{translate("No sessions for this date.")}{" "}
+                <td colSpan={8} className="px-3 py-10 text-center text-zinc-400">{translate("No sessions for this date.")}{" "}
                   <Link to="/cashier" className="text-brand-700 hover:underline">{translate("Open a till")}</Link>{" "}{translate("to start.")}</td>
               </tr>
             ) : null}

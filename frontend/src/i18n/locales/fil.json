@@ -1127,5 +1127,10 @@
   "Assign {n}": "I-assign ang {n}",
   "Pick a person": "Pumili ng tao",
   "Take them": "Kunin ang mga ito",
-  "Take {n} tickets yourself?": "Ikaw na ang kukuha ng {n} ticket?"
+  "Take {n} tickets yourself?": "Ikaw na ang kukuha ng {n} ticket?",
+  "Approve {n} bills? Only bills awaiting approval are approved; the others are listed.": "Aprubahan ang {n} bill? Ang mga naghihintay lang ng pag-apruba ang maaaprubahan; ililista ang iba.",
+  "It is {status}, not awaiting approval.": "Ito ay {status}, hindi naghihintay ng pag-apruba.",
+  "Batch print": "Maramihang pag-print",
+  "Record a reprint for {n} folios?": "Itala ang muling pag-print ng {n} folio?",
+  "Closed on": "Isinara noong"
 }

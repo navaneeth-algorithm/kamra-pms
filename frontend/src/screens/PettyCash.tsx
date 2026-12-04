@@ -7,6 +7,14 @@ import { useCashierAuth } from "../lib/cashierAuth"
 import { Button } from "../components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card"
 import { fmtAmount } from "../lib/money"
+import {
+  PrimaryAction,
+  SelectBox,
+  copySelectedAction,
+  exportSelectedAction,
+  useRowSelection,
+} from "../components/ui/row-selection"
+import { downloadCsv } from "../lib/csv"
 import { useT, t as translate } from "../lib/i18n"
 
 
@@ -113,6 +121,19 @@ export default function PettyCash() {
   }
 
   const rows = report?.vouchers || []
+  const selection = useRowSelection<Voucher>(rows, (r) => r.name, [property])
+  const headState = selection.state(rows)
+  const tableOf = (list: Voucher[]) => ({
+    header: [translate("Date"), translate("Payee"), translate("Category"), translate("Amount"), translate("Reason")],
+    rows: list.map((r) => [r.voucher_date, r.payee, r.category, r.amount, r.reason]),
+  })
+  const listActions = [
+    exportSelectedAction<Voucher>((list) => {
+      const { header, rows: body } = tableOf(list)
+      downloadCsv(`petty-cash-${new Date().toISOString().slice(0, 10)}`, header, body)
+    }),
+    copySelectedAction<Voucher>(tableOf),
+  ]
   return (
     <div className="w-full max-w-none space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
@@ -236,6 +257,7 @@ export default function PettyCash() {
         </CardContent>
       </Card>
 
+      <PrimaryAction selected={selection.selected} onClear={selection.clear} actions={listActions} topBar />
       <div className="overflow-x-auto rounded-xl border border-zinc-200 bg-white">
         <div className="flex items-center justify-between border-b border-zinc-100 px-3 py-2">
           <h2 className="text-sm font-semibold text-zinc-800">
@@ -248,6 +270,10 @@ export default function PettyCash() {
         <table className="w-full table-fixed text-left text-sm">
           <thead className="text-xs uppercase tracking-wide text-zinc-400">
             <tr>
+              <th className="w-8 px-3 py-2">
+                <SelectBox checked={headState === "all"} indeterminate={headState === "some"}
+                  onChange={() => selection.toggleAll(rows)} label={translate("Select all")} />
+              </th>
               <th className="w-[14%] px-3 py-2">{t("Date")}</th>
               <th className="w-[22%] px-3 py-2">{t("Payee")}</th>
               <th className="w-[16%] px-3 py-2">{t("Category")}</th>
@@ -258,6 +284,10 @@ export default function PettyCash() {
           <tbody>
             {rows.map((r) => (
               <tr key={r.name} className="border-t border-zinc-50">
+                <td className="px-3 py-2">
+                  <SelectBox checked={selection.isSelected(r)} onChange={() => selection.toggle(r)}
+                    label={translate("Select {name}", { name: r.payee || r.name })} />
+                </td>
                 <td className="px-3 py-2">{String(r.voucher_date ?? "")}</td>
                 <td className="px-3 py-2">{String(r.payee ?? "")}</td>
                 <td className="px-3 py-2">{String(r.category ?? "")}</td>
@@ -269,7 +299,7 @@ export default function PettyCash() {
             ))}
             {!rows.length ? (
               <tr>
-                <td colSpan={5} className="px-3 py-10 text-center text-zinc-400">
+                <td colSpan={6} className="px-3 py-10 text-center text-zinc-400">
                   {t(
                     "No petty cash vouchers for this property yet. Post one above - other hotels keep their own lists.",
                   )}

@@ -7392,5 +7392,10 @@
   "Assign {n}": "تعيين {n}",
   "Pick a person": "اختر شخصاً",
   "Take them": "خذها",
-  "Take {n} tickets yourself?": "هل تأخذ {n} من التذاكر بنفسك؟"
+  "Take {n} tickets yourself?": "هل تأخذ {n} من التذاكر بنفسك؟",
+  "Approve {n} bills? Only bills awaiting approval are approved; the others are listed.": "الموافقة على {n} من الفواتير؟ تتم الموافقة فقط على الفواتير المنتظرة للموافقة، وتُدرج الأخرى.",
+  "It is {status}, not awaiting approval.": "حالتها {status}، وليست بانتظار الموافقة.",
+  "Batch print": "طباعة مجمّعة",
+  "Record a reprint for {n} folios?": "تسجيل إعادة طباعة لـ {n} من الفوليوهات؟",
+  "Closed on": "أُغلق في"
 }

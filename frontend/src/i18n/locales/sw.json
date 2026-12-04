@@ -7385,5 +7385,12 @@
   "Mark as VIP": "Weka kama VIP",
   "Remove VIP": "Ondoa VIP",
   "Mark {n} guests as VIP?": "Weka wageni {n} kama VIP?",
-  "Remove VIP from {n} guests?": "Ondoa VIP kwa wageni {n}?"
+  "Remove VIP from {n} guests?": "Ondoa VIP kwa wageni {n}?",
+  "Assign to": "Mpe",
+  "Assign {n} selected": "Kabidhi {n} zilizochaguliwa",
+  "Hands every ticked row to one person.": "Hukabidhi kila safu iliyochaguliwa kwa mtu mmoja.",
+  "Assign {n}": "Kabidhi {n}",
+  "Pick a person": "Chagua mtu",
+  "Take them": "Zichukue",
+  "Take {n} tickets yourself?": "Uchukue tiketi {n} mwenyewe?"
 }

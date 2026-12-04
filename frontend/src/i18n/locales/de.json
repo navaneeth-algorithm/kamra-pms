@@ -7336,5 +7336,12 @@
   "Mark as VIP": "Als VIP markieren",
   "Remove VIP": "VIP entfernen",
   "Mark {n} guests as VIP?": "{n} Gäste als VIP markieren?",
-  "Remove VIP from {n} guests?": "VIP bei {n} Gästen entfernen?"
+  "Remove VIP from {n} guests?": "VIP bei {n} Gästen entfernen?",
+  "Assign to": "Zuweisen an",
+  "Assign {n} selected": "{n} ausgewählte zuweisen",
+  "Hands every ticked row to one person.": "Übergibt jede angehakte Zeile an eine Person.",
+  "Assign {n}": "{n} zuweisen",
+  "Pick a person": "Person wählen",
+  "Take them": "Selbst übernehmen",
+  "Take {n} tickets yourself?": "{n} Tickets selbst übernehmen?"
 }

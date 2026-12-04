@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react"
 import { useSearchParams } from "react-router-dom"
 import { useRealtime } from "../lib/realtime"
-import { AlertTriangle, Plus, X } from "lucide-react"
+import { AlertTriangle, Hand, X } from "lucide-react"
 import { Sheet } from "../components/ui/sheet"
 import { call, getCurrentProperty } from "../lib/api"
 import { listResource, serverError } from "../lib/resource"
@@ -15,6 +15,18 @@ import {
 } from "../components/ui/card"
 import { cn } from "../lib/utils"
 import { useT, t as translate } from "../lib/i18n"
+import { downloadCsv } from "../lib/csv"
+import { useAuth } from "../lib/auth"
+import { useBulkAssign } from "../components/BulkAssign"
+import {
+  PrimaryAction,
+  SelectBox,
+  copySelectedAction,
+  exportSelectedAction,
+  runEach,
+  useRowSelection,
+  type BulkAction,
+} from "../components/ui/row-selection"
 
 
 type View = "open" | "mine" | "unassigned" | "overdue" | "resolved" | "all"
@@ -423,6 +435,46 @@ export default function Tickets() {
     }
   }
 
+  // tick tickets and act on them together, each through its one-at-a-time call
+  const { allowed } = useAuth()
+  const mayWork = allowed("Service Ticket", "work_requests", ["Front Desk", "Housekeeping", "Housekeeping Supervisor", "Hotel Admin", "System Manager"])
+  const selection = useRowSelection<Ticket>(rows, (r) => r.name, [view, category, priority, q, older])
+  const headState = selection.state(rows)
+  const describe = (r: Ticket) => ({ key: r.name, label: `${r.name} · ${r.subject}` })
+  const asTable = (list: Ticket[]) => ({
+    header: [t("Ticket"), t("Subject"), t("Priority"), t("Category"), t("Room"), t("Status"), t("Assigned to")],
+    rows: list.map((r) => [r.name, r.subject, r.priority, r.category, r.room ? roomNo(r.room) : "",
+      r.status, r.assigned_to_name || r.assigned_to_user || ""]),
+  })
+  const assign = useBulkAssign<Ticket>({
+    people: () => Promise.resolve(staff),
+    assign: (r, user) => call("kamra.tickets.assign_ticket", { ticket: r.name, user }),
+    describe,
+    hidden: !mayWork,
+    after: load,
+  })
+  const ticketActions: BulkAction<Ticket>[] = [
+    exportSelectedAction<Ticket>((list) => {
+      const { header, rows: body } = asTable(list)
+      downloadCsv(`tickets-${new Date().toISOString().slice(0, 10)}`, header, body)
+    }),
+    copySelectedAction<Ticket>(asTable),
+    assign.action,
+    {
+      key: "claim",
+      label: t("Take them"),
+      icon: <Hand className="size-4" aria-hidden />,
+      kind: "change",
+      hidden: !mayWork,
+      confirm: (list) => t("Take {n} tickets yourself?", { n: list.length }),
+      run: async (list) => {
+        const out = await runEach(list, describe, (r) => call("kamra.tickets.claim_ticket", { ticket: r.name }), serverError)
+        load()
+        return out
+      },
+    },
+  ]
+
   async function create() {
     setBusy("new")
     setError(null)
@@ -454,10 +506,13 @@ export default function Tickets() {
             {t("Guest requests with deadlines by priority - set them in Settings → Operations")}
           </p>
         </div>
-        <Button onClick={() => setCreating(true)}>
-          <Plus className="size-4" aria-hidden />
-          {t("New ticket")}
-        </Button>
+        <PrimaryAction
+          selected={selection.selected}
+          onClear={selection.clear}
+          actions={ticketActions}
+          add={{ label: t("New ticket"), onClick: () => setCreating(true) }}
+          topBar
+        />
       </CardHeader>
       <CardContent>
         {error && (
@@ -507,11 +562,20 @@ export default function Tickets() {
           </select>
         </div>
 
+        {rows.length > 0 && (
+          <label className="flex items-center gap-2 border-b border-zinc-100 pb-2 text-xs text-zinc-500">
+            <SelectBox checked={headState === "all"} indeterminate={headState === "some"}
+              onChange={() => selection.toggleAll(rows)} label={t("Select all")} />
+            {t("Select all")}
+          </label>
+        )}
         <ul className="divide-y divide-zinc-100">
           {rows.map((row) => {
             const isOpen = row.status === "Open" || row.status === "In Progress"
             return (
               <li key={row.name} className="flex flex-wrap items-center gap-3 py-3">
+                <SelectBox checked={selection.isSelected(row)} onChange={() => selection.toggle(row)}
+                  label={t("Select {name}", { name: row.subject })} />
                 <button
                   type="button"
                   onClick={() => openTicket(row.name)}
@@ -568,6 +632,7 @@ export default function Tickets() {
         </ul>
       </CardContent>
 
+      {assign.form}
       {selected && (
         <TicketSheet key={selected} name={selected} staff={staff} onClose={() => openTicket(null)} onChanged={load} onOpen={openTicket} />
       )}

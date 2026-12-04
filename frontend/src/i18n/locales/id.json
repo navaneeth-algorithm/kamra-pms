@@ -397,5 +397,12 @@
   "Mark as VIP": "Tandai sebagai VIP",
   "Remove VIP": "Hapus VIP",
   "Mark {n} guests as VIP?": "Tandai {n} tamu sebagai VIP?",
-  "Remove VIP from {n} guests?": "Hapus VIP dari {n} tamu?"
+  "Remove VIP from {n} guests?": "Hapus VIP dari {n} tamu?",
+  "Assign to": "Tugaskan ke",
+  "Assign {n} selected": "Tugaskan {n} yang dipilih",
+  "Hands every ticked row to one person.": "Menyerahkan setiap baris yang dicentang ke satu orang.",
+  "Assign {n}": "Tugaskan {n}",
+  "Pick a person": "Pilih seseorang",
+  "Take them": "Ambil semuanya",
+  "Take {n} tickets yourself?": "Ambil {n} tiket sendiri?"
 }

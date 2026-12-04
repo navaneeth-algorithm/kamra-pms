@@ -7385,5 +7385,12 @@
   "Mark as VIP": "تعيين كـ VIP",
   "Remove VIP": "إزالة VIP",
   "Mark {n} guests as VIP?": "تعيين {n} من النزلاء كـ VIP؟",
-  "Remove VIP from {n} guests?": "إزالة VIP من {n} من النزلاء؟"
+  "Remove VIP from {n} guests?": "إزالة VIP من {n} من النزلاء؟",
+  "Assign to": "تعيين إلى",
+  "Assign {n} selected": "تعيين {n} من العناصر المحددة",
+  "Hands every ticked row to one person.": "يسلّم كل صف محدد إلى شخص واحد.",
+  "Assign {n}": "تعيين {n}",
+  "Pick a person": "اختر شخصاً",
+  "Take them": "خذها",
+  "Take {n} tickets yourself?": "هل تأخذ {n} من التذاكر بنفسك؟"
 }

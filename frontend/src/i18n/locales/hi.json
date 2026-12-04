@@ -7385,5 +7385,12 @@
   "Mark as VIP": "VIP के रूप में चिह्नित करें",
   "Remove VIP": "VIP हटाएं",
   "Mark {n} guests as VIP?": "{n} मेहमानों को VIP चिह्नित करें?",
-  "Remove VIP from {n} guests?": "{n} मेहमानों से VIP हटाएं?"
+  "Remove VIP from {n} guests?": "{n} मेहमानों से VIP हटाएं?",
+  "Assign to": "को सौंपें",
+  "Assign {n} selected": "{n} चयनित सौंपें",
+  "Hands every ticked row to one person.": "हर चुनी गई पंक्ति एक व्यक्ति को सौंपता है।",
+  "Assign {n}": "{n} सौंपें",
+  "Pick a person": "एक व्यक्ति चुनें",
+  "Take them": "इन्हें लें",
+  "Take {n} tickets yourself?": "{n} टिकट खुद लें?"
 }

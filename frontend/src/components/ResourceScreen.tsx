@@ -211,8 +211,9 @@ export interface ScreenConfig {
   bulk?: {
     /** A 0/1 field that switches a record off (usually "disabled"): Enable and Disable. */
     toggle?: string
-    /** Edit a field: set one choice, number, date or on/off form field on every ticked row. */
-    edit?: boolean
+    /** Edit a field: set one choice, number, date or on/off form field on
+     *  every ticked row; a list of field names offers only those. */
+    edit?: boolean | string[]
     /** Delete, last and in red. Frappe refuses a record others point to, so
      *  only unused ones go; the rest are listed. Also needs allowDelete. */
     delete?: boolean
@@ -527,8 +528,9 @@ export function ResourceScreen({
   config: ScreenConfig
   /** Extra control rendered in the header before Export (e.g. a bulk import). */
   headerAction?: ReactNode
-  /** More entries for the Actions menu, after Export and Copy (see BulkAction). */
-  bulkActions?: BulkAction<Row>[]
+  /** More entries for the Actions menu, after Export and Copy (see
+   *  BulkAction); as a function, it gets the list's reload. */
+  bulkActions?: BulkAction<Row>[] | ((reload: () => void) => BulkAction<Row>[])
   /** The primary "+ Add" button's own label and action, in place of the
    *  generic form (e.g. a booking dialog). */
   add?: { label: string; onClick: () => void }
@@ -699,7 +701,9 @@ export function ResourceScreen({
     rows: Row[]
     done: (out: BulkOutcome[] | null) => void
   } | null>(null)
-  const editable = config.form.filter((f) => BULK_EDIT_TYPES.has(f.type) && !f.dependsOn)
+  const editOnly = Array.isArray(config.bulk?.edit) ? config.bulk.edit : null
+  const editable = config.form.filter((f) =>
+    BULK_EDIT_TYPES.has(f.type) && !f.dependsOn && (!editOnly || editOnly.includes(f.field)))
   const [editField, setEditField] = useState("")
   const [editValue, setEditValue] = useState<unknown>(null)
   const canWrite = allowed(config.doctype, "write", ADMIN_ROLES)
@@ -938,7 +942,8 @@ export function ResourceScreen({
           <PrimaryAction
             selected={selectable ? selection.selected : []}
             onClear={selection.clear}
-            actions={[exportSelectedAction<Row>(writeCsv), copySelectedAction<Row>(asTable), ...builtIn, ...bulkActions]}
+            actions={[exportSelectedAction<Row>(writeCsv), copySelectedAction<Row>(asTable), ...builtIn,
+              ...(typeof bulkActions === "function" ? bulkActions(load) : bulkActions)]}
             add={addButton}
             topBar
           />

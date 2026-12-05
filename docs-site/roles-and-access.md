@@ -120,6 +120,35 @@ A person with no Property user permission can reach every property. A
 person with one or more can reach only those. This applies to every
 action, report, Desk list and REST call.
 
+## Hotels of different owners on one site
+
+A chain shares some records across all its hotels, so a repeat guest or a
+corporate client is recognised at every hotel: **guest profiles**,
+**companies** and **travel agents**. When one site hosts hotels of
+different owners, turn on strict scope in the site config:
+
+```
+bench --site <site> set-config kamra_strict_property_scope 1
+```
+
+With strict scope on:
+
+- Staff with no property assigned can reach **no** property (not every
+  one). Only Administrator and System Manager see every hotel, so give
+  those to your own team only, never to a hotel's staff.
+- Each guest profile, company and travel agent belongs to one hotel
+  (its **Hotel** field) and only that hotel's staff can see it.
+- A phone number another owner's hotel already knows gets a new profile
+  at this hotel. Nothing from the other hotel's profile (notes, ID,
+  blacklist) is shown.
+- Two hotels can each have a company with the same name; each sees its own.
+- A booking can't name another hotel's guest, company or travel agent.
+- One that has no hotel yet (made before this rule) belongs to the first
+  hotel that books it.
+
+A chain with strict scope on keeps a guest who stays at two of its hotels
+as two profiles, one per hotel.
+
 ## Approvals
 
 Approvals are permissions too:

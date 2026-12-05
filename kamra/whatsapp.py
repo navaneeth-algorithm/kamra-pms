@@ -546,8 +546,9 @@ def reply(property: str, number: str, text: str):
 	"""Desk reply into the guest's session window."""
 	if not (text or "").strip():
 		frappe.throw("Nothing to send.")
-	guest = frappe.db.get_value("Guest", {"phone": number}) or \
-		frappe.db.get_value("Guest", {"phone": f"+{number}"})
+	from kamra.authz import guest_match
+	guest = frappe.db.get_value("Guest", guest_match({"phone": number}, property)) or \
+		frappe.db.get_value("Guest", guest_match({"phone": f"+{number}"}, property))
 	out = send_text(property, number, text.strip(), guest=guest)
 	if not out.get("sent"):
 		frappe.throw(

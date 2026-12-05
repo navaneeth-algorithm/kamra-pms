@@ -202,16 +202,21 @@ def _normalize_companies(csv_text: str):
 	return headers, mapping, rows, issues
 
 
-def _find_company(name: str) -> str | None:
+def _find_company(name: str, property: str | None = None) -> str | None:
+	"""The company this file row means: by name, or by its name written
+	differently. Where hotels of different owners share a site, only
+	`property`'s own companies (another hotel's "Acme" is not this one)."""
 	if not name:
 		return None
-	if frappe.db.exists("Corporate Account", name):
+	from kamra.authz import shared_master_filters
+	scope = shared_master_filters(property)
+	if frappe.db.exists("Corporate Account", {"name": name, **scope}):
 		return name
 	key = _norm(name)
-	for c in frappe.get_all("Corporate Account", pluck="name",
-	                        limit_page_length=0):
-		if _norm(c) == key:
-			return c
+	for c in frappe.get_all("Corporate Account", filters=scope,
+	                        fields=["name", "company_name"], limit_page_length=0):
+		if key in (_norm(c.name), _norm(c.company_name)):
+			return c.name
 	return None
 
 
@@ -227,7 +232,7 @@ def preview_companies(property: str, csv_text: str):
 	"""Dry run of the companies file: column mapping, which companies are
 	new and which already exist (they are updated, never duplicated)."""
 	headers, mapping, rows, issues = _normalize_companies(csv_text)
-	existing = sum(1 for r in rows if _find_company(r["company_name"]))
+	existing = sum(1 for r in rows if _find_company(r["company_name"], property))
 	return {
 		"headers": headers, "mapping": mapping,
 		"unmapped": [h for h in headers if h not in mapping.values()],
@@ -253,11 +258,12 @@ def run_companies(property: str, csv_text: str):
 		sp = f"golive_co_{i}"
 		frappe.db.savepoint(sp)
 		try:
-			name = _find_company(row["company_name"])
+			name = _find_company(row["company_name"], property)
 			doc = frappe.get_doc("Corporate Account", name) if name else \
 				frappe.new_doc("Corporate Account")
 			if not name:
 				doc.company_name = row["company_name"]
+				doc.property = property
 			for src, field in (("tax_id", "gstin"),
 			                   ("contact_name", "contact_name"),
 			                   ("contact_phone", "contact_phone"),
@@ -456,7 +462,7 @@ def _normalize_opening(property: str, csv_text: str):
 						"rows": [i]}
 					items.append(stays[key])
 		elif not problems and cat == "ar":
-			company = _find_company(row["company"])
+			company = _find_company(row["company"], property)
 			if not row["company"]:
 				problems.append("no company")
 			elif not company:
@@ -850,7 +856,7 @@ def reconcile(property: str, opening_csv: str | None = None,
 		_h, _m, rows, issues = _normalize_companies(companies_csv)
 		problems, found = [], 0
 		for r in rows:
-			name = _find_company(r["company_name"])
+			name = _find_company(r["company_name"], property)
 			if not name:
 				problems.append(f"{r['company_name']}: not in Kamra")
 				continue

@@ -8,6 +8,16 @@ from frappe.utils import getdate
 
 
 class Guest(Document):
+	def before_insert(self):
+		# where hotels of different owners share a site, a profile belongs
+		# to one hotel (kamra.authz.guest_visible): the one named, else the
+		# user's only hotel; otherwise its first booking claims it
+		from kamra.authz import _strict_scope, assert_property_access, home_property
+		if _strict_scope():
+			self.property = home_property(self.get("property"))
+			if self.property and not self.flags.ignore_permissions:
+				assert_property_access(self.property)
+
 	def before_save(self):
 		parts = [self.first_name or "", self.last_name or ""]
 		self.full_name = " ".join(p.strip() for p in parts if p.strip())

@@ -429,10 +429,11 @@ def _find_or_create_guest(name: str, phone: str, email: str,
 		phone, problem = "", phone_mod.INVALID
 	if not _storable_email(email):
 		email = ""
+	from kamra.authz import guest_match
 	for filt in ({"phone": phone_mod.matching(typed, property)} if phone else None,
 	             {"email": email} if email else None):
 		if filt:
-			g = frappe.db.get_value("Guest", filt)
+			g = frappe.db.get_value("Guest", guest_match(filt, property))
 			if g:
 				return g
 	parts = (name or "OTA Guest").split(" ", 1)
@@ -440,6 +441,7 @@ def _find_or_create_guest(name: str, phone: str, email: str,
 		"doctype": "Guest", "first_name": parts[0],
 		"last_name": parts[1] if len(parts) > 1 else "",
 		"phone": phone or "", "email": email or "",
+		"property": property or None,
 	}).insert(ignore_permissions=True).name
 	phone_mod.flag(problem, "Guest", guest, property, "an OTA booking")
 	return guest

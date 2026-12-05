@@ -345,7 +345,9 @@ def _resolve_caller(guest_phone: str | None, property: str | None) -> tuple[str 
 	if not guest_phone:
 		return None, None
 	from kamra import phone as phone_mod
-	guest = frappe.db.get_value("Guest", {"phone": phone_mod.matching(guest_phone, property)}, "name")
+	from kamra.authz import guest_match
+	guest = frappe.db.get_value(
+		"Guest", guest_match({"phone": phone_mod.matching(guest_phone, property)}, property), "name")
 	if not guest:
 		return None, None
 

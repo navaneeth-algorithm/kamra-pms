@@ -416,6 +416,7 @@ class Reservation(Document):
 		self.validate_minimum_nights()
 		self.validate_status_transition()
 		self.validate_blacklist()
+		self.validate_home_hotel()
 		self.validate_occupancy()
 		self.validate_room_belongs_to_type()
 		self.validate_no_overlap()
@@ -619,6 +620,13 @@ class Reservation(Document):
 			.format(formatdate(self.check_in_date)),
 			title=_("Check-in date is in the past"),
 		)
+
+	def validate_home_hotel(self):
+		"""Where hotels of different owners share a site (strict property
+		scope), the guest, company and travel agent must be this hotel's
+		own. One with no hotel yet becomes this hotel's."""
+		from kamra.shared_masters import keep_to_hotel
+		keep_to_hotel(self)
 
 	def validate_blacklist(self):
 		if not self.guest or not self.is_new():

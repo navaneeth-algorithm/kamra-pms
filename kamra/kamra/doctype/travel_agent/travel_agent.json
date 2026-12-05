@@ -2,13 +2,14 @@
  "actions": [],
  "allow_bulk_edit": 1,
  "allow_rename": 1,
- "autoname": "field:agent_name",
+ "autoname": "",
  "creation": "2026-07-04 20:27:10.494826",
  "doctype": "DocType",
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
   "agent_name",
+  "property",
   "agent_type",
   "column_break_a",
   "commission_pct",
@@ -23,8 +24,16 @@
    "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Agent Name",
-   "reqd": 1,
-   "unique": 1
+   "reqd": 1
+  },
+  {
+   "fieldname": "property",
+   "fieldtype": "Link",
+   "options": "Property",
+   "label": "Hotel",
+   "search_index": 1,
+   "description": "The hotel this agent belongs to. Where hotels of different owners share one site (strict property scope), only this hotel's staff see it.",
+   "ignore_user_permissions": 1
   },
   {
    "default": "Travel Agent",
@@ -76,7 +85,7 @@
  "modified_by": "Administrator",
  "module": "Kamra",
  "name": "Travel Agent",
- "naming_rule": "By fieldname",
+ "naming_rule": "By script",
  "owner": "Administrator",
  "permissions": [
   {

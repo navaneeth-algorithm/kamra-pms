@@ -14,6 +14,7 @@
   "column_break_a",
   "phone",
   "email",
+  "property",
   "vip",
   "guest_category",
   "date_of_birth",
@@ -82,6 +83,15 @@
    "fieldtype": "Data",
    "label": "Email",
    "options": "Email"
+  },
+  {
+   "fieldname": "property",
+   "fieldtype": "Link",
+   "options": "Property",
+   "label": "Hotel",
+   "search_index": 1,
+   "description": "The hotel this profile belongs to. Where hotels of different owners share one site (strict property scope), only this hotel's staff see the profile.",
+   "ignore_user_permissions": 1
   },
   {
    "default": "0",

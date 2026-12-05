@@ -2667,8 +2667,9 @@ def _find_or_create_guest(doc):
 	typed = (doc.customer_phone or "").strip()
 	phone = phone_mod.for_property(typed, doc.property)[0]
 	if phone:
+		from kamra.authz import guest_match
 		existing = frappe.db.get_value(
-			"Guest", {"phone": phone_mod.matching(typed, doc.property)})
+			"Guest", guest_match({"phone": phone_mod.matching(typed, doc.property)}, doc.property))
 		if existing:
 			return existing
 	parts = (doc.customer_name or "Guest").strip().split(" ", 1)
@@ -2676,6 +2677,7 @@ def _find_or_create_guest(doc):
 		"doctype": "Guest", "first_name": parts[0][:60],
 		"last_name": (parts[1][:60] if len(parts) > 1 else None),
 		"phone": phone or None, "email": doc.customer_email or None,
+		"property": doc.property or None,
 	})
 	g.insert(ignore_permissions=True)
 	return g.name
@@ -2690,7 +2692,9 @@ def customer_profile(property: str, guest: str | None = None,
 	usually book, and what's still owed."""
 	if not guest and phone:
 		from kamra import phone as phone_mod
-		guest = frappe.db.get_value("Guest", {"phone": phone_mod.matching(phone, property)})
+		from kamra.authz import guest_match
+		guest = frappe.db.get_value(
+			"Guest", guest_match({"phone": phone_mod.matching(phone, property)}, property))
 	if not guest:
 		return {"found": False}
 	# a phone lookup resolves to a guest the decorator never saw

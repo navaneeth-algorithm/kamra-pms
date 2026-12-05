@@ -1984,17 +1984,23 @@ def _shown_phone(phone: str | None) -> str | None:
 	return f"•••• {d[-4:]}" if len(d) >= 4 else "••••"
 
 
-def _guest_by_phone(phone: str | None) -> str | None:
+def _guest_by_phone(phone: str | None, property: str | None = None) -> str | None:
 	"""The profile with this phone number, matched on its last 8+ digits
-	so "98765 43210" finds "+91 98765 43210"."""
+	so "98765 43210" finds "+91 98765 43210". Where hotels of different
+	owners share a site, only the outlet's hotel's own profiles."""
+	from kamra.authz import guest_match
 	d = _digits(phone)
 	if len(d) < 8:
-		return frappe.db.get_value("Guest", {"phone": (phone or "").strip()}) \
+		return frappe.db.get_value("Guest", guest_match({"phone": (phone or "").strip()}, property)) \
 			if (phone or "").strip() else None
 	tail = d[-10:]
 	from kamra.authz import guest_scope_sql
 	scope_sql, params = guest_scope_sql("g")
 	params["tail"] = f"%{tail}"
+	home = guest_match({}, property)
+	if home:
+		scope_sql += " AND g.property = %(home)s"
+		params["home"] = home["property"]
 	row = frappe.db.sql(  # nosemgrep: frappe-sql-format-injection -- values are parameterized; the interpolated scope clause is a constant from authz
 		f"""SELECT g.name FROM `tabGuest` g
 		    WHERE REPLACE(REPLACE(REPLACE(REPLACE(IFNULL(g.phone, ''), ' ', ''),
@@ -2070,7 +2076,7 @@ def attach_customer(outlet: str, order: str | None = None, guest: str | None = N
 	name = (customer_name or "").strip()[:120]
 	ph = (phone or "").strip()[:30]
 	if not guest:
-		guest = _guest_by_phone(ph) if ph else None
+		guest = _guest_by_phone(ph, prop) if ph else None
 		if not guest:
 			if not name:
 				frappe.throw(_("No guest has that phone number yet. Add their "

@@ -205,13 +205,15 @@ class PropertyScopeTestCase(IntegrationTestCase):
 			if frappe.db.get_value("DocType", row.parent, "module") == "Kamra"
 			and not frappe.get_meta(row.parent).istable
 			and not frappe.get_meta(row.parent).issingle
-		}
+		} - {"Guest"}  # a guest's home hotel: its own hooks, checked below
 		self.assertLessEqual({"Reservation", "Folio", "Room", "Housekeeping Task"}, linked)
 		queries = frappe.get_hooks("permission_query_conditions")
 		checks = frappe.get_hooks("has_permission")
 		for doctype in sorted(linked):
 			self.assertIn("kamra.authz.property_query_conditions", queries.get(doctype, []), doctype)
 			self.assertIn("kamra.authz.property_has_permission", checks.get(doctype, []), doctype)
+		self.assertIn("kamra.authz.guest_query_conditions", queries.get("Guest", []))
+		self.assertIn("kamra.authz.guest_has_permission", checks.get("Guest", []))
 
 	def test_strict_scope_does_not_exempt_hotel_admin(self):
 		user = frappe.get_doc("User", USER)

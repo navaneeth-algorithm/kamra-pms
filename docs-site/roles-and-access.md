@@ -149,6 +149,21 @@ With strict scope on:
 A chain with strict scope on keeps a guest who stays at two of its hotels
 as two profiles, one per hotel.
 
+Two more safeguards apply on every site, strict or not, and one more with
+strict scope:
+
+- **Guest files are private.** A file attached to a guest, booking, bill
+  or company (ID scans, registration cards, invoices) is moved to private
+  files as soon as it is saved, however it was uploaded. Only someone who
+  may open that record can open the file.
+- **Support access is logged (strict scope).** Each time someone with
+  all-hotels access (Administrator, System Manager) opens a hotel's guest,
+  booking, bill or company, or runs an action aimed at that hotel, a
+  `support_access` row is written to that hotel's activity log, at most
+  once an hour per person, hotel and record. Give your support team
+  accounts limited to the hotels they look after where you can, and keep
+  System Manager to the few people who need it.
+
 ## Approvals
 
 Approvals are permissions too:

@@ -242,3 +242,77 @@ class ChainUnchangedTestCase(IntegrationTestCase):
 		phone = "+919876598765"
 		first = _find_or_create_guest("Chain Guest", phone, SUBRAHMANYA)
 		self.assertEqual(_find_or_create_guest("Chain Guest", phone, KUMBASHI), first)
+
+
+class GuestFilesAndSupportAccessTestCase(IntegrationTestCase):
+	"""Guest files are private however they are uploaded, another hotel's
+	staff can't open them, and the platform's own support access is logged
+	in the hotel's activity log."""
+
+	def setUp(self):
+		frappe.set_user("Administrator")  # nosemgrep: frappe-setuser -- test fixture setup
+		_property(KUMBASHI)
+		_property(SUBRAHMANYA)
+		_user(K_USER, KUMBASHI)
+		_user(S_USER, SUBRAHMANYA)
+		self.strict = patch.dict(frappe.conf, STRICT)
+		self.strict.start()
+		self.guest = frappe.get_doc({"doctype": "Guest", "first_name": "Filed",
+		                             "property": SUBRAHMANYA}).insert(ignore_permissions=True).name
+
+	def tearDown(self):
+		self.strict.stop()
+		frappe.flags.support_access_force = False
+		frappe.set_user("Administrator")  # nosemgrep: frappe-setuser -- test fixture teardown
+
+	def _upload(self, **extra):
+		# the way Desk / upload_file attaches: is_private as the browser sent it
+		return frappe.get_doc({
+			"doctype": "File", "file_name": f"aadhaar-{frappe.generate_hash(length=6)}.txt",
+			"content": b"scan", "is_private": 0,
+			"attached_to_doctype": "Guest", "attached_to_name": self.guest,
+			"attached_to_field": "id_file", **extra,
+		}).insert(ignore_permissions=True)
+
+	def test_public_upload_to_a_guest_becomes_private(self):
+		f = self._upload()
+		f.reload()
+		self.assertEqual(f.is_private, 1)
+		self.assertTrue(f.file_url.startswith("/private/files/"), f.file_url)
+
+	def test_other_hotels_staff_cannot_open_the_file(self):
+		f = self._upload()
+		f.reload()
+		frappe.set_user(K_USER)  # nosemgrep: frappe-setuser -- acting as the other hotel's staff
+		self.assertFalse(frappe.has_permission("File", "read", f))
+		frappe.set_user(S_USER)  # nosemgrep: frappe-setuser -- acting as the guest's hotel
+		self.assertTrue(frappe.has_permission("File", "read", f))
+
+	def test_unrelated_public_files_stay_public(self):
+		f = frappe.get_doc({"doctype": "File", "file_name": f"room-{frappe.generate_hash(length=6)}.txt",
+		                    "content": b"room photo", "is_private": 0}).insert(ignore_permissions=True)
+		f.reload()
+		self.assertEqual(f.is_private, 0)
+
+	def test_support_access_is_logged_in_the_hotels_activity(self):
+		from kamra import support_access
+		frappe.flags.support_access_force = True
+		frappe.cache.delete_keys("kamra:support_access:")
+		before = frappe.db.count("Agent Action Log", {"action_type": "support_access",
+		                                             "property": SUBRAHMANYA})
+		doc = frappe.get_doc("Guest", self.guest)
+		support_access.on_load(doc)
+		support_access.on_load(doc)  # once an hour per person, hotel and record
+		after = frappe.db.count("Agent Action Log", {"action_type": "support_access",
+		                                            "property": SUBRAHMANYA})
+		self.assertEqual(after, before + 1)
+
+	def test_hotel_staff_reads_are_not_logged_as_support(self):
+		from kamra import support_access
+		frappe.flags.support_access_force = True
+		frappe.cache.delete_keys("kamra:support_access:")
+		before = frappe.db.count("Agent Action Log", {"action_type": "support_access"})
+		frappe.set_user(S_USER)  # nosemgrep: frappe-setuser -- the hotel's own staff
+		support_access.on_load(frappe.get_doc("Guest", self.guest))
+		frappe.set_user("Administrator")  # nosemgrep: frappe-setuser -- verify
+		self.assertEqual(frappe.db.count("Agent Action Log", {"action_type": "support_access"}), before)

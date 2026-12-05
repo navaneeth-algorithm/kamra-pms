@@ -25,6 +25,7 @@ import {
 } from "../components/ui/card"
 import { CardNetworkPicker } from "../components/CardNetworkPicker"
 import { cardArgs, cardProblem, isCard } from "../lib/cardNetwork"
+import EmailInvoice from "../components/EmailInvoice"
 
 
 const inr = (n: unknown) =>
@@ -635,6 +636,9 @@ export default function FolioView() {
               <Download className="size-4" aria-hidden />
               {t("Download PDF")}
             </Button>
+          )}
+          {folio.invoice_number && (
+            <EmailInvoice folio={folio.name} defaultEmail={data?.guest.email ?? null} />
           )}
           {open &&
             folio.balance === 0 &&

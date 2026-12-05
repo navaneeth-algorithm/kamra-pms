@@ -7421,5 +7421,9 @@
   "email check-in link": "tuma kiungo cha kuingia",
   "Email the guest when a booking is confirmed": "Mtumie mgeni barua pepe uhifadhi unapothibitishwa",
   "With their online check-in link. Needs the site's outgoing email account. OTA guests are confirmed by the OTA.": "Pamoja na kiungo chao cha kujisajili mtandaoni. Inahitaji akaunti ya barua pepe inayotoka ya tovuti. Wageni wa OTA huthibitishwa na OTA.",
-  "Guests arriving soon get their online check-in link each morning: by email, or on WhatsApp when there is no email.": "Wageni wanaowasili hivi karibuni hupokea kiungo chao cha kujisajili mtandaoni kila asubuhi: kwa barua pepe, au WhatsApp kama hakuna barua pepe."
+  "Guests arriving soon get their online check-in link each morning: by email, or on WhatsApp when there is no email.": "Wageni wanaowasili hivi karibuni hupokea kiungo chao cha kujisajili mtandaoni kila asubuhi: kwa barua pepe, au WhatsApp kama hakuna barua pepe.",
+  "Email invoice": "Tuma ankara kwa barua pepe",
+  "Invoice emailed to {email}": "Ankara imetumwa kwa {email}",
+  "Guest's email": "Barua pepe ya mgeni",
+  "Leave empty to use the email on file": "Acha wazi kutumia barua pepe iliyohifadhiwa"
 }

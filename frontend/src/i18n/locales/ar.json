@@ -7421,5 +7421,9 @@
   "email check-in link": "إرسال رابط تسجيل الوصول بالبريد",
   "Email the guest when a booking is confirmed": "راسل الضيف بالبريد عند تأكيد الحجز",
   "With their online check-in link. Needs the site's outgoing email account. OTA guests are confirmed by the OTA.": "مع رابط تسجيل الوصول عبر الإنترنت. يتطلب حساب البريد الصادر للموقع. يؤكد وكيل السفر عبر الإنترنت حجوزات ضيوفه.",
-  "Guests arriving soon get their online check-in link each morning: by email, or on WhatsApp when there is no email.": "يتلقى الضيوف القادمون قريبًا رابط تسجيل الوصول عبر الإنترنت كل صباح: بالبريد الإلكتروني، أو عبر واتساب إن لم يكن لديهم بريد."
+  "Guests arriving soon get their online check-in link each morning: by email, or on WhatsApp when there is no email.": "يتلقى الضيوف القادمون قريبًا رابط تسجيل الوصول عبر الإنترنت كل صباح: بالبريد الإلكتروني، أو عبر واتساب إن لم يكن لديهم بريد.",
+  "Email invoice": "إرسال الفاتورة بالبريد",
+  "Invoice emailed to {email}": "أُرسلت الفاتورة إلى {email}",
+  "Guest's email": "بريد الضيف الإلكتروني",
+  "Leave empty to use the email on file": "اتركه فارغًا لاستخدام البريد المسجل"
 }

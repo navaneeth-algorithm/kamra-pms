@@ -433,5 +433,9 @@
   "email check-in link": "email tautan check-in",
   "Email the guest when a booking is confirmed": "Kirim email ke tamu saat pemesanan dikonfirmasi",
   "With their online check-in link. Needs the site's outgoing email account. OTA guests are confirmed by the OTA.": "Dengan tautan check-in online mereka. Memerlukan akun email keluar situs. Tamu OTA dikonfirmasi oleh OTA.",
-  "Guests arriving soon get their online check-in link each morning: by email, or on WhatsApp when there is no email.": "Tamu yang segera tiba menerima tautan check-in online setiap pagi: lewat email, atau WhatsApp jika tidak ada email."
+  "Guests arriving soon get their online check-in link each morning: by email, or on WhatsApp when there is no email.": "Tamu yang segera tiba menerima tautan check-in online setiap pagi: lewat email, atau WhatsApp jika tidak ada email.",
+  "Email invoice": "Email faktur",
+  "Invoice emailed to {email}": "Faktur dikirim ke {email}",
+  "Guest's email": "Email tamu",
+  "Leave empty to use the email on file": "Biarkan kosong untuk memakai email yang tersimpan"
 }

@@ -50,6 +50,10 @@ the exact records.
   → Front Desk → Arrivals → *Send pre-check-in links automatically*): by
   email, or WhatsApp when the guest has no email. The desk can also send it
   from the arrivals list (*email check-in link*)
+- **Invoice to the guest**, only when staff press *Email invoice* (at
+  check-out next to *View or print*, or on the bill). It goes as a PDF; the
+  address defaults to the guest's email and an address typed for a guest
+  with none is kept for next time
 - Guest emails show the hotel's name as the sender and replies go to the
   hotel's own email (Settings → Property → email), so several hotels can
   share one sending account

@@ -7411,5 +7411,15 @@
   "Logins": "உள்நுழைவுகள்",
   "Show guest contact": "விருந்தினர் தொடர்பைக் காட்டு",
   "Test pages sent to {n} printers.": "{n} அச்சுப்பொறிகளுக்குச் சோதனைப் பக்கங்கள் அனுப்பப்பட்டன.",
-  "Remove {n} printers? Their KOTs go back to each till.": "{n} அச்சுப்பொறிகளை நீக்கவா? அவற்றின் KOTகள் ஒவ்வொரு கவுண்டருக்கும் திரும்பும்."
+  "Remove {n} printers? Their KOTs go back to each till.": "{n} அச்சுப்பொறிகளை நீக்கவா? அவற்றின் KOTகள் ஒவ்வொரு கவுண்டருக்கும் திரும்பும்.",
+  "This guest has no email address. Add one on the booking.": "இந்த விருந்தினருக்கு மின்னஞ்சல் முகவரி இல்லை. முன்பதிவில் ஒன்றைச் சேர்க்கவும்.",
+  "Email is not set up for this site yet.": "இந்தத் தளத்திற்கு மின்னஞ்சல் இன்னும் அமைக்கப்படவில்லை.",
+  "Email the self check-in link to the guest": "விருந்தினருக்கு சுய செக்-இன் இணைப்பை மின்னஞ்சல் செய்யவும்",
+  "The email could not be sent.": "மின்னஞ்சலை அனுப்ப முடியவில்லை.",
+  "check-in link emailed": "செக்-இன் இணைப்பு மின்னஞ்சல் செய்யப்பட்டது",
+  "email failed": "மின்னஞ்சல் தோல்வி",
+  "email check-in link": "செக்-இன் இணைப்பை மின்னஞ்சல் செய்",
+  "Email the guest when a booking is confirmed": "முன்பதிவு உறுதியானதும் விருந்தினருக்கு மின்னஞ்சல் அனுப்பவும்",
+  "With their online check-in link. Needs the site's outgoing email account. OTA guests are confirmed by the OTA.": "அவர்களின் ஆன்லைன் செக்-இன் இணைப்புடன். தளத்தின் வெளிச்செல்லும் மின்னஞ்சல் கணக்கு தேவை. OTA விருந்தினர்களை OTA உறுதிசெய்கிறது.",
+  "Guests arriving soon get their online check-in link each morning: by email, or on WhatsApp when there is no email.": "விரைவில் வரும் விருந்தினர்கள் ஒவ்வொரு காலையும் ஆன்லைன் செக்-இன் இணைப்பைப் பெறுவார்கள்: மின்னஞ்சலில், அல்லது மின்னஞ்சல் இல்லையெனில் WhatsApp-இல்."
 }

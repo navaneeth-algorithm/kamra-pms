@@ -7411,5 +7411,15 @@
   "Logins": "Akaunti za kuingia",
   "Show guest contact": "Onyesha mawasiliano ya mgeni",
   "Test pages sent to {n} printers.": "Kurasa za majaribio zimetumwa kwa printa {n}.",
-  "Remove {n} printers? Their KOTs go back to each till.": "Ondoa printa {n}? KOT zake zitarudi kwa kila till."
+  "Remove {n} printers? Their KOTs go back to each till.": "Ondoa printa {n}? KOT zake zitarudi kwa kila till.",
+  "This guest has no email address. Add one on the booking.": "Mgeni huyu hana anwani ya barua pepe. Ongeza moja kwenye uhifadhi.",
+  "Email is not set up for this site yet.": "Barua pepe bado haijawekwa kwa tovuti hii.",
+  "Email the self check-in link to the guest": "Mtumie mgeni kiungo cha kujisajili kwa barua pepe",
+  "The email could not be sent.": "Barua pepe haikuweza kutumwa.",
+  "check-in link emailed": "kiungo cha kuingia kimetumwa",
+  "email failed": "barua pepe imeshindwa",
+  "email check-in link": "tuma kiungo cha kuingia",
+  "Email the guest when a booking is confirmed": "Mtumie mgeni barua pepe uhifadhi unapothibitishwa",
+  "With their online check-in link. Needs the site's outgoing email account. OTA guests are confirmed by the OTA.": "Pamoja na kiungo chao cha kujisajili mtandaoni. Inahitaji akaunti ya barua pepe inayotoka ya tovuti. Wageni wa OTA huthibitishwa na OTA.",
+  "Guests arriving soon get their online check-in link each morning: by email, or on WhatsApp when there is no email.": "Wageni wanaowasili hivi karibuni hupokea kiungo chao cha kujisajili mtandaoni kila asubuhi: kwa barua pepe, au WhatsApp kama hakuna barua pepe."
 }

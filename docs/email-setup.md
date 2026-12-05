@@ -6,9 +6,22 @@ optionally an **incoming** one (replies → Frappe inbox).
 
 ## 1. Get SMTP credentials
 
-Any provider works: Amazon SES, Zoho Mail, Google Workspace, Mailgun,
-Postmark, or your hotel's existing mail host. You need: SMTP host, port
-(587 STARTTLS typical), username, password/app-password.
+Any provider works: Zoho CPaaS (formerly ZeptoMail), Amazon SES, Zoho
+Mail, Google Workspace, Mailgun, Postmark, or your hotel's existing mail
+host. You need: SMTP host, port (587 STARTTLS typical), username,
+password/app-password.
+
+For guest mail (confirmations, check-in links, invoices) a transactional
+service such as **Zoho CPaaS** is the better fit than a mailbox:
+
+1. Sign up at zoho.in/cpaas (India data centre) and buy email credits.
+2. **Domains → Add domain**, then add the DKIM and CNAME records it shows
+   to your domain's DNS and wait for it to verify.
+3. **Agents → SMTP**: copy the SMTP server, port (587),
+   username and password into the Email Account below. The sending address
+   must be on the verified domain, e.g. `stays@yourdomain.com`.
+
+On Frappe Cloud the desk is the same site: `https://your-site/app`.
 
 ## 2. Create the Email Account
 
@@ -28,6 +41,18 @@ them, booking confirmations land in spam. Your SMTP provider documents
 the exact records.
 
 ## 4. What sends email
+
+- **Booking confirmation** to the guest, with their online check-in
+  link, when a booking is confirmed (Settings → Front Desk → Arrivals →
+  *Email the guest when a booking is confirmed*; on by default; OTA guests
+  are confirmed by the OTA)
+- **Check-in link reminder** each morning for guests arriving soon (Settings
+  → Front Desk → Arrivals → *Send pre-check-in links automatically*): by
+  email, or WhatsApp when the guest has no email. The desk can also send it
+  from the arrivals list (*email check-in link*)
+- Guest emails show the hotel's name as the sender and replies go to the
+  hotel's own email (Settings → Property → email), so several hotels can
+  share one sending account
 
 - Booking/invoice emails you trigger from documents (Print → Email)
 - Frappe Notifications (configure under **Notification** for events like

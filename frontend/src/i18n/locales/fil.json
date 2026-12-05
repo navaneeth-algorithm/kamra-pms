@@ -1146,5 +1146,15 @@
   "Logins": "Mga login",
   "Show guest contact": "Ipakita ang contact ng bisita",
   "Test pages sent to {n} printers.": "Naipadala ang test page sa {n} printer.",
-  "Remove {n} printers? Their KOTs go back to each till.": "Alisin ang {n} printer? Babalik sa bawat till ang kanilang mga KOT."
+  "Remove {n} printers? Their KOTs go back to each till.": "Alisin ang {n} printer? Babalik sa bawat till ang kanilang mga KOT.",
+  "This guest has no email address. Add one on the booking.": "Walang email address ang bisitang ito. Magdagdag sa booking.",
+  "Email is not set up for this site yet.": "Hindi pa naka-set up ang email para sa site na ito.",
+  "Email the self check-in link to the guest": "I-email sa bisita ang link para sa sariling check-in",
+  "The email could not be sent.": "Hindi naipadala ang email.",
+  "check-in link emailed": "na-email ang check-in link",
+  "email failed": "pumalya ang email",
+  "email check-in link": "i-email ang check-in link",
+  "Email the guest when a booking is confirmed": "I-email ang bisita kapag nakumpirma ang booking",
+  "With their online check-in link. Needs the site's outgoing email account. OTA guests are confirmed by the OTA.": "Kasama ang kanilang online check-in link. Kailangan ang outgoing email account ng site. Ang OTA ang nagkukumpirma sa mga bisita ng OTA.",
+  "Guests arriving soon get their online check-in link each morning: by email, or on WhatsApp when there is no email.": "Natatanggap ng mga bisitang malapit nang dumating ang kanilang online check-in link tuwing umaga: sa email, o sa WhatsApp kung walang email."
 }

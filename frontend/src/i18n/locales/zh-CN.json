@@ -7411,5 +7411,15 @@
   "Logins": "登录账号",
   "Show guest contact": "显示客人联系方式",
   "Test pages sent to {n} printers.": "已向 {n} 台打印机发送测试页。",
-  "Remove {n} printers? Their KOTs go back to each till.": "移除 {n} 台打印机？它们的厨房单会回到各收银台打印。"
+  "Remove {n} printers? Their KOTs go back to each till.": "移除 {n} 台打印机？它们的厨房单会回到各收银台打印。",
+  "This guest has no email address. Add one on the booking.": "该客人没有电子邮箱。请在预订中添加。",
+  "Email is not set up for this site yet.": "此站点尚未设置电子邮件。",
+  "Email the self check-in link to the guest": "通过电子邮件将自助入住链接发送给客人",
+  "The email could not be sent.": "邮件无法发送。",
+  "check-in link emailed": "入住链接已发送",
+  "email failed": "邮件发送失败",
+  "email check-in link": "邮件发送入住链接",
+  "Email the guest when a booking is confirmed": "预订确认后给客人发邮件",
+  "With their online check-in link. Needs the site's outgoing email account. OTA guests are confirmed by the OTA.": "附带在线入住链接。需要站点的发件邮箱账户。OTA 客人由 OTA 确认。",
+  "Guests arriving soon get their online check-in link each morning: by email, or on WhatsApp when there is no email.": "即将到店的客人每天早上收到在线入住链接：通过电子邮件，没有邮箱时通过 WhatsApp。"
 }

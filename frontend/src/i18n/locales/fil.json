@@ -1156,5 +1156,9 @@
   "email check-in link": "i-email ang check-in link",
   "Email the guest when a booking is confirmed": "I-email ang bisita kapag nakumpirma ang booking",
   "With their online check-in link. Needs the site's outgoing email account. OTA guests are confirmed by the OTA.": "Kasama ang kanilang online check-in link. Kailangan ang outgoing email account ng site. Ang OTA ang nagkukumpirma sa mga bisita ng OTA.",
-  "Guests arriving soon get their online check-in link each morning: by email, or on WhatsApp when there is no email.": "Natatanggap ng mga bisitang malapit nang dumating ang kanilang online check-in link tuwing umaga: sa email, o sa WhatsApp kung walang email."
+  "Guests arriving soon get their online check-in link each morning: by email, or on WhatsApp when there is no email.": "Natatanggap ng mga bisitang malapit nang dumating ang kanilang online check-in link tuwing umaga: sa email, o sa WhatsApp kung walang email.",
+  "Email invoice": "I-email ang invoice",
+  "Invoice emailed to {email}": "Na-email ang invoice sa {email}",
+  "Guest's email": "Email ng bisita",
+  "Leave empty to use the email on file": "Iwanang blangko para gamitin ang naka-file na email"
 }

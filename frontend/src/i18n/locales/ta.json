@@ -7421,5 +7421,9 @@
   "email check-in link": "செக்-இன் இணைப்பை மின்னஞ்சல் செய்",
   "Email the guest when a booking is confirmed": "முன்பதிவு உறுதியானதும் விருந்தினருக்கு மின்னஞ்சல் அனுப்பவும்",
   "With their online check-in link. Needs the site's outgoing email account. OTA guests are confirmed by the OTA.": "அவர்களின் ஆன்லைன் செக்-இன் இணைப்புடன். தளத்தின் வெளிச்செல்லும் மின்னஞ்சல் கணக்கு தேவை. OTA விருந்தினர்களை OTA உறுதிசெய்கிறது.",
-  "Guests arriving soon get their online check-in link each morning: by email, or on WhatsApp when there is no email.": "விரைவில் வரும் விருந்தினர்கள் ஒவ்வொரு காலையும் ஆன்லைன் செக்-இன் இணைப்பைப் பெறுவார்கள்: மின்னஞ்சலில், அல்லது மின்னஞ்சல் இல்லையெனில் WhatsApp-இல்."
+  "Guests arriving soon get their online check-in link each morning: by email, or on WhatsApp when there is no email.": "விரைவில் வரும் விருந்தினர்கள் ஒவ்வொரு காலையும் ஆன்லைன் செக்-இன் இணைப்பைப் பெறுவார்கள்: மின்னஞ்சலில், அல்லது மின்னஞ்சல் இல்லையெனில் WhatsApp-இல்.",
+  "Email invoice": "விலைப்பட்டியலை மின்னஞ்சல் செய்",
+  "Invoice emailed to {email}": "விலைப்பட்டியல் {email}-க்கு மின்னஞ்சல் செய்யப்பட்டது",
+  "Guest's email": "விருந்தினரின் மின்னஞ்சல்",
+  "Leave empty to use the email on file": "பதிவிலுள்ள மின்னஞ்சலைப் பயன்படுத்த காலியாக விடவும்"
 }

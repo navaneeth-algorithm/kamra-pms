@@ -53,6 +53,7 @@ import { LanguagesPage } from "./LanguagesPage"
 import { McpAccessPage } from "./McpAccessPage"
 import { ModulePage, Switch, type OptionSources } from "./ModulePage"
 import { UsageReportingPage } from "./UsageReportingPage"
+import { HIDE_KAMRA_OFFERS } from "../../lib/forkFlags"
 import { WebhooksPage } from "./WebhooksPage"
 
 
@@ -208,6 +209,7 @@ export default function SettingsHub() {
       if (indiaOnly(country) && NON_INDIA_PAGES.has(p.id)) return false
       if (p.id === "zatca") return country === "Saudi Arabia"
       if (p.id === "verify") return verifyOn
+      if (p.id === "usage") return !HIDE_KAMRA_OFFERS
       return true
     })
     return [...mods, ...custom]

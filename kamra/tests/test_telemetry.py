@@ -26,11 +26,15 @@ class TestTelemetry(AuditTestCase):
 		frappe.db.set_default(tm.OFF_KEY, "0")
 		frappe.db.set_default(tm.REG_KEY, "")
 		self._conf = frappe.conf.pop("kamra_telemetry", None)
+		# Pranele fork: these upstream tests exercise Kamra's extras switched on
+		self._extras = frappe.conf.get("pranele_kamra_extras")
+		frappe.conf["pranele_kamra_extras"] = 1
 		self._env = patch.dict(os.environ, {"KAMRA_TELEMETRY": "", "DO_NOT_TRACK": ""})
 		self._env.start()
 
 	def tearDown(self):
 		self._env.stop()
+		frappe.conf["pranele_kamra_extras"] = self._extras
 		if self._conf is not None:
 			frappe.conf["kamra_telemetry"] = self._conf
 		super().tearDown()

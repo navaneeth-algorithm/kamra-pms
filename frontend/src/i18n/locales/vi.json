@@ -7411,5 +7411,15 @@
   "Logins": "Tài khoản đăng nhập",
   "Show guest contact": "Hiện liên hệ của khách",
   "Test pages sent to {n} printers.": "Đã gửi trang in thử đến {n} máy in.",
-  "Remove {n} printers? Their KOTs go back to each till.": "Gỡ {n} máy in? Phiếu bếp sẽ quay về từng quầy."
+  "Remove {n} printers? Their KOTs go back to each till.": "Gỡ {n} máy in? Phiếu bếp sẽ quay về từng quầy.",
+  "This guest has no email address. Add one on the booking.": "Khách này chưa có email. Hãy thêm vào đặt phòng.",
+  "Email is not set up for this site yet.": "Email chưa được thiết lập cho trang này.",
+  "Email the self check-in link to the guest": "Gửi email liên kết tự nhận phòng cho khách",
+  "The email could not be sent.": "Không gửi được email.",
+  "check-in link emailed": "đã gửi email liên kết nhận phòng",
+  "email failed": "gửi email thất bại",
+  "email check-in link": "gửi email liên kết nhận phòng",
+  "Email the guest when a booking is confirmed": "Gửi email cho khách khi đặt phòng được xác nhận",
+  "With their online check-in link. Needs the site's outgoing email account. OTA guests are confirmed by the OTA.": "Kèm liên kết nhận phòng trực tuyến. Cần tài khoản email gửi đi của trang. Khách từ OTA do OTA xác nhận.",
+  "Guests arriving soon get their online check-in link each morning: by email, or on WhatsApp when there is no email.": "Khách sắp đến nhận liên kết nhận phòng trực tuyến mỗi sáng: qua email, hoặc qua WhatsApp nếu không có email."
 }

@@ -213,6 +213,47 @@ function PaymentChip({ row }: { row: ReservationRow }) {
   return null
 }
 
+/** Email the guest their self check-in link from the arrivals list. */
+function EmailCheckinLink({ reservation }: { reservation: string }) {
+  const { t } = useT()
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "failed">("idle")
+  const [why, setWhy] = useState("")
+  const reasons: Record<string, string> = {
+    guest_has_no_email: t("This guest has no email address. Add one on the booking."),
+    no_email_account: t("Email is not set up for this site yet."),
+  }
+  return (
+    <button
+      className="ml-2 font-medium text-brand-700 hover:underline disabled:opacity-60"
+      disabled={state === "sending" || state === "sent"}
+      title={why || t("Email the self check-in link to the guest")}
+      onClick={async (e) => {
+        e.stopPropagation()
+        setState("sending")
+        try {
+          const out = await call<{ sent: boolean; reason?: string | null }>(
+            "kamra.api.send_precheckin_link",
+            { reservation, channel: "Email" },
+          )
+          setState(out.sent ? "sent" : "failed")
+          setWhy(out.sent ? "" : reasons[out.reason ?? ""] ?? t("The email could not be sent."))
+        } catch (err) {
+          setState("failed")
+          setWhy(serverError(err))
+        }
+      }}
+    >
+      {state === "sending"
+        ? t("Sending…")
+        : state === "sent"
+          ? t("check-in link emailed")
+          : state === "failed"
+            ? t("email failed")
+            : t("email check-in link")}
+    </button>
+  )
+}
+
 function SourceBadge({ row }: { row: ReservationRow }) {
   const { t } = useT()
   if (row.source === "AI Agent") return <Badge tone="brand">{t("AI Agent")}</Badge>
@@ -323,6 +364,9 @@ function ReservationList(props: {
                     {t("copy check-in link")}
                   </button>
                 )}
+              {row.status === "Confirmed" &&
+                row.precheckin_status !== "Submitted" &&
+                row.precheckin_token && <EmailCheckinLink reservation={row.name} />}
             </div>
           </div>
           {props.action(row)}

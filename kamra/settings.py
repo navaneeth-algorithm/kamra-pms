@@ -179,8 +179,10 @@ MODULES: tuple[Module, ...] = (
 		related=(("Rooms", "/rooms"), ("Room types", "/room-types")),
 		sections=(
 			Section("arrivals", "Arrivals", "Getting guests checked in before they reach the desk.", (
+				S("email_booking_confirmation", "Email the guest when a booking is confirmed", "check", 1,
+				  hint="With their online check-in link. Needs the site's outgoing email account. OTA guests are confirmed by the OTA."),
 				S("auto_send_checkin_links", "Send pre-check-in links automatically", "check", 0, P,
-				  hint="Guests arriving soon get their online check-in link each morning."),
+				  hint="Guests arriving soon get their online check-in link each morning: by email, or on WhatsApp when there is no email."),
 				S("prearrival_horizon_days", "Send links this far ahead", "number", 2, min=1, max=14, unit="days"),
 				S("require_precheckin_for_access", "Require pre-check-in before access details", "check", 0, P),
 				S("access_instructions", "Access instructions", "textarea", store=P,

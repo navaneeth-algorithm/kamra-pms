@@ -254,6 +254,11 @@ def _notify_guest(res, *, accepted: bool, reason: str | None = None) -> list[str
 		body = _("Good news, {0}: {1} accepted your booking request for "
 		         "{2} to {3}. Reference {4}.").format(
 			res.guest_name or _("Guest"), prop_name, ci, co, res.name)
+		token = frappe.db.get_value("Reservation", res.name, "precheckin_token")
+		if token:
+			from kamra.guest_mail import precheckin_url
+			body += " " + _("Check in online before you arrive: {0}").format(
+				precheckin_url(token))
 	else:
 		subject = _("Your booking request at {0}").format(prop_name)
 		body = _("Sorry, {0}: {1} can't accept your booking request for "

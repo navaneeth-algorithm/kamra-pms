@@ -26,6 +26,7 @@ from frappe import _
 from frappe.utils import add_days, now_datetime
 
 from kamra.authz import require_roles
+from kamra.fork_flags import kamra_extras_on
 
 BASE = "https://kamrapms.com/api"
 TIMEOUT = 5  # seconds; never hold a worker longer
@@ -45,6 +46,8 @@ def _url(kind: str) -> str:
 
 def disabled_by_config() -> bool:
 	"""Off from the environment or site config, whatever the Settings switch says."""
+	if not kamra_extras_on():  # Pranele: never report to kamrapms.com
+		return True
 	if os.environ.get("KAMRA_TELEMETRY", "").strip().lower() in OFF_VALUES:
 		return True
 	if os.environ.get("DO_NOT_TRACK", "").strip().lower() not in ("", *OFF_VALUES):
@@ -139,6 +142,8 @@ def set_telemetry(enabled: int = 1) -> dict:
 
 
 def _send_registration(method: str, body: dict) -> bool:
+	if not kamra_extras_on():  # Pranele: never register with kamrapms.com
+		return False
 	try:
 		import requests
 		r = requests.request(method, _url("register"), json=body, timeout=TIMEOUT)

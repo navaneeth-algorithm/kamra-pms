@@ -4,6 +4,8 @@
  * resolve for backward compatibility. */
 
 export const PRESETS: { name: string; hex: string }[] = [
+  // the staff app's own blue (--color-brand-600 in index.css), the default
+  { name: "Pranele blue", hex: "#2563eb" },
   { name: "Emerald", hex: "#0f6b54" },
   { name: "Ocean", hex: "#0369a1" },
   { name: "Royal", hex: "#4f46e5" },
@@ -15,7 +17,7 @@ const PRESET_HEX: Record<string, string> = Object.fromEntries(
   PRESETS.map((p) => [p.name, p.hex]),
 )
 
-const DEFAULT = "#0f6b54"
+const DEFAULT = "#2563eb"
 
 function toRgb(hex: string): [number, number, number] {
   const h = hex.replace("#", "")

@@ -7,6 +7,11 @@ import { t } from "../lib/i18n"
 // Pages anyone can open without a staff login: no desk links there.
 const PUBLIC_PREFIXES = ["/book", "/stay", "/checkin", "/hk", "/login"]
 
+/** A staff screen, as opposed to a guest page or the housekeeping phone app. */
+export function isStaffPath(pathname: string): boolean {
+  return !PUBLIC_PREFIXES.some((p) => pathname === p || pathname.startsWith(p + "/"))
+}
+
 /** True when a lazy screen's JS chunk failed to load: offline, or a deploy
  *  replaced the hashed file this tab still points at. */
 export function isChunkError(e: unknown): boolean {
@@ -23,7 +28,7 @@ const RELOAD_KEY = "kamra_chunk_reload_at"
 
 /** Reload once to pick up the new build. Guarded so a chunk that is truly
  *  gone (or a dead connection) never loops: at most one auto-reload a minute. */
-function reloadForNewBuild(): boolean {
+export function reloadForNewBuild(): boolean {
   if (!navigator.onLine) return false
   try {
     const last = Number(sessionStorage.getItem(RELOAD_KEY) || 0)
@@ -121,7 +126,7 @@ class Boundary extends Component<Props, { error: Error | null; updating: boolean
  *  each screen outlet, so one broken screen keeps the nav usable. */
 export default function ErrorBoundary({ children }: { children: ReactNode }) {
   const { pathname } = useLocation()
-  const staff = !PUBLIC_PREFIXES.some((p) => pathname === p || pathname.startsWith(p + "/"))
+  const staff = isStaffPath(pathname)
   return (
     <Boundary resetKey={pathname} staff={staff}>
       {children}

@@ -7372,5 +7372,9 @@
   "email check-in link": "Check-in-Link mailen",
   "Email the guest when a booking is confirmed": "Den Gast per E-Mail benachrichtigen, wenn eine Buchung bestätigt ist",
   "With their online check-in link. Needs the site's outgoing email account. OTA guests are confirmed by the OTA.": "Mit dem Link zum Online-Check-in. Benötigt das ausgehende E-Mail-Konto der Seite. OTA-Gäste erhalten die Bestätigung von der OTA.",
-  "Guests arriving soon get their online check-in link each morning: by email, or on WhatsApp when there is no email.": "Bald anreisende Gäste erhalten jeden Morgen ihren Link zum Online-Check-in: per E-Mail oder per WhatsApp, wenn keine E-Mail vorliegt."
+  "Guests arriving soon get their online check-in link each morning: by email, or on WhatsApp when there is no email.": "Bald anreisende Gäste erhalten jeden Morgen ihren Link zum Online-Check-in: per E-Mail oder per WhatsApp, wenn keine E-Mail vorliegt.",
+  "Email invoice": "Rechnung mailen",
+  "Invoice emailed to {email}": "Rechnung an {email} gesendet",
+  "Guest's email": "E-Mail des Gastes",
+  "Leave empty to use the email on file": "Leer lassen, um die hinterlegte E-Mail zu verwenden"
 }

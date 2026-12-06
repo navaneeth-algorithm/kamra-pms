@@ -7421,5 +7421,9 @@
   "email check-in link": "邮件发送入住链接",
   "Email the guest when a booking is confirmed": "预订确认后给客人发邮件",
   "With their online check-in link. Needs the site's outgoing email account. OTA guests are confirmed by the OTA.": "附带在线入住链接。需要站点的发件邮箱账户。OTA 客人由 OTA 确认。",
-  "Guests arriving soon get their online check-in link each morning: by email, or on WhatsApp when there is no email.": "即将到店的客人每天早上收到在线入住链接：通过电子邮件，没有邮箱时通过 WhatsApp。"
+  "Guests arriving soon get their online check-in link each morning: by email, or on WhatsApp when there is no email.": "即将到店的客人每天早上收到在线入住链接：通过电子邮件，没有邮箱时通过 WhatsApp。",
+  "Email invoice": "邮件发送发票",
+  "Invoice emailed to {email}": "发票已发送至 {email}",
+  "Guest's email": "客人邮箱",
+  "Leave empty to use the email on file": "留空则使用已登记的邮箱"
 }

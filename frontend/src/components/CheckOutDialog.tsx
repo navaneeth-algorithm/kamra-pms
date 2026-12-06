@@ -17,6 +17,7 @@ import ChangeCompany from "./ChangeCompany"
 import FolioDiscount from "./FolioDiscount"
 import { CardNetworkPicker } from "./CardNetworkPicker"
 import { cardArgs, cardProblem, isCard } from "../lib/cardNetwork"
+import EmailInvoice from "./EmailInvoice"
 
 
 /* Guided check-out, one stay at a time:
@@ -1552,11 +1553,14 @@ export default function CheckOutDialog(props: {
                             ) : null}
                           </span>
                           {f.status === "Closed" ? (
-                            <a href={folioLink(f.folio)} target="_blank" rel="noreferrer"
-                              className="inline-flex items-center gap-1 font-medium text-brand-700 hover:underline">
-                              <Printer className="size-4" aria-hidden />
-                              {t("View or print")}
-                            </a>
+                            <span className="flex flex-wrap items-start gap-3">
+                              <a href={folioLink(f.folio)} target="_blank" rel="noreferrer"
+                                className="inline-flex items-center gap-1 font-medium text-brand-700 hover:underline">
+                                <Printer className="size-4" aria-hidden />
+                                {t("View or print")}
+                              </a>
+                              <EmailInvoice folio={f.folio} compact />
+                            </span>
                           ) : !f.has_charges ? (
                             <span className="text-xs text-zinc-500">{t("Nothing to invoice")}</span>
                           ) : Math.abs(f.balance) > EPS ? (

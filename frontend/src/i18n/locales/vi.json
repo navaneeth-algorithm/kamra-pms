@@ -7421,5 +7421,9 @@
   "email check-in link": "gửi email liên kết nhận phòng",
   "Email the guest when a booking is confirmed": "Gửi email cho khách khi đặt phòng được xác nhận",
   "With their online check-in link. Needs the site's outgoing email account. OTA guests are confirmed by the OTA.": "Kèm liên kết nhận phòng trực tuyến. Cần tài khoản email gửi đi của trang. Khách từ OTA do OTA xác nhận.",
-  "Guests arriving soon get their online check-in link each morning: by email, or on WhatsApp when there is no email.": "Khách sắp đến nhận liên kết nhận phòng trực tuyến mỗi sáng: qua email, hoặc qua WhatsApp nếu không có email."
+  "Guests arriving soon get their online check-in link each morning: by email, or on WhatsApp when there is no email.": "Khách sắp đến nhận liên kết nhận phòng trực tuyến mỗi sáng: qua email, hoặc qua WhatsApp nếu không có email.",
+  "Email invoice": "Gửi hóa đơn qua email",
+  "Invoice emailed to {email}": "Đã gửi hóa đơn tới {email}",
+  "Guest's email": "Email của khách",
+  "Leave empty to use the email on file": "Để trống để dùng email đã lưu"
 }

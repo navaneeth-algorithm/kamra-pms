@@ -7421,5 +7421,9 @@
   "email check-in link": "चेक-इन लिंक ईमेल करें",
   "Email the guest when a booking is confirmed": "बुकिंग पक्की होने पर अतिथि को ईमेल करें",
   "With their online check-in link. Needs the site's outgoing email account. OTA guests are confirmed by the OTA.": "उनके ऑनलाइन चेक-इन लिंक के साथ। साइट का आउटगोइंग ईमेल खाता चाहिए। OTA अतिथियों की पुष्टि OTA करता है।",
-  "Guests arriving soon get their online check-in link each morning: by email, or on WhatsApp when there is no email.": "जल्द आने वाले अतिथियों को हर सुबह उनका ऑनलाइन चेक-इन लिंक मिलता है: ईमेल से, या ईमेल न होने पर WhatsApp पर।"
+  "Guests arriving soon get their online check-in link each morning: by email, or on WhatsApp when there is no email.": "जल्द आने वाले अतिथियों को हर सुबह उनका ऑनलाइन चेक-इन लिंक मिलता है: ईमेल से, या ईमेल न होने पर WhatsApp पर।",
+  "Email invoice": "इनवॉइस ईमेल करें",
+  "Invoice emailed to {email}": "इनवॉइस {email} पर ईमेल किया गया",
+  "Guest's email": "अतिथि का ईमेल",
+  "Leave empty to use the email on file": "दर्ज ईमेल उपयोग करने के लिए खाली छोड़ें"
 }

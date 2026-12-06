@@ -26,11 +26,11 @@ setIcon("apple-touch-icon", "pranele-180.png")
 
 // Offline (#228): the service worker keeps the app shell and built files
 // (kamra/www/kamra-sw.min.js, served at the site root so it may control
-// /kamra). Production only; the dev server has no /kamra.
+// /pranele). Production only; the dev server has no /pranele.
 function registerServiceWorker() {
   if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return
-  if (!location.pathname.startsWith("/kamra")) return
-  navigator.serviceWorker.register("/kamra-sw.min.js", { scope: "/kamra" })
+  if (!location.pathname.startsWith("/pranele")) return
+  navigator.serviceWorker.register("/kamra-sw.min.js", { scope: "/pranele" })
     .then(() => navigator.serviceWorker.ready)
     .then((reg) => {
       const loaded = performance.getEntriesByType("resource").map((e) => e.name)

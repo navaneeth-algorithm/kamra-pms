@@ -14,14 +14,14 @@ app_logo_url = "/assets/kamra/pranele-mark.svg"
 app_icon = "octicon octicon-home"
 app_color = "#1E7B4F"
 
-# The product UI is the React SPA at /kamra; surface it in the Apps launcher
+# The product UI is the React SPA at /pranele; surface it in the Apps launcher
 # (and the /apps grid) so users land on it instead of the Desk.
 add_to_apps_screen = [
 	{
 		"name": "kamra",
 		"logo": "/assets/kamra/pranele-mark.svg",
 		"title": "Pranele",
-		"route": "/kamra",
+		"route": "/pranele",
 	}
 ]
 
@@ -128,27 +128,34 @@ kamra_localization = {
 
 # Served single-page app
 # -----------------------
-# The React front-end mounts at /kamra and owns all client-side routes
-# (front desk, booking engine, housekeeping, self check-in). The `kamra` www
-# page (kamra/www/kamra.py) serves the built shell with the CSRF token
+# The React front-end mounts at /pranele and owns all client-side routes
+# (front desk, booking engine, housekeeping, self check-in). The `pranele` www
+# page (kamra/www/pranele.py) serves the built shell with the CSRF token
 # injected; every deep link falls through to it so browser refresh works.
+# The app used to live at /kamra: those addresses redirect below.
 website_route_rules = [
-	{"from_route": "/kamra/<path:app_path>", "to_route": "kamra"},
+	{"from_route": "/pranele/<path:app_path>", "to_route": "pranele"},
 ]
 
 # Clean, shareable guest URLs redirect into the SPA's routes.
 website_redirects = [
-	{"source": r"/book$", "target": "/kamra/book"},
-	{"source": r"/book/(.*)", "target": r"/kamra/book/\1"},
-	{"source": r"/stay$", "target": "/kamra/stay"},
-	{"source": r"/stay/(.*)", "target": r"/kamra/stay/\1"},
-	{"source": r"/hk$", "target": "/kamra/hk"},
-	{"source": r"/checkin/(.*)", "target": r"/kamra/checkin/\1"},
+	# Old /kamra links, bookmarks and emails already sent land on the same
+	# page under /pranele. 302, not 301, so browsers don't remember it forever.
+	{"source": r"/kamra$", "target": "/pranele", "redirect_http_status": 302,
+	 "forward_query_parameters": True},
+	{"source": r"/kamra/(.*)", "target": r"/pranele/\1", "redirect_http_status": 302,
+	 "forward_query_parameters": True},
+	{"source": r"/book$", "target": "/pranele/book"},
+	{"source": r"/book/(.*)", "target": r"/pranele/book/\1"},
+	{"source": r"/stay$", "target": "/pranele/stay"},
+	{"source": r"/stay/(.*)", "target": r"/pranele/stay/\1"},
+	{"source": r"/hk$", "target": "/pranele/hk"},
+	{"source": r"/checkin/(.*)", "target": r"/pranele/checkin/\1"},
 	# Frappe password-reset emails land on /update-password?key=… — keep the key
 	# and show Kamra's own set-password screen instead of Desk's HTML form.
 	{
 		"source": r"/update-password$",
-		"target": "/kamra/update-password",
+		"target": "/pranele/update-password",
 		"forward_query_parameters": True,
 	},
 ]

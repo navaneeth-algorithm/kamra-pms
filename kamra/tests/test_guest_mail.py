@@ -78,7 +78,7 @@ class TestGuestMail(AuditTestCase):
 			out = guest_mail.send_booking_confirmation(self.res)
 		self.assertTrue(out["sent"])
 		token = frappe.db.get_value("Reservation", self.res, "precheckin_token")
-		self.assertIn(f"/kamra/checkin/{token}", sendmail.call_args.kwargs["message"])
+		self.assertIn(f"/pranele/checkin/{token}", sendmail.call_args.kwargs["message"])
 
 	def test_ota_bookings_get_no_confirmation(self):
 		frappe.db.set_value("Reservation", self.res, "source", "OTA")

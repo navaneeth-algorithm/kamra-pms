@@ -31,15 +31,15 @@ def execute():
 
 
 def _set_home_to_kamra():
-	"""Land visitors on /kamra, not empty Frappe Desk."""
+	"""Land visitors on /pranele, not empty Frappe Desk."""
 	ws = frappe.get_doc("Website Settings")
 	changed = False
 	if not ws.favicon:
 		ws.favicon = "/assets/kamra/pranele-mark.svg"
 		changed = True
-	# Frappe serves www/kamra.py at /kamra; home_page is the route name.
+	# Frappe serves www/pranele.py at /pranele; home_page is the route name.
 	if (ws.home_page or "").strip() in ("", "login", "me", "index"):
-		ws.home_page = "kamra"
+		ws.home_page = "pranele"
 		changed = True
 	if changed:
 		ws.flags.ignore_mandatory = True

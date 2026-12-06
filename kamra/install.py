@@ -157,7 +157,7 @@ def ensure_agent_identity():
 
 def set_site_home_and_favicon():
 	"""A fresh site shows Frappe's favicon and Desk until Website Settings
-	carries ours. Point home at /kamra (WordPress-style: product, not Desk).
+	carries ours. Point home at /pranele (WordPress-style: product, not Desk).
 	Never overrides a hotelier's custom favicon or home page."""
 	ws = frappe.get_doc("Website Settings")
 	changed = False
@@ -165,7 +165,7 @@ def set_site_home_and_favicon():
 		ws.favicon = "/assets/kamra/pranele-mark.svg"
 		changed = True
 	if (ws.home_page or "").strip() in ("", "login", "me", "index"):
-		ws.home_page = "kamra"
+		ws.home_page = "pranele"
 		changed = True
 	if changed:
 		ws.flags.ignore_mandatory = True

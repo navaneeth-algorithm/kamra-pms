@@ -375,7 +375,7 @@ export const APPS: AppDef[] = [
       { to: "/housekeeping", label: "Tasks", icon: ListChecks, group: "Housekeeping" },
       { to: "/laundry", label: "Laundry", icon: Shirt, group: "Housekeeping" },
       { to: "/lost-found", label: "Lost & Found", icon: PackageSearch, group: "Housekeeping" },
-      { href: "/kamra/hk", label: "Phone App", icon: Smartphone, group: "Housekeeping", advanced: true },
+      { href: "/pranele/hk", label: "Phone App", icon: Smartphone, group: "Housekeeping", advanced: true },
     ],
   },
   {

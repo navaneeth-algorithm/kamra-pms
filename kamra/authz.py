@@ -95,6 +95,9 @@ SCOPED_ARGS = {
 	"connection": ("Channel Manager Connection", "Channel Provider Connection"),
 	# chain-wide: checked by stay history (assert_guest_access), not a link
 	"guest": ("Guest",),
+	# a hotel's own only under strict scope (HOME_HOTEL_DOCTYPES)
+	"company": ("Corporate Account",), "bill_company": ("Corporate Account",),
+	"travel_agent": ("Travel Agent",),
 }
 
 
@@ -151,7 +154,15 @@ def property_has_permission(doc, ptype: str | None = None, user: str | None = No
 	if not _strict_scope():
 		return True
 	allowed = restricted_properties(user)
-	return allowed is None or doc.get("property") in allowed
+	if allowed is None:
+		return True
+	if doc.doctype in HOME_HOTEL_DOCTYPES and not doc.get("property") and doc.is_new():
+		return True  # a new company / agent: before_insert gives it its hotel
+	return doc.get("property") in allowed
+
+
+# Site-wide in a chain; one hotel's own under strict scope (kamra.shared_masters)
+HOME_HOTEL_DOCTYPES = ("Corporate Account", "Travel Agent")
 
 
 # A connection pushes and pulls one property's channel data; these doctypes
@@ -225,15 +236,72 @@ def assert_record_access(doctype: str, name: str | None):
 def assert_guest_access(guest: str | None):
 	"""Guest profiles are shared across the chain, so a guest has no single
 	property. A restricted user may open one only if the guest has stayed
-	(or is booked) at one of their properties, or has no stays yet."""
+	(or is booked) at one of their properties, or has no stays yet.
+	Under strict scope a profile belongs to its home hotel (Guest.property)
+	instead: see guest_visible."""
 	allowed = restricted_properties()
 	if not guest or allowed is None:
 		return
-	props = set(frappe.get_all("Reservation", filters={"guest": guest},
-	                           pluck="property", distinct=True))
-	if props and not props & allowed:
+	if not guest_visible(guest, allowed):
 		frappe.throw("You don't have access to this guest.",
 		             frappe.PermissionError)
+
+
+def guest_visible(guest: str, allowed: set[str], user: str | None = None) -> bool:
+	"""May a user limited to `allowed` see this guest profile?
+
+	Strict scope (one site shared by hotels of different owners): a profile
+	belongs to its home hotel, and only that hotel's staff see it, whoever
+	else the guest has stayed with. A profile with no home hotel yet (made
+	before the field existed, or by staff who work at several hotels) falls
+	back to the chain rule below, except that a profile with no stays at all
+	shows only to the person who made it.
+
+	Otherwise (one owner's chain): any profile with a stay at one of the
+	user's hotels, or with no stays yet."""
+	if _strict_scope():
+		home, owner = frappe.db.get_value("Guest", guest, ["property", "owner"]) or (None, None)
+		if home:
+			return home in allowed
+		props = set(frappe.get_all("Reservation", filters={"guest": guest},
+		                           pluck="property", distinct=True))
+		if props:
+			return bool(props & allowed)
+		return owner == (user or frappe.session.user)
+	props = set(frappe.get_all("Reservation", filters={"guest": guest},
+	                           pluck="property", distinct=True))
+	return not props or bool(props & allowed)
+
+
+def guest_match(filters: dict, property: str | None) -> dict:
+	"""Filters for finding an existing profile (by phone, email...) to book
+	`property`'s guest under. Under strict scope only that hotel's own
+	profiles qualify, so a number another owner's hotel knows never links
+	this booking to their guest: a new profile is made instead."""
+	if _strict_scope() and property:
+		return {**filters, "property": property}
+	return filters
+
+
+def home_property(property: str | None = None) -> str | None:
+	"""The hotel a new guest profile, company or travel agent belongs to:
+	the one given, else the user's only hotel. None when the user works at
+	several (or all) hotels and none was named."""
+	if property:
+		return property
+	allowed = restricted_properties()
+	if allowed and len(allowed) == 1:
+		return next(iter(allowed))
+	return None
+
+
+def shared_master_filters(property: str | None) -> dict:
+	"""Filters for listing companies and travel agents to book at
+	`property`: under strict scope that hotel's own only; otherwise the
+	site's (one owner's) whole list."""
+	if _strict_scope():
+		return {"property": property or ""}
+	return {}
 
 
 def can_see_guest(guest: str | None) -> bool:
@@ -256,17 +324,28 @@ def hidden_blacklist_message() -> str:
 
 def guest_scope_sql(alias: str = "g") -> tuple[str, dict]:
 	"""SQL condition + params limiting a Guest query to the guests a
-	restricted user may see (see assert_guest_access); ("1=1", {}) when
+	restricted user may see (see guest_visible); ("1=1", {}) when
 	the user isn't restricted."""
 	allowed = restricted_properties()
 	if allowed is None:
 		return "1=1", {}
+	props = tuple(sorted(allowed)) or ("",)
+	if _strict_scope():
+		return (
+			f"(IFNULL({alias}.property, '') IN %(scope_properties)s"
+			f" OR (IFNULL({alias}.property, '') = '' AND ("
+			f"EXISTS (SELECT 1 FROM `tabReservation` gs WHERE gs.guest = {alias}.name"
+			f" AND gs.property IN %(scope_properties)s)"
+			f" OR (NOT EXISTS (SELECT 1 FROM `tabReservation` gn"
+			f" WHERE gn.guest = {alias}.name) AND {alias}.owner = %(scope_user)s))))",
+			{"scope_properties": props, "scope_user": frappe.session.user},
+		)
 	return (
 		f"(EXISTS (SELECT 1 FROM `tabReservation` gs WHERE gs.guest = {alias}.name"
 		f" AND gs.property IN %(scope_properties)s)"
 		f" OR NOT EXISTS (SELECT 1 FROM `tabReservation` gn"
 		f" WHERE gn.guest = {alias}.name))",
-		{"scope_properties": tuple(sorted(allowed)) or ("",)},
+		{"scope_properties": props},
 	)
 
 
@@ -280,12 +359,16 @@ def guest_query_conditions(user: str | None = None, doctype: str | None = None) 
 	if allowed is None:
 		return ""
 	props = ", ".join(frappe.db.escape(p) for p in sorted(allowed)) or "''"
-	return (
-		f"(EXISTS (SELECT 1 FROM `tabReservation` gs WHERE gs.guest = `tabGuest`.name"
-		f" AND gs.property IN ({props}))"
-		" OR NOT EXISTS (SELECT 1 FROM `tabReservation` gn"
-		" WHERE gn.guest = `tabGuest`.name))"
-	)
+	stayed = (f"EXISTS (SELECT 1 FROM `tabReservation` gs WHERE gs.guest = `tabGuest`.name"
+	          f" AND gs.property IN ({props}))")
+	unbooked = ("NOT EXISTS (SELECT 1 FROM `tabReservation` gn"
+	            " WHERE gn.guest = `tabGuest`.name)")
+	if _strict_scope():
+		me = frappe.db.escape(user or frappe.session.user)
+		return (f"(IFNULL(`tabGuest`.`property`, '') IN ({props})"
+		        f" OR (IFNULL(`tabGuest`.`property`, '') = '' AND ({stayed}"
+		        f" OR ({unbooked} AND `tabGuest`.`owner` = {me}))))")
+	return f"({stayed} OR {unbooked})"
 
 
 def guest_has_permission(doc, ptype: str | None = None, user: str | None = None,
@@ -296,9 +379,7 @@ def guest_has_permission(doc, ptype: str | None = None, user: str | None = None,
 	allowed = restricted_properties(user)
 	if allowed is None or not doc.name or doc.is_new():
 		return True
-	props = set(frappe.get_all("Reservation", filters={"guest": doc.name},
-	                           pluck="property", distinct=True))
-	return not props or bool(props & allowed)
+	return guest_visible(doc.name, allowed, user)
 
 
 def itinerary_query_conditions(user: str | None = None, doctype: str | None = None) -> str:
@@ -366,6 +447,8 @@ def _enforce_property_scope(fn, args, kwargs, scope: dict):
 			for name in _values(value):
 				assert_guest_access(name)
 			continue
+		if not _strict_scope() and set(doctypes) <= set(HOME_HOTEL_DOCTYPES):
+			continue  # one owner's chain: companies and agents are site-wide
 		for name in _values(value):
 			for dt in doctypes:
 				prop = frappe.db.get_value(dt, name, "property")
@@ -388,6 +471,8 @@ def assert_args_in_property(kwargs: dict, property: str) -> None:
 			continue
 		doctypes = SCOPED_ARGS.get(arg)
 		if not doctypes or doctypes == ("Guest",):
+			continue
+		if not _strict_scope() and set(doctypes) <= set(HOME_HOTEL_DOCTYPES):
 			continue
 		for name in _values(value):
 			for dt in doctypes:
@@ -463,6 +548,8 @@ def require_perm(doctype: str, ptype: str, scope: dict | None = None):
 					if shown else "Not permitted - needs IT (System Manager).",
 					frappe.PermissionError)
 			_enforce_property_scope(fn, args, kwargs, scope)
+			from kamra.support_access import on_endpoint
+			on_endpoint(fn, args, kwargs)
 			return fn(*args, **kwargs)
 		guarded._kamra_perm = (doctype, ptype)
 		# introspectable RBAC: Kamra Agent filters its tool list by this
@@ -502,6 +589,8 @@ def require_roles(*roles, scope: dict | None = None):
 					if roles else "Not permitted - needs Hotel Admin.",
 					frappe.PermissionError)
 			_enforce_property_scope(fn, args, kwargs, scope)
+			from kamra.support_access import on_endpoint
+			on_endpoint(fn, args, kwargs)
 			return fn(*args, **kwargs)
 		# introspectable RBAC: Kamra Agent filters its tool list by this
 		guarded._kamra_roles = allowed

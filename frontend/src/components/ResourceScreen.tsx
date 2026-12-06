@@ -179,6 +179,10 @@ export interface ScreenConfig {
   }[]
   form: FieldSpec[]
   propertyScoped?: boolean
+  /** Stamp the current property on a new record without filtering the
+   *  list by it (companies and travel agents: site-wide for a chain, one
+   *  hotel's own where the server keeps them apart). */
+  stampProperty?: boolean
   allowCreate?: boolean
   /** One record, in English, for the "+ Add <record>" button ("Room Type").
    *  Without it the button says "+ New". */
@@ -851,6 +855,9 @@ export function ResourceScreen({
     try {
       const payload = formPayload(config.form, draft, editing === "new" ? null : loaded)
       if (config.propertyScoped) payload.property = getCurrentProperty()
+      // a new record belongs to the hotel it was made at (the server keeps
+      // it to that hotel only where hotels of different owners share a site)
+      else if (config.stampProperty && editing === "new") payload.property = getCurrentProperty()
       if (editing === "new") {
         await createResource(config.doctype, payload)
       } else if (editing) {

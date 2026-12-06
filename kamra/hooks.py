@@ -280,7 +280,7 @@ _PROPERTY_SCOPED = (
 	"Banquet Dish", "Banquet Function Task", "Banquet Menu",
 	"Banquet Service Item", "Cancelled Invoice", "Cash Transfer", "Cashier", "Cashier Session", "Cashier Terminal",
 	"Cashier Transaction", "Channel ARI Outbox", "Channel Manager Connection",
-	"Channel Provider Connection", "City Ledger Account", "City Ledger Entry",
+	"Channel Provider Connection", "City Ledger Account", "City Ledger Entry", "Corporate Account",
 	"Copilot Conversation", "Credit Note", "Discount Voucher", "ERPNext Sync Log", "Exchange Rate",
 	"Exchange Transaction", "Experience", "External POS Charge", "Floor", "Folio", "Folio Ledger Entry",
 	"Folio Reprint", "Group Booking", "Holiday Package", "Housekeeping Task", "Hurdle Rate",
@@ -297,7 +297,7 @@ _PROPERTY_SCOPED = (
 	"Reservation",
 	"Long Stay Discount", "Revenue Budget", "Room", "Room Block", "Room Discrepancy", "Room Type", "Season",
 	"Security Deposit", "Sellable Unit", "Service Ticket", "Shift Handover", "SOP Template", "Ticket Event",
-	"Tax Withheld", "Transaction Code", "Turnover Profile", "Vendor", "Vendor Bill", "Venue", "Venue Booking",
+	"Tax Withheld", "Transaction Code", "Travel Agent", "Turnover Profile", "Vendor", "Vendor Bill", "Venue", "Venue Booking",
 	"WhatsApp Message", "ZATCA Invoice", "ZATCA Settings",
 )
 
@@ -536,3 +536,15 @@ auth_hooks = [
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+# A file attached to a guest, booking or bill is moved to private files
+# however it was uploaded (kamra.file_privacy).
+doc_events["File"] = {"after_insert": "kamra.file_privacy.make_private"}
+
+# The platform's own support team (all-hotels access) opening a hotel's
+# guest, booking, bill or company is written to that hotel's activity log
+# (kamra.support_access; only on a strict-scope site).
+for _dt in ("Guest", "Reservation", "Folio", "Corporate Account", "City Ledger Account"):
+	_ev = doc_events.setdefault(_dt, {})
+	_cur = _ev.get("onload")
+	_ev["onload"] = ([_cur] if isinstance(_cur, str) else list(_cur or [])) + ["kamra.support_access.on_load"]

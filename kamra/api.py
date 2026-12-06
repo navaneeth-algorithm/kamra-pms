@@ -3978,9 +3978,16 @@ def guest_alert(guest: str | None = None, phone: str | None = None):
 	name = guest
 	if not name and phone:
 		# a blacklisted profile on this number first: it is the one a booking meets
+		from kamra.authz import _strict_scope, can_see_guest
 		listed = _blacklisted_by_phone(phone)
+		if _strict_scope():
+			# another owner's hotel's guest (or blacklist): a booking here
+			# never meets their profile, so it isn't shown or warned about
+			listed = [g for g in listed if can_see_guest(g.name)]
 		name = listed[0].name if listed else frappe.db.get_value(
 			"Guest", {"phone": phone_mod.matching(phone)})
+		if name and _strict_scope() and not can_see_guest(name):
+			name = None
 	if not name:
 		return {"guest": None, "blacklisted": 0, "blacklist_reason": None}
 	g = frappe.db.get_value(
@@ -7507,6 +7514,7 @@ def set_late_arrival(reservation: str, late_arrival: int = 1,
 @require_perm("Rate Plan", "quote")
 def booking_options(property: str):
 	"""Everything the booking form needs to render its dropdowns."""
+	from kamra.authz import shared_master_filters
 	from kamra.channel_manager import channel_commission_pcts
 	return {
 		"room_types": frappe.get_all(
@@ -7527,11 +7535,11 @@ def booking_options(property: str):
 			fields=["name", "rate_plan_name", "code", "is_default"],
 		),
 		"companies": frappe.get_all(
-			"Corporate Account", filters={"disabled": 0},
+			"Corporate Account", filters={"disabled": 0, **shared_master_filters(property)},
 			fields=["name", "company_name", "negotiated_rate_plan"],
 		),
 		"travel_agents": frappe.get_all(
-			"Travel Agent", filters={"disabled": 0},
+			"Travel Agent", filters={"disabled": 0, **shared_master_filters(property)},
 			fields=["name", "agent_name", "commission_pct"],
 			order_by="agent_name asc",
 		),
@@ -7749,7 +7757,9 @@ def _find_or_create_guest(guest_name: str, phone: str | None,
 	if phone:
 		# a profile saved before numbers were normalised, or stored as
 		# E.164, still matches a spaced or local writing of the same number
-		existing = frappe.db.get_value("Guest", {"phone": phone_mod.matching(typed, property)})
+		from kamra.authz import guest_match
+		existing = frappe.db.get_value(
+			"Guest", guest_match({"phone": phone_mod.matching(typed, property)}, property))
 		if existing:
 			return existing
 	parts = guest_name.strip().split(" ", 1)
@@ -7763,6 +7773,7 @@ def _find_or_create_guest(guest_name: str, phone: str | None,
 		"last_name": parts[1] if len(parts) > 1 else "",
 		"phone": phone or None,
 		"nationality": nationality or None,
+		"property": property or None,
 	}).insert(ignore_permissions=True)
 	phone_mod.flag(problem, "Guest", guest.name, property, where)
 	return guest.name
@@ -7777,11 +7788,13 @@ def _guest_for_row(guest_name: str, phone: str | None, property: str | None = No
 	phone = phone_mod.for_property(typed, property)[0]
 	if phone:
 		found = phone_mod.matching(typed, property)
+		from kamra.authz import guest_match
 		same = frappe.db.get_value(
-			"Guest", {"phone": found, "full_name": guest_name.strip()}, "name")
+			"Guest", guest_match({"phone": found, "full_name": guest_name.strip()}, property),
+			"name")
 		if same:
 			return same
-		if frappe.db.exists("Guest", {"phone": found}):
+		if frappe.db.exists("Guest", guest_match({"phone": found}, property)):
 			parts = guest_name.strip().split(" ", 1)
 			from kamra.localization import pack_for
 			nationality = getattr(pack_for(property), "DEFAULT_NATIONALITY", None) \
@@ -7790,6 +7803,7 @@ def _guest_for_row(guest_name: str, phone: str | None, property: str | None = No
 				"doctype": "Guest", "first_name": parts[0],
 				"last_name": parts[1] if len(parts) > 1 else "",
 				"phone": phone, "nationality": nationality or None,
+				"property": property or None,
 			}).insert(ignore_permissions=True).name
 	return _find_or_create_guest(guest_name, phone, property)
 
@@ -7799,8 +7813,10 @@ def _blacklisted_by_phone(phone: str | None, property: str | None = None) -> lis
 	if not (phone or "").strip():
 		return []
 	from kamra import phone as phone_mod
+	from kamra.authz import guest_match
 	return frappe.get_all(
-		"Guest", filters={"phone": phone_mod.matching(phone, property), "blacklisted": 1},
+		"Guest", filters=guest_match(
+			{"phone": phone_mod.matching(phone, property), "blacklisted": 1}, property),
 		fields=["name", "full_name"], order_by="creation asc")
 
 

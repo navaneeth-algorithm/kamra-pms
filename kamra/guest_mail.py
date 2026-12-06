@@ -33,7 +33,7 @@ def email_ready() -> bool:
 
 
 def precheckin_url(token: str) -> str:
-	return f"{frappe.utils.get_url()}/kamra/checkin/{token}"
+	return f"{frappe.utils.get_url()}/pranele/checkin/{token}"
 
 
 def _sender(prop) -> str | None:

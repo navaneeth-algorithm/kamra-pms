@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import PrivacyNotice, { setPrivacyTerms } from "../components/PrivacyNotice"
 import { CalendarDays, Check, Clock } from "lucide-react"
 import { useParams } from "react-router-dom"
-import { call } from "../lib/api"
+import { callGuest, serverError } from "../lib/api"
 import { Button } from "../components/ui/button"
 import { SignaturePad } from "../components/SignaturePad"
 import { IdDocumentField } from "../components/IdDocumentField"
@@ -171,7 +171,7 @@ export default function PublicCheckin() {
 
   useEffect(() => {
     if (!token) return
-    call<Info>("kamra.public_api.precheckin_info", { token })
+    callGuest<Info>("kamra.public_api.precheckin_info", { token })
       .then((i) => {
         adoptUiLocale((i as unknown as { ui_locale?: { currency_symbol?: string; locale?: string } }).ui_locale)
         setPrivacyTerms((i as unknown as { ui_locale?: { privacy_authority?: string } }).ui_locale)
@@ -193,14 +193,20 @@ export default function PublicCheckin() {
         })))
         if (i.stay.status === "Submitted") setDone(true)
       })
-      .catch(() => setError(t("This check-in link isn't valid. Please contact the hotel.")))
+      .catch((e) => {
+        // the server says why (stay ended, booking cancelled, link replaced):
+        // show that, not a bare "not valid" that sends people hunting a fault
+        const { status, network } = e as { status?: number; network?: boolean }
+        setError(network || status === 417 ? serverError(e)
+          : t("This check-in link isn't valid. Please contact the hotel."))
+      })
   }, [token])
 
   async function submit() {
     setBusy(true)
     setError(null)
     try {
-      await call("kamra.public_api.precheckin_submit", {
+      await callGuest("kamra.public_api.precheckin_submit", {
         token, ...form, nationality: normalizeNationality(form.nationality),
         signature, consent: consent ? 1 : 0,
         address_image: addrImage || "",
@@ -212,8 +218,10 @@ export default function PublicCheckin() {
         ),
       })
       setDone(true)
-    } catch {
-      setError(t("Couldn't save - please check the details and try again."))
+    } catch (e) {
+      const { status, network } = e as { status?: number; network?: boolean }
+      setError(network || status === 417 ? serverError(e)
+        : t("Couldn't save - please check the details and try again."))
     } finally {
       setBusy(false)
     }

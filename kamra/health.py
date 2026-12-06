@@ -351,6 +351,10 @@ def poll_github_releases():
 @require_perm("Property", "configure")
 def update_nag():
 	"""Lightweight check for the in-app update banner (admins only)."""
+	from kamra.fork_flags import update_notice_for_user
+
+	if not update_notice_for_user():
+		return {"available": False, "reason": "role"}
 	# Shared playground installs are not upgradable by the visitor.
 	if frappe.db.get_default("kamra_demo_mode") == "1":
 		return {"available": False, "reason": "demo"}

@@ -6,3 +6,9 @@
  *  Usage reporting page and setup card for the kamrapms.com heartbeat. The
  *  server keeps them off too, so this is only what is shown. */
 export const HIDE_KAMRA_OFFERS = true
+
+/** Roles that see the "Kamra x.y.z is available" banner. Hotel staff on a
+ *  shared Pranele site (Hotel Admin included) can't upgrade the site, so only
+ *  Pranele's own system administrators see it. Twin of
+ *  UPDATE_NOTICE_ROLES in kamra/fork_flags.py. */
+export const UPDATE_NOTICE_ROLES = ["System Manager", "Administrator"]

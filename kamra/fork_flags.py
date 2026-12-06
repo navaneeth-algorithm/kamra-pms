@@ -16,3 +16,16 @@ from frappe.utils import cint
 
 def kamra_extras_on() -> bool:
 	return bool(cint(frappe.conf.get("pranele_kamra_extras")))
+
+
+# Roles that see the "Kamra x.y.z is available" banner and the update check.
+# On a shared Pranele site, hotel staff (Hotel Admin included) cannot upgrade
+# the site, so only Pranele's own system administrators see it.
+UPDATE_NOTICE_ROLES = frozenset({"System Manager", "Administrator"})
+
+
+def update_notice_for_user(user: str | None = None) -> bool:
+	user = user or frappe.session.user
+	if user == "Administrator":
+		return True
+	return bool(UPDATE_NOTICE_ROLES & set(frappe.get_roles(user)))

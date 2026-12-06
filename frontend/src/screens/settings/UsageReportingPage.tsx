@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react"
 import { Button } from "../../components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "../../components/ui/card"
 import { call } from "../../lib/api"
+import { HIDE_KAMRA_OFFERS } from "../../lib/forkFlags"
 import { useT } from "../../lib/i18n"
 import { serverError } from "../../lib/resource"
 import { Switch } from "./ModulePage"
@@ -203,9 +204,10 @@ export function UsageSetupCard({ prefill }: { prefill: Partial<Registration> }) 
   const [status, setStatus] = useState<Status | null>(null)
   const [done, setDone] = useState(false)
   useEffect(() => {
+    if (HIDE_KAMRA_OFFERS) return
     call<Status>(`${M}telemetry_status`).then(setStatus, () => setStatus(null))
   }, [])
-  if (!status) return null
+  if (!status || HIDE_KAMRA_OFFERS) return null
 
   async function toggle() {
     try {

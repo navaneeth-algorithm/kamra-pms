@@ -18,6 +18,7 @@ Card kinds, each with its own install model - never conflated:
 import frappe
 
 from kamra.authz import require_perm
+from kamra.fork_flags import kamra_extras_on
 
 DOCS_COUNTRY_PACK = "https://kamrapms.com/docs/write-a-country-pack"
 COUNTRY_PACK_ISSUES = ("https://github.com/Kamra-PMS/kamra-pms/issues"
@@ -39,7 +40,7 @@ def registry(property: str):
 	me = frappe.session.user
 	has_key = bool(frappe.db.get_value("User", me, "api_key"))
 
-	return [
+	cats = [
 		{
 			"category": "Kamra apps",
 			"blurb": "The rooms of your PMS - every app is open and included.",
@@ -215,6 +216,10 @@ def registry(property: str):
 			],
 		},
 	]
+	if kamra_extras_on():
+		return cats
+	# Pranele: no Kamra Enterprise (paid program, HeyKoala concierge) card
+	return [c for c in cats if c["category"] != "Kamra Enterprise"]
 
 
 def _module(name, blurb, planned=False, detail=None):

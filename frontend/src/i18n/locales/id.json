@@ -423,5 +423,15 @@
   "Logins": "Login",
   "Show guest contact": "Tampilkan kontak tamu",
   "Test pages sent to {n} printers.": "Halaman uji dikirim ke {n} printer.",
-  "Remove {n} printers? Their KOTs go back to each till.": "Hapus {n} printer? KOT-nya kembali ke tiap kasir."
+  "Remove {n} printers? Their KOTs go back to each till.": "Hapus {n} printer? KOT-nya kembali ke tiap kasir.",
+  "This guest has no email address. Add one on the booking.": "Tamu ini tidak memiliki alamat email. Tambahkan di pemesanan.",
+  "Email is not set up for this site yet.": "Email belum diatur untuk situs ini.",
+  "Email the self check-in link to the guest": "Kirim tautan check-in mandiri ke tamu lewat email",
+  "The email could not be sent.": "Email tidak dapat dikirim.",
+  "check-in link emailed": "tautan check-in terkirim",
+  "email failed": "email gagal",
+  "email check-in link": "email tautan check-in",
+  "Email the guest when a booking is confirmed": "Kirim email ke tamu saat pemesanan dikonfirmasi",
+  "With their online check-in link. Needs the site's outgoing email account. OTA guests are confirmed by the OTA.": "Dengan tautan check-in online mereka. Memerlukan akun email keluar situs. Tamu OTA dikonfirmasi oleh OTA.",
+  "Guests arriving soon get their online check-in link each morning: by email, or on WhatsApp when there is no email.": "Tamu yang segera tiba menerima tautan check-in online setiap pagi: lewat email, atau WhatsApp jika tidak ada email."
 }

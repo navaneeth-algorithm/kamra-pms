@@ -7411,5 +7411,15 @@
   "Logins": "लॉगिन",
   "Show guest contact": "अतिथि संपर्क दिखाएँ",
   "Test pages sent to {n} printers.": "{n} प्रिंटरों को टेस्ट पेज भेजे गए।",
-  "Remove {n} printers? Their KOTs go back to each till.": "{n} प्रिंटर हटाएँ? उनके KOT फिर से हर टिल पर छपेंगे।"
+  "Remove {n} printers? Their KOTs go back to each till.": "{n} प्रिंटर हटाएँ? उनके KOT फिर से हर टिल पर छपेंगे।",
+  "This guest has no email address. Add one on the booking.": "इस अतिथि का कोई ईमेल पता नहीं है। बुकिंग में एक जोड़ें।",
+  "Email is not set up for this site yet.": "इस साइट के लिए ईमेल अभी सेट नहीं है।",
+  "Email the self check-in link to the guest": "अतिथि को स्वयं चेक-इन लिंक ईमेल करें",
+  "The email could not be sent.": "ईमेल नहीं भेजा जा सका।",
+  "check-in link emailed": "चेक-इन लिंक ईमेल किया गया",
+  "email failed": "ईमेल विफल",
+  "email check-in link": "चेक-इन लिंक ईमेल करें",
+  "Email the guest when a booking is confirmed": "बुकिंग पक्की होने पर अतिथि को ईमेल करें",
+  "With their online check-in link. Needs the site's outgoing email account. OTA guests are confirmed by the OTA.": "उनके ऑनलाइन चेक-इन लिंक के साथ। साइट का आउटगोइंग ईमेल खाता चाहिए। OTA अतिथियों की पुष्टि OTA करता है।",
+  "Guests arriving soon get their online check-in link each morning: by email, or on WhatsApp when there is no email.": "जल्द आने वाले अतिथियों को हर सुबह उनका ऑनलाइन चेक-इन लिंक मिलता है: ईमेल से, या ईमेल न होने पर WhatsApp पर।"
 }

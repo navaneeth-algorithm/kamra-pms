@@ -7411,5 +7411,15 @@
   "Logins": "Accesos",
   "Show guest contact": "Mostrar contacto del huésped",
   "Test pages sent to {n} printers.": "Páginas de prueba enviadas a {n} impresoras.",
-  "Remove {n} printers? Their KOTs go back to each till.": "¿Quitar {n} impresoras? Sus comandas vuelven a cada caja."
+  "Remove {n} printers? Their KOTs go back to each till.": "¿Quitar {n} impresoras? Sus comandas vuelven a cada caja.",
+  "This guest has no email address. Add one on the booking.": "Este huésped no tiene correo electrónico. Añade uno en la reserva.",
+  "Email is not set up for this site yet.": "El correo aún no está configurado en este sitio.",
+  "Email the self check-in link to the guest": "Enviar al huésped el enlace de check-in en línea por correo",
+  "The email could not be sent.": "No se pudo enviar el correo.",
+  "check-in link emailed": "enlace de check-in enviado",
+  "email failed": "falló el correo",
+  "email check-in link": "enviar enlace de check-in",
+  "Email the guest when a booking is confirmed": "Enviar un correo al huésped cuando se confirma una reserva",
+  "With their online check-in link. Needs the site's outgoing email account. OTA guests are confirmed by the OTA.": "Con su enlace de check-in en línea. Requiere la cuenta de correo saliente del sitio. A los huéspedes de OTA los confirma la OTA.",
+  "Guests arriving soon get their online check-in link each morning: by email, or on WhatsApp when there is no email.": "Los huéspedes que llegan pronto reciben cada mañana su enlace de check-in en línea: por correo, o por WhatsApp si no tienen correo."
 }

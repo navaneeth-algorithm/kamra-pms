@@ -282,6 +282,10 @@ class Reservation(Document):
 					"kamra.whatsapp.notify_booking_confirmed",
 					reservation=self.name, queue="short",
 					enqueue_after_commit=True)
+			# the confirmation email with the self check-in link (skipped
+			# unless the site has an outgoing email account)
+			from kamra.guest_mail import queue_booking_confirmation
+			queue_booking_confirmation(self.name)
 		# ADR-009: open deposit liability when property policy requires one.
 		try:
 			from kamra.deposit import ensure_deposit_for_reservation
@@ -1496,9 +1500,9 @@ class Reservation(Document):
 		elif self.status == "Confirmed" and old_status in (
 			"Held", "Pending Payment", "Requested", "Waitlist",
 		):
-			self._notify_confirmed()
+			self._notify_confirmed(old_status)
 
-	def _notify_confirmed(self):
+	def _notify_confirmed(self, old_status=None):
 		from kamra import whatsapp
 		if whatsapp.has_connection(self.property):
 			frappe.enqueue(
@@ -1506,6 +1510,12 @@ class Reservation(Document):
 				reservation=self.name, queue="short",
 				enqueue_after_commit=True,
 			)
+		# an accepted booking request is emailed by booking_requests, with
+		# the check-in link in it: one email, not two
+		if old_status != "Requested":
+			from kamra.guest_mail import queue_booking_confirmation
+			queue_booking_confirmation(self.name)
+
 	def _occupied_rooms(self, checking_in=True) -> list[str]:
 		"""The rooms this stay holds: its assigned room, or for a whole-villa
 		booking whose villa type has no rooms of its own, the member rooms

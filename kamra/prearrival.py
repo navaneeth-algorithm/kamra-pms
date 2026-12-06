@@ -3,9 +3,10 @@
 For properties that switch on "auto-send check-in links", each day this looks
 at who is arriving in the next couple of days and hasn't started their self
 check-in, and sends them their link - so they reach the desk already
-registered and signed. A property with no WhatsApp line connected is skipped:
-there is nothing to send with, and an arrival is only marked once its link
-has really gone out. Staff can always send the link by hand from the
+registered and signed. The link goes by email first (cheapest), and on
+WhatsApp when the guest has no email. A property with neither (no outgoing
+email account and no WhatsApp line) is skipped: there is nothing to send
+with, and an arrival is only marked once its link has really gone out. Staff can always send the link by hand from the
 arrivals board too."""
 
 import frappe
@@ -17,6 +18,7 @@ def run_prearrival_outreach(horizon_days: int | None = None):
 	from frappe.utils import add_days, nowdate
 
 	from kamra.api import send_precheckin_link
+	from kamra.guest_mail import email_ready
 	from kamra.settings import get_setting
 
 	today = nowdate()
@@ -24,9 +26,11 @@ def run_prearrival_outreach(horizon_days: int | None = None):
 	props = frappe.get_all(
 		"Property", filters={"disabled": 0, "auto_send_checkin_links": 1},
 		pluck="name")
+	can_email = email_ready()
 	for prop in props:
-		if not frappe.db.exists("Channel Provider Connection",
-		                        {"property": prop, "channel": "WhatsApp", "active": 1}):
+		if not can_email and not frappe.db.exists(
+				"Channel Provider Connection",
+				{"property": prop, "channel": "WhatsApp", "active": 1}):
 			continue
 		days = horizon_days if horizon_days is not None else int(
 			get_setting(prop, "prearrival_horizon_days"))
@@ -40,7 +44,7 @@ def run_prearrival_outreach(horizon_days: int | None = None):
 			pluck="name")
 		for r in arrivals:
 			try:
-				if send_precheckin_link(r, "WhatsApp").get("sent"):
+				if send_precheckin_link(r, "Auto").get("sent"):
 					sent += 1
 			except Exception:
 				frappe.log_error(f"Pre-arrival outreach failed for {r}",

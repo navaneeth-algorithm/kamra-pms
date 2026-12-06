@@ -48,8 +48,9 @@ class TestPrecheckinLink(AuditTestCase):
 		self.assertEqual(out["channel"], "WhatsApp")
 		self.assertIsNotNone(self._marked())
 
-	def test_the_daily_run_skips_a_hotel_with_no_whatsapp_line(self):
-		with patch("kamra.api.send_precheckin_link") as send:
+	def test_the_daily_run_skips_a_hotel_with_no_whatsapp_line_and_no_email(self):
+		with patch("kamra.guest_mail.email_ready", return_value=False), \
+		     patch("kamra.api.send_precheckin_link") as send:
 			run_prearrival_outreach(horizon_days=2)
 		self.assertNotIn(self.res, [c.args[0] for c in send.call_args_list])
 

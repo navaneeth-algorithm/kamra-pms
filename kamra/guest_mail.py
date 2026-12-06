@@ -21,6 +21,8 @@ from email.utils import formataddr
 import frappe
 from frappe import _
 
+from kamra.pranele_brand import PRANELE_BLUE
+
 # OTA guests get their confirmation from the OTA; they still get the
 # check-in link (the reminder), which the OTA cannot send for us
 NO_CONFIRMATION_SOURCES = {"OTA"}
@@ -62,7 +64,7 @@ def _layout(prop, heading: str, paragraphs: list[str], button: tuple[str, str] |
 	if button:
 		label, url = button
 		parts.append(
-			f'<p style="margin:24px 0"><a href="{esc(url)}" style="background:#0f766e;'
+			f'<p style="margin:24px 0"><a href="{esc(url)}" style="background:{PRANELE_BLUE};'
 			'color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;'
 			f'display:inline-block;font-weight:bold">{esc(label)}</a></p>'
 			f'<p style="font-size:13px;color:#52525b">{esc(_("Or open this link:"))} '

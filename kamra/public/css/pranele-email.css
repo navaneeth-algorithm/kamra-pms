@@ -1,0 +1,7 @@
+/* Pranele blue on the button of Frappe's account emails (welcome, password
+   reset). Loaded through the email_css hook, after Frappe's own email CSS.
+   #2563eb is the staff app's --color-brand-600 (frontend/src/index.css). */
+.email-btn.email-btn-primary {
+  background-color: #2563eb !important;
+  color: #ffffff !important;
+}

@@ -14,6 +14,11 @@ app_logo_url = "/assets/kamra/pranele-mark.svg"
 app_icon = "octicon octicon-home"
 app_color = "#1E7B4F"
 
+# Pranele branding on Frappe's account emails (kamra/pranele_brand.py): the
+# new-staff welcome subject, and a blue button on welcome / password reset.
+welcome_email = "kamra.pranele_brand.welcome_email_subject"
+email_css = ["/assets/kamra/css/pranele-email.css"]
+
 # The product UI is the React SPA at /pranele; surface it in the Apps launcher
 # (and the /apps grid) so users land on it instead of the Desk.
 add_to_apps_screen = [

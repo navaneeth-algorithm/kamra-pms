@@ -15,6 +15,7 @@ from frappe.utils import cint, date_diff
 from kamra.authz import act_as
 from kamra.booking_slugs import resolve_public_slug, slugify
 from kamra.install import AGENT_EMAIL
+from kamra.pranele_brand import PRANELE_BLUE
 
 
 def _room_type_filters(property: str, listing_slug: str | None = None,
@@ -64,7 +65,7 @@ def _property_payload(prop) -> dict:
 		"permit_id": prop.get("permit_id"),
 		"logo_url": prop.get("logo_url"),
 		"hero_image": prop.get("hero_image"),
-		"brand_accent": prop.get("brand_accent") or "Emerald",
+		"brand_accent": prop.get("brand_accent") or PRANELE_BLUE,
 		"star_category": prop.get("star_category"),
 		"address_line": prop.address_line,
 		"city": prop.city, "state": prop.state,

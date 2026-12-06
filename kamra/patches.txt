@@ -44,3 +44,4 @@ kamra.patches.v48.fill_paid_amounts
 kamra.patches.v48.take_tax_out_of_meal_nights #2026-11-28
 kamra.patches.v49.give_guests_and_companies_a_home_hotel
 kamra.patches.v49.make_guest_files_private
+kamra.patches.v49.pranele_blue_guest_branding

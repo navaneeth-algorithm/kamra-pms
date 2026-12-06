@@ -21,6 +21,7 @@ def after_install():
 	ensure_mcp_roles()
 	ensure_user_fields()
 	ensure_role_profiles()
+	ensure_long_smtp_passwords()
 
 
 def after_migrate():
@@ -35,6 +36,23 @@ def after_migrate():
 	sync_permission_types()
 	ensure_role_profiles()
 	rebrand_default_favicon()
+	ensure_long_smtp_passwords()
+
+
+SMTP_PASSWORD_LENGTH = 255
+
+
+def ensure_long_smtp_passwords():
+	"""Frappe's Email Account password field takes 140 characters; a
+	ZeptoMail (and SendGrid, Mailgun...) SMTP token is longer, and pasting
+	it is refused. The password is stored encrypted outside the table, so
+	the length is only the form's limit: raise it to 255. Leaves a longer
+	limit someone set by hand alone."""
+	from frappe.custom.doctype.property_setter.property_setter import make_property_setter
+	current = frappe.get_meta("Email Account").get_field("password")
+	if current and (current.length or 140) < SMTP_PASSWORD_LENGTH:
+		make_property_setter("Email Account", "password", "length", SMTP_PASSWORD_LENGTH,
+		                     "Int", validate_fields_for_doctype=False)
 
 
 def rebrand_default_favicon():

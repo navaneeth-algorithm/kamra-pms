@@ -4,6 +4,7 @@ import { ArrowUpCircle, X } from "lucide-react"
 import { call } from "../lib/api"
 import { useAuth } from "../lib/auth"
 import { useT } from "../lib/i18n"
+import { UPDATE_NOTICE_ROLES } from "../lib/forkFlags"
 
 type NagPayload = {
   available: boolean
@@ -17,7 +18,7 @@ type NagPayload = {
   }
 }
 
-const ADMIN_ROLES = ["Hotel Admin", "System Manager", "Administrator"]
+const ADMIN_ROLES = UPDATE_NOTICE_ROLES
 const SNOOZE_DAYS = 7
 
 /** WordPress-style banner when this site is behind the latest GitHub release.

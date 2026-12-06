@@ -59,3 +59,17 @@ class TestForkFlags(AuditTestCase):
 		frappe.conf["pranele_kamra_extras"] = 1
 		self.assertTrue(tm.enabled())
 		self.assertIn("Kamra Enterprise", self.categories())
+
+	def test_update_notice_only_for_system_managers(self):
+		from kamra import health
+		from kamra.fork_flags import update_notice_for_user
+		from kamra.tests.audit_fixtures import ensure_user
+
+		ensure_user("ut.fork.hoteladmin@test.local", ["Hotel Admin"])
+		self.assertTrue(update_notice_for_user("Administrator"))
+		self.assertFalse(update_notice_for_user("ut.fork.hoteladmin@test.local"))
+		frappe.set_user("ut.fork.hoteladmin@test.local")  # nosemgrep: frappe-setuser -- persona
+		try:
+			self.assertEqual(health.update_nag(), {"available": False, "reason": "role"})
+		finally:
+			frappe.set_user("Administrator")  # nosemgrep: frappe-setuser -- persona

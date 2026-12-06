@@ -8,6 +8,7 @@ behind auth. Money still comes only from the pricing engine.
 import re
 
 import frappe
+from frappe import _
 from frappe.rate_limiter import rate_limit
 from frappe.utils import cint, date_diff
 
@@ -494,11 +495,27 @@ def _usable_voucher(property: str, code: str | None, nights: int) -> str | None:
 
 def _res_by_token(token: str):
 	if not token or len(token) < 20:
-		frappe.throw("Invalid link.")
+		frappe.throw(_("This check-in link isn't complete. Open it again from your email or message."))
 	name = frappe.db.get_value("Reservation", {"precheckin_token": token})
 	if not name:
-		frappe.throw("This check-in link is not valid anymore.")
+		frappe.throw(_("This check-in link has been replaced by a newer one. "
+		               "Please use the latest link the hotel sent you, or contact the hotel."))
 	return frappe.get_doc("Reservation", name)
+
+
+def _closed_stay_message(res) -> str:
+	"""Why online check-in is closed for a stay, in words for the guest.
+	The page shows this text: a bare "link not valid" sent guests (and the
+	desk testing a link) looking for a fault that wasn't there."""
+	prop = frappe.db.get_value("Property", res.property, "property_name") or res.property
+	if res.status == "Checked Out":
+		return _("This stay at {0} has ended, so online check-in is closed. "
+		         "Thank you for staying with us.").format(prop)
+	if res.status in ("Cancelled", "No Show"):
+		return _("This booking at {0} was cancelled, so online check-in is closed. "
+		         "Please contact the hotel if this is a mistake.").format(prop)
+	return _("Online check-in isn't open for this booking yet. "
+	         "Please contact {0}.").format(prop)
 
 
 @frappe.whitelist(allow_guest=True)
@@ -506,7 +523,7 @@ def precheckin_info(token: str):
 	"""Stay summary for the pre-arrival check-in page."""
 	res = _res_by_token(token)
 	if res.status not in ("Confirmed", "Checked In"):
-		frappe.throw("This booking is no longer active.")
+		frappe.throw(_closed_stay_message(res))
 	prop = frappe.get_doc("Property", res.property)
 	guest = frappe.get_doc("Guest", res.guest)
 	from kamra.localization import front_desk_vocabulary, pack_for
@@ -676,7 +693,7 @@ def precheckin_submit(token: str, id_type: str, id_number: str,
 	from kamra.id_documents import ACTIVE_STATUSES
 	res = _res_by_token(token)
 	if res.status not in ACTIVE_STATUSES:
-		frappe.throw("This booking is no longer active.")
+		frappe.throw(_closed_stay_message(res))
 	# the Guest profile is shared by all their stays: identity the desk
 	# verified on any current stay stays locked, not only on this one
 	if res.precheckin_status == "Verified" or frappe.db.exists("Reservation", {

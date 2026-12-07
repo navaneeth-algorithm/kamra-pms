@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react"
+import { useEffect, useState, useSyncExternalStore } from "react"
+import { createPortal } from "react-dom"
 import { WifiOff } from "lucide-react"
 import { replayOffline, whoami } from "../lib/api"
 import * as offline from "../lib/offline"
@@ -10,6 +11,31 @@ const store = (): offline.Store | null => {
   } catch {
     return null
   }
+}
+
+/** How long the server must stay unreachable before the strip shows, so a
+ * request that fails during a normal page load doesn't flash it. */
+const SHOW_AFTER_MS = 5000
+
+// The staff shell renders <ConnectionBannerSlot /> above its top bar. While
+// it is mounted the strip is drawn there (in flow, so it pushes the top bar
+// and the sticky side columns down by its height); elsewhere - login, the
+// booking page, the HK app - it sits in flow at the top of the page. It is
+// never position:fixed, so it can't cover the top bar's search, Agent and
+// New booking buttons.
+let slotEl: HTMLElement | null = null
+const slotListeners = new Set<() => void>()
+const setSlot = (el: HTMLElement | null) => {
+  slotEl = el
+  slotListeners.forEach((l) => l())
+}
+const subscribeSlot = (l: () => void) => {
+  slotListeners.add(l)
+  return () => slotListeners.delete(l)
+}
+
+export function ConnectionBannerSlot() {
+  return <div ref={setSlot} />
 }
 
 /** A single, calm strip when the server can't be reached - instead of raw
@@ -68,13 +94,26 @@ export default function ConnectionBanner() {
     return () => clearInterval(id)
   }, [offlineNow])
 
+  // only once the outage has lasted SHOW_AFTER_MS; the probe keeps running
+  const [shown, setShown] = useState(false)
+  useEffect(() => {
+    if (!offlineNow) {
+      setShown(false)
+      return
+    }
+    const id = setTimeout(() => setShown(true), SHOW_AFTER_MS)
+    return () => clearTimeout(id)
+  }, [offlineNow])
+
+  const slot = useSyncExternalStore(subscribeSlot, () => slotEl)
+
   const time = (at: number) => new Date(at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
 
-  if (!offlineNow && !refused.length) return null
-  return (
-    <div role="status" className="fixed inset-x-0 top-0 z-[100] text-sm font-medium text-white shadow">
-      {offlineNow && (
-        <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5 bg-amber-500 px-4 py-1.5">
+  if (!shown && !refused.length) return null
+  const strip = (
+    <div role="status" className="text-sm font-medium">
+      {shown && (
+        <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5 border-b border-amber-200 bg-amber-50 px-4 py-1.5 text-amber-900">
           <span className="flex items-center gap-2">
             <WifiOff className="size-4" aria-hidden />
             {t("Connection lost - reconnecting…")}
@@ -84,7 +123,7 @@ export default function ConnectionBanner() {
         </div>
       )}
       {refused.length > 0 && (
-        <div className="flex flex-wrap items-center justify-center gap-x-3 bg-rose-600 px-4 py-1.5">
+        <div className="flex flex-wrap items-center justify-center gap-x-3 bg-rose-600 px-4 py-1.5 text-white">
           <span>{t("Not applied after the outage:")}</span>
           {refused.map((f) => <span key={f.id}>{f.label}: {f.error}</span>)}
           <button type="button" className="underline"
@@ -95,6 +134,7 @@ export default function ConnectionBanner() {
       )}
     </div>
   )
+  return slot ? createPortal(strip, slot) : strip
 }
 
 // storage blocked (private mode): nothing queued, nothing refused

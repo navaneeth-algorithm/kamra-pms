@@ -9,6 +9,7 @@ import { asset } from "./lib/asset"
 import { AuthProvider } from "./lib/auth"
 import { CashierAuthProvider } from "./lib/cashierAuth"
 import { ROUTER_BASENAME } from "./lib/routing"
+import { reloadForNewBuild } from "./components/ErrorBoundary"
 
 initTheme()
 
@@ -39,6 +40,12 @@ function registerServiceWorker() {
     .catch(() => undefined) // offline support is a bonus, never a blocker
 }
 registerServiceWorker()
+
+// A screen's files went missing (a deploy replaced them) while Vite was
+// preloading them: reload once for the new build rather than show an error.
+window.addEventListener("vite:preloadError", (event) => {
+  if (reloadForNewBuild()) event.preventDefault()
+})
 
 function mount() {
   createRoot(document.getElementById("root")!).render(

@@ -99,7 +99,8 @@ const Receivables = lazy(() => import("./screens/Receivables"))
 const FolioHistory = lazy(() => import("./screens/FolioHistory"))
 const CurrencyDesk = lazy(() => import("./screens/CurrencyDesk"))
 import ConnectionBanner from "./components/ConnectionBanner"
-import ErrorBoundary from "./components/ErrorBoundary"
+import ErrorBoundary, { isStaffPath } from "./components/ErrorBoundary"
+import { checkForNewBuild, isStaleBuild } from "./lib/buildCheck"
 
 
 function Splash() {
@@ -181,6 +182,24 @@ export default function App() {
   // guest pages and the desk keep separate languages; re-apply on crossing
   const { pathname } = useLocation()
   useEffect(() => syncLang(), [pathname])
+  // After a deploy, a staff tab moves to the new build on its next click
+  // instead of failing to open a screen (see lib/buildCheck.ts). Guest pages
+  // are left alone so a booking in progress is never reloaded under them.
+  useEffect(() => {
+    if (!isStaffPath(pathname)) return
+    if (isStaleBuild()) {
+      location.reload()
+      return
+    }
+    void checkForNewBuild()
+  }, [pathname])
+  useEffect(() => {
+    const onShow = () => {
+      if (document.visibilityState === "visible") void checkForNewBuild()
+    }
+    document.addEventListener("visibilitychange", onShow)
+    return () => document.removeEventListener("visibilitychange", onShow)
+  }, [])
   return (
     <ErrorBoundary>
       <ConnectionBanner />

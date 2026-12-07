@@ -29,6 +29,7 @@ import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom"
 import UpdateNag from "./components/UpdateNag"
 import ErrorBoundary from "./components/ErrorBoundary"
 import SetupNag from "./components/SetupNag"
+import { ConnectionBannerSlot } from "./components/ConnectionBanner"
 import { Avatar } from "./components/ui/avatar"
 import { Button } from "./components/ui/button"
 import {
@@ -1041,6 +1042,7 @@ export default function AppShell() {
     >
       <NotificationHost />
       <div ref={topRef}>
+      <ConnectionBannerSlot />
       {demoMode && !kiosk && (
         <div className="bg-amber-500 px-4 py-1.5 text-center text-xs font-medium text-amber-950">
           {t("Shared playground, not your hotel. Data is wiped every night.")}
